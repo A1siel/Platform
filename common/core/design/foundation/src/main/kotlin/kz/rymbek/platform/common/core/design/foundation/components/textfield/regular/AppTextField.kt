@@ -2,7 +2,6 @@ package kz.rymbek.platform.common.core.design.foundation.components.textfield.re
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -33,7 +32,7 @@ fun AppTextField(
     enabled: Boolean = true,
     readOnly: Boolean = false,
     textStyle: TextStyle = LocalTextStyle.current,
-    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Attached(),
+    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Inside(),
     label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
@@ -51,12 +50,7 @@ fun AppTextField(
     scrollState: ScrollState = rememberScrollState(),
     shape: Shape = TextFieldDefaults.shape,
     colors: TextFieldColors = TextFieldDefaults.colors(),
-    contentPadding: PaddingValues =
-        if (label == null || labelPosition is TextFieldLabelPosition.Above) {
-            TextFieldDefaults.contentPaddingWithoutLabel()
-        } else {
-            TextFieldDefaults.contentPaddingWithLabel()
-        },
+    //contentPadding: PaddingValues = TextFieldDefaults.defaultContentPadding(label, labelPosition),
     interactionSource: MutableInteractionSource? = null,
 ) {
     TextField(
@@ -83,7 +77,7 @@ fun AppTextField(
         scrollState = scrollState,
         shape = shape,
         colors = colors,
-        contentPadding = contentPadding,
+        //contentPadding = contentPadding,
         interactionSource = interactionSource,
     )
 }

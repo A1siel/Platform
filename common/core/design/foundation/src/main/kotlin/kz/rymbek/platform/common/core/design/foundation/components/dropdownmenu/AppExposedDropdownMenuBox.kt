@@ -97,7 +97,7 @@ fun <T : Any, KEY : Any> AppExposedDropdownMenuBox(
                 enabled = enabled,
                 readOnly = true,
                 label = label?.let {
-                    { TextFieldLabel(label = it) }
+                    { TextFieldLabel(text = it) }
                 },
                 singleLine = true,
                 isError = errorMessage != null,

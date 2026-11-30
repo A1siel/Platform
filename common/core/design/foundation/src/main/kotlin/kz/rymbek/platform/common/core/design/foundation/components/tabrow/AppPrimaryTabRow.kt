@@ -1,45 +1,69 @@
 package kz.rymbek.platform.common.core.design.foundation.components.tabrow
 
-import AppTab
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.TabIndicatorScope
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import kz.rymbek.platform.common.base.feature.architecture.ITabItem
-import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
-import kz.rymbek.platform.common.core.design.foundation.components.tabrow.base.TabsWithPagerHost
+import androidx.compose.ui.unit.Dp
 
 @Composable
-fun <T : ITabItem> AppPrimaryTabRow(
-    tabItems: List<T>,
+fun AppPrimaryTabRow(
+    selectedTabIndex: Int,
     modifier: Modifier = Modifier,
     containerColor: Color = TabRowDefaults.primaryContainerColor,
     contentColor: Color = TabRowDefaults.primaryContentColor,
-    divider: @Composable () -> Unit = { AppHorizontalDivider() },
-    content: @Composable (page: Int) -> Unit,
+    indicator: @Composable TabIndicatorScope.() -> Unit = {
+        TabRowDefaults.PrimaryIndicator(
+            modifier = Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = true),
+            width = Dp.Unspecified,
+        )
+    },
+    divider: @Composable () -> Unit = @Composable { HorizontalDivider() },
+    tabs: @Composable () -> Unit,
 ) {
-    TabsWithPagerHost(
-        tabItems = tabItems,
-        createTabRow = { selectedTabIndex, onClick ->
-            PrimaryTabRow(
+    PrimaryTabRow(
+        selectedTabIndex = selectedTabIndex,
+        modifier = modifier,
+        containerColor = containerColor,
+        contentColor = contentColor,
+        indicator = indicator,
+        divider = divider,
+        tabs = tabs,
+    )
+}
+
+@Composable
+fun <T> AppPrimaryTabsWithPager(
+    tabItems: List<T>,
+    tabTitle: (T) -> String,
+    modifier: Modifier = Modifier,
+    pagerState: PagerState = rememberPagerState {
+        tabItems.size
+    },
+    pageContent: @Composable (page: Int) -> Unit,
+) {
+    AppTabsWithPager(
+        pagerState = pagerState,
+        modifier = modifier,
+        tabRow = { selectedTabIndex, onTabClick ->
+            AppPrimaryTabRow(
                 selectedTabIndex = selectedTabIndex,
-                modifier = modifier,
-                containerColor = containerColor,
-                contentColor = contentColor,
-                divider = divider,
                 tabs = {
                     tabItems.forEachIndexed { index, item ->
                         AppTab(
                             selected = selectedTabIndex == index,
-                            onClick = { onClick(index) },
-                            title = item.title,
+                            onClick = { onTabClick(index) },
+                            title = tabTitle(item),
                         )
                     }
-                }
+                },
             )
         },
-        pageContent = content
+        pageContent = pageContent,
     )
 }
-

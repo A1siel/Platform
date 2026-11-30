@@ -2,7 +2,6 @@ package kz.rymbek.platform.common.core.design.foundation.components.textfield.se
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
@@ -19,8 +18,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
-import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
-import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldPlaceholder
 
 @Composable
 fun AppSecureTextField(
@@ -28,9 +25,9 @@ fun AppSecureTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     textStyle: TextStyle = LocalTextStyle.current,
-    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Attached(),
+    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Inside(),
     label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
-    placeholder: String = "",
+    placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
     prefix: @Composable (() -> Unit)? = null,
@@ -38,8 +35,9 @@ fun AppSecureTextField(
     supportingText: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     inputTransformation: InputTransformation? = null,
-    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.RevealLastTyped,
-    keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
+    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
+    //textObfuscationCharacter: Char = DefaultObfuscationCharacter,
+    //keyboardOptions: KeyboardOptions = androidx.compose.material3.SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     shape: Shape = TextFieldDefaults.shape,
@@ -59,11 +57,7 @@ fun AppSecureTextField(
         textStyle = textStyle,
         labelPosition = labelPosition,
         label = label,
-        placeholder = {
-            TextFieldPlaceholder(
-                placeholder = placeholder,
-            )
-        },
+        placeholder = placeholder,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         prefix = prefix,
@@ -72,7 +66,8 @@ fun AppSecureTextField(
         isError = isError,
         inputTransformation = inputTransformation,
         textObfuscationMode = textObfuscationMode,
-        keyboardOptions = keyboardOptions,
+        //textObfuscationCharacter = textObfuscationCharacter,
+        //keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         onTextLayout = onTextLayout,
         shape = shape,

@@ -1,57 +1,79 @@
 package kz.rymbek.platform.common.core.design.foundation.components.tabrow
 
-import AppTab
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.TabIndicatorScope
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import kz.rymbek.platform.common.base.feature.architecture.ITabItem
-import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
-import kz.rymbek.platform.common.core.design.foundation.components.tabrow.base.AppTabRowDefaults
-import kz.rymbek.platform.common.core.design.foundation.components.tabrow.base.TabsWithPagerHost
 
 @Composable
-fun <T : ITabItem> AppSecondaryScrollableTabRow(
-    tabItems: List<T>,
+fun AppSecondaryScrollableTabRow(
+    selectedTabIndex: Int,
     modifier: Modifier = Modifier,
-    badge: ((T) -> Int?)? = null,
     scrollState: ScrollState = rememberScrollState(),
     containerColor: Color = TabRowDefaults.secondaryContainerColor,
     contentColor: Color = TabRowDefaults.secondaryContentColor,
-    edgePadding: Dp = AppTabRowDefaults.ScrollableTabRowEdgeStartPadding,
-    divider: @Composable () -> Unit = { AppHorizontalDivider() },
+    edgePadding: Dp = TabRowDefaults.ScrollableTabRowEdgeStartPadding,
+    indicator: @Composable TabIndicatorScope.() -> Unit =
+        @Composable {
+            TabRowDefaults.SecondaryIndicator(
+                Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = false)
+            )
+        },
+    divider: @Composable () -> Unit = @Composable { HorizontalDivider() },
     minTabWidth: Dp = TabRowDefaults.ScrollableTabRowMinTabWidth,
-    content: @Composable (page: Int) -> Unit,
+    tabs: @Composable () -> Unit,
 ) {
-    TabsWithPagerHost(
-        tabItems = tabItems,
+    SecondaryScrollableTabRow(
+        selectedTabIndex = selectedTabIndex,
         modifier = modifier,
-        createTabRow = { selectedTabIndex, onClick ->
-            SecondaryScrollableTabRow(
+        scrollState = scrollState,
+        containerColor = containerColor,
+        contentColor = contentColor,
+        edgePadding = edgePadding,
+        indicator = indicator,
+        divider = divider,
+        minTabWidth = minTabWidth,
+        tabs = tabs,
+    )
+}
+
+@Composable
+fun <T> AppSecondaryScrollableTabsWithPager(
+    tabItems: List<T>,
+    tabTitle: (T) -> String,
+    modifier: Modifier = Modifier,
+    pagerState: PagerState = rememberPagerState {
+        tabItems.size
+    },
+    scrollState: ScrollState = rememberScrollState(),
+    pageContent: @Composable (page: Int) -> Unit,
+) {
+    AppTabsWithPager(
+        pagerState = pagerState,
+        modifier = modifier,
+        tabRow = { selectedTabIndex, onTabClick ->
+            AppSecondaryScrollableTabRow(
                 selectedTabIndex = selectedTabIndex,
                 scrollState = scrollState,
-                containerColor = containerColor,
-                contentColor = contentColor,
-                edgePadding = edgePadding,
-                divider = divider,
-                minTabWidth = minTabWidth,
                 tabs = {
                     tabItems.forEachIndexed { index, item ->
                         AppTab(
                             selected = selectedTabIndex == index,
-                            onClick = { onClick(index) },
-                            title = item.title,
-                            badgeCount = badge?.invoke(item),
+                            onClick = { onTabClick(index) },
+                            title = tabTitle(item),
                         )
                     }
-                }
+                },
             )
         },
-        pageContent = content
+        pageContent = pageContent,
     )
 }
-

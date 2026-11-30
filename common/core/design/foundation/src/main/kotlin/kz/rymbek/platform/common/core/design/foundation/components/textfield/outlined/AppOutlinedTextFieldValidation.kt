@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
@@ -14,18 +15,18 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 fun AppOutlinedTextFieldValidation(
     value: String,
     onValueChange: (String) -> Unit,
-    label: String,
     errorMessage: String?,
     modifier: Modifier = Modifier,
+    label: @Composable (() -> Unit)? = null,
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     AppOutlinedTextField(
-        modifier = modifier,
         value = value,
-        label = label,
         onValueChange = onValueChange,
+        modifier = modifier,
+        label = label,
         enabled = enabled,
         isError = errorMessage != null,
         supportingText = errorMessage?.let { { ValidationSupportingText(it) } },
@@ -37,9 +38,9 @@ fun AppOutlinedTextFieldValidation(
 @Composable
 fun AppOutlinedTextFieldValidation(
     state: TextFieldState,
-    label: String,
     errorMessage: String?,
     modifier: Modifier = Modifier,
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
     onKeyboardAction: KeyboardActionHandler? = null,

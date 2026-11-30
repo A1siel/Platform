@@ -1,3 +1,5 @@
+package kz.rymbek.platform.common.core.design.foundation.components.tabrow
+
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -43,7 +45,7 @@ fun AppTab(
                 )
             }
         )
-        
+
         if (badgeCount != null && badgeCount > 0) {
             AppBadge(
                 modifier = Modifier

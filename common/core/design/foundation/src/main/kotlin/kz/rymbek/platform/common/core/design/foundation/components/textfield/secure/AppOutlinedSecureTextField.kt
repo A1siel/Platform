@@ -1,8 +1,6 @@
 package kz.rymbek.platform.common.core.design.foundation.components.textfield.secure
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
@@ -12,14 +10,13 @@ import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldLabelPosition
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
-import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
-import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
 
 @Composable
 fun AppOutlinedSecureTextField(
@@ -27,8 +24,8 @@ fun AppOutlinedSecureTextField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     textStyle: TextStyle = LocalTextStyle.current,
-    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Attached(),
-    label: String = "",
+    labelPosition: TextFieldLabelPosition = TextFieldLabelPosition.Cutout(),
+    label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
@@ -37,13 +34,15 @@ fun AppOutlinedSecureTextField(
     supportingText: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     inputTransformation: InputTransformation? = null,
-    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.RevealLastTyped,
-    keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
+    textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
+    //textObfuscationCharacter: Char = DefaultObfuscationCharacter,
+    //keyboardOptions: KeyboardOptions = androidx.compose.material3.SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     shape: Shape = OutlinedTextFieldDefaults.shape,
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
-    contentPadding: PaddingValues = OutlinedTextFieldDefaults.contentPadding(),
+    /*contentPadding: PaddingValues =
+        OutlinedTextFieldDefaults.defaultContentPadding(label, labelPosition),*/
     interactionSource: MutableInteractionSource? = null,
 ) {
     OutlinedSecureTextField(
@@ -52,11 +51,7 @@ fun AppOutlinedSecureTextField(
         enabled = enabled,
         textStyle = textStyle,
         labelPosition = labelPosition,
-        label = {
-            TextFieldLabel(
-                label = label
-            )
-        },
+        label = label,
         placeholder = placeholder,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
@@ -66,12 +61,13 @@ fun AppOutlinedSecureTextField(
         isError = isError,
         inputTransformation = inputTransformation,
         textObfuscationMode = textObfuscationMode,
-        keyboardOptions = keyboardOptions,
+        //textObfuscationCharacter = textObfuscationCharacter,
+        //keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         onTextLayout = onTextLayout,
         shape = shape,
         colors = colors,
-        contentPadding = contentPadding,
+        //contentPadding = contentPadding,
         interactionSource = interactionSource,
     )
 }

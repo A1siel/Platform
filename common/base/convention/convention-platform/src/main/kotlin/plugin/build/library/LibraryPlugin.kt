@@ -2,6 +2,7 @@ package plugin.build.library
 
 import com.android.build.api.dsl.LibraryExtension
 import kz.rymbek.platform.common.base.convention.configureKotlinAndroid
+import kz.rymbek.platform.common.base.convention.configureSpotlessForAndroid
 import kz.rymbek.platform.common.base.convention.extensions.applyPlugin
 import kz.rymbek.platform.common.base.convention.extensions.platformLibs
 import org.gradle.api.Plugin
@@ -23,7 +24,7 @@ class LibraryPlugin : Plugin<Project> {
                         .lowercase() + "_"
             }
 
-            //configureSpotlessForAndroid()
+            configureSpotlessForAndroid()
         }
     }
 }

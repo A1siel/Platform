@@ -3,6 +3,7 @@ package plugin.build.application
 import com.android.build.api.dsl.ApplicationExtension
 import kz.rymbek.platform.common.base.convention.AppBuildType
 import kz.rymbek.platform.common.base.convention.configureKotlinAndroid
+import kz.rymbek.platform.common.base.convention.configureSpotlessForAndroid
 import kz.rymbek.platform.common.base.convention.extensions.applyPlugin
 import kz.rymbek.platform.common.base.convention.extensions.implementation
 import kz.rymbek.platform.common.base.convention.extensions.platformLibs
@@ -55,7 +56,7 @@ class ApplicationPlugin : Plugin<Project> {
                 }
             }
 
-            //configureSpotlessForAndroid()
+            configureSpotlessForAndroid()
 
             dependencies {
                 implementation(":platform:common:base:app")

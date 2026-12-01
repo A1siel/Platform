@@ -1,5 +1,6 @@
 package kz.rymbek.platform.common.core.design.foundation.components.topappbar
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -12,14 +13,15 @@ import androidx.compose.ui.unit.Dp
 
 @Composable
 fun AppCenterAlignedTopAppBar(
-    title: @Composable (() -> Unit),
+    title: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     expandedHeight: Dp = TopAppBarDefaults.TopAppBarExpandedHeight,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(),
-    scrollBehavior: TopAppBarScrollBehavior? = null
+    scrollBehavior: TopAppBarScrollBehavior? = null,
+    contentPadding: PaddingValues = TopAppBarDefaults.ContentPadding,
 ) {
     CenterAlignedTopAppBar(
         title = title,
@@ -30,5 +32,6 @@ fun AppCenterAlignedTopAppBar(
         windowInsets = windowInsets,
         colors = colors,
         scrollBehavior = scrollBehavior,
+        contentPadding = contentPadding,
     )
 }

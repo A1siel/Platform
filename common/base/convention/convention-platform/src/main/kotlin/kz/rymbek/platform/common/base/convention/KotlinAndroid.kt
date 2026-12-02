@@ -6,18 +6,17 @@ import kz.rymbek.platform.common.base.convention.extensions.projectJavaVersion
 import kz.rymbek.platform.common.base.convention.extensions.projectJvmTarget
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
-import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinBaseExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-
 
 internal fun Project.configureKotlinAndroid(
     commonExtension: CommonExtension,
 ) {
     commonExtension.apply {
         compileSdk = platformLibs.versions.compileSdk.get().toInt()
+        compileSdkMinor = platformLibs.versions.compileSdkMinor.get().toInt()
 
         defaultConfig.apply {
             minSdk = platformLibs.versions.minSdk.get().toInt()
@@ -50,7 +49,7 @@ private inline fun <reified T : KotlinBaseExtension> Project.configureKotlin() =
         else -> TODO("Unsupported project extension $this ${T::class}")
     }.apply {
         jvmTarget.set(projectJvmTarget)
-        allWarningsAsErrors = warningsAsErrors
+        allWarningsAsErrors.set(warningsAsErrors)
         freeCompilerArgs.addAll(
             "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",

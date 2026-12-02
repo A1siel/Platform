@@ -1,9 +1,9 @@
 package kz.rymbek.platform.common.base.convention
 
 import com.diffplug.gradle.spotless.SpotlessExtension
+import kz.rymbek.platform.common.base.convention.extensions.applyPlugin
 import kz.rymbek.platform.common.base.convention.extensions.platformLibs
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.configure
 
 internal fun Project.configureSpotlessForAndroid() {
@@ -24,7 +24,7 @@ internal fun Project.configureSpotlessForJvm() {
 }
 
 internal fun Project.configureSpotlessForRootProject() {
-    apply(platformLibs.plugins.spotless)
+    applyPlugin(platformLibs.plugins.spotless)
     extensions.configure<SpotlessExtension> {
         kotlin {
             target("convention/core/src/**/*.kt")
@@ -47,7 +47,7 @@ internal fun Project.configureSpotlessForRootProject() {
 }
 
 private fun Project.configureSpotlessCommon() {
-    apply(platformLibs.plugins.spotless)
+    applyPlugin(platformLibs.plugins.spotless)
     extensions.configure<SpotlessExtension> {
         kotlin {
             target("src/**/*.kt")

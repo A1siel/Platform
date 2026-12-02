@@ -9,9 +9,9 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuItemColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.core.design.foundation.components.image.AppAsyncImage
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
 
 @Composable
 fun AppDropdownMenuItem(
@@ -39,7 +39,7 @@ fun AppDropdownMenuItem(
             if (trailingImageData != null) {
                 AppAsyncImage(
                     modifier = Modifier
-                        .size(100.dp),
+                        .size(PlatformImageSize.lg),
                     model = trailingImageData,
                 )
             }

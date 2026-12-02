@@ -14,6 +14,7 @@ object PlatformAspectRatio {
     const val PORTRAIT_CARD = 4f / 5f // 4:5 (Идеально для ленты новостей, "Instagram-style")
     const val PORTRAIT_STANDARD = 3f / 4f // 3:4 (Классический вертикальный контент)
     const val PORTRAIT_POSTER = 2f / 3f // 2:3 (Обложки фильмов, книг, тайтлов)
+    const val PORTRAIT_POSTER_7_10 = 7f / 10f
     const val PORTRAIT_STORY = 9f / 16f // 9:16 (Stories, Shorts, вертикальные видео)
 
     const val GOLDEN_RATIO = 1.618f // 1.618:1 (Для эстетически выверенных макетов)

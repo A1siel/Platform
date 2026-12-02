@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
@@ -41,10 +40,10 @@ private const val LOADING_KEY = "collapsing_toolbar_loading"
 object CollapsingToolbarDefaults {
 
     /** Соотношение сторон шапки (ширина / высота), как в [Modifier.aspectRatio]. */
-    const val AspectRatio = PlatformAspectRatio.PORTRAIT_POSTER
+    const val AspectRatio = PlatformAspectRatio.PORTRAIT_POSTER_7_10
 
     /** Потолок высоты шапки в долях от высоты окна: не даёт постеру занять весь экран в ландшафте. */
-    const val MaxHeightFraction = 0.6f
+    const val MaxHeightFraction = 0.7f
 
     /** Скорость постера относительно прокрутки: 1f — без параллакса, 0f — стоит на месте. */
     const val ParallaxFraction = 0.5f
@@ -153,7 +152,6 @@ private fun CollapsingHeader(
                         // Сдвигаем постер обратно, чтобы он двигался медленнее — это и есть параллакс.
                         translationY = size.height * fraction * (1f - parallaxFraction)
                     },
-                contentScale = ContentScale.Crop,
             )
         }
     )

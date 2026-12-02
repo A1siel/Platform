@@ -123,4 +123,3 @@ object AppImageDefaults {
     private fun rememberColorPainter(color: Color): Painter =
         remember(color) { ColorPainter(color) }
 }
-

@@ -31,12 +31,17 @@ abstract class BaseConverter<T>(
 
     @TypeConverter
     fun toMap(data: String): Map<String, T> =
-        if (data.isBlank()) emptyMap() else Json.decodeFromString(
-            MapSerializer(
-                String.serializer(),
-                serializer
-            ), data
-        )
+        if (data.isBlank()) {
+            emptyMap()
+        } else {
+            Json.decodeFromString(
+                MapSerializer(
+                    String.serializer(),
+                    serializer
+                ),
+                data
+            )
+        }
 
     @TypeConverter
     fun mapToString(data: Map<String, T>): String =

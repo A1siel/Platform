@@ -24,13 +24,25 @@ object DateUtils {
     )
 
     private val FORMATTED_DATE_TIME = LocalDateTime.Format {
-        year(); char('-'); monthNumber(Padding.ZERO); char('-'); day(Padding.ZERO)
+        year()
+        char('-')
+        monthNumber(Padding.ZERO)
+        char('-')
+        day(Padding.ZERO)
         char('/')
-        hour(); char(':'); minute(); char(':'); second()
+        hour()
+        char(':')
+        minute()
+        char(':')
+        second()
     }
 
     private val FORMATTED_MONTH = LocalDateTime.Format {
-        day(Padding.NONE); char(' '); monthName(RUSSIAN_ABBREVIATED); char(' '); year()
+        day(Padding.NONE)
+        char(' ')
+        monthName(RUSSIAN_ABBREVIATED)
+        char(' ')
+        year()
     }
 
     private val currentTimeZone: TimeZone

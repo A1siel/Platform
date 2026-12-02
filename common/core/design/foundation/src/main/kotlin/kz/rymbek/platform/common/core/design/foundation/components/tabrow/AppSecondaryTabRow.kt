@@ -66,4 +66,3 @@ fun <T> AppSecondaryTabsWithPager(
         pageContent = pageContent,
     )
 }
-

@@ -50,8 +50,10 @@ internal class NavigatorImpl(
     override fun navigateBack() {
         when {
             !navigationState.isAtTopLevel -> navigationState.currentSubStack.removeLastOrNull()
+
             navigationState.currentTopLevelKey == navigationState.startKey ->
                 error("You cannot go back from the start route")
+
             // We're at the base of the current sub stack, go back to the previous top level
             // stack.
             else -> navigationState.topLevelStack.removeLastOrNull()

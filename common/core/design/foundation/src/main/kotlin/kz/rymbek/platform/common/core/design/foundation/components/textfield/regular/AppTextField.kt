@@ -50,7 +50,7 @@ fun AppTextField(
     scrollState: ScrollState = rememberScrollState(),
     shape: Shape = TextFieldDefaults.shape,
     colors: TextFieldColors = TextFieldDefaults.colors(),
-    //contentPadding: PaddingValues = TextFieldDefaults.defaultContentPadding(label, labelPosition),
+    // contentPadding: PaddingValues = TextFieldDefaults.defaultContentPadding(label, labelPosition),
     interactionSource: MutableInteractionSource? = null,
 ) {
     TextField(
@@ -77,7 +77,7 @@ fun AppTextField(
         scrollState = scrollState,
         shape = shape,
         colors = colors,
-        //contentPadding = contentPadding,
+        // contentPadding = contentPadding,
         interactionSource = interactionSource,
     )
 }

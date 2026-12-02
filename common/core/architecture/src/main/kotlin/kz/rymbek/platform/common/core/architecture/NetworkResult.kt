@@ -64,7 +64,9 @@ fun <Model> Flow<NetworkResult<Model>>.onSuccessUnit(
             action(result.data)
             NetworkResult.Success(Unit)
         }
+
         is NetworkResult.Error -> NetworkResult.Error(result.exception)
+
         NetworkResult.Loading -> NetworkResult.Loading
     }.toResultFlow()
 }
@@ -80,7 +82,6 @@ fun <T> NetworkResult<T>.toDataResult(): DataResult<T> = when (this) {
  */
 fun <T> Flow<NetworkResult<T>>.mapToDataResult(): Flow<DataResult<T>> =
     this.map { it.toDataResult() }
-
 
 /**
  * Конвертирует технический NetworkResult в старый ResultFlow.

@@ -29,7 +29,6 @@ fun AppCircularProgressIndicator(
     )
 }
 
-
 @Composable
 fun AppCircularProgressIndicator(
     modifier: Modifier = Modifier,

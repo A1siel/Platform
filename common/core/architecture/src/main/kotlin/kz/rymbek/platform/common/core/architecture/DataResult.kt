@@ -8,13 +8,22 @@ import kotlinx.coroutines.flow.onStart
 
 sealed interface DataResult<out T> {
     data class Success<out T>(val data: T) : DataResult<T>
+
+    /**
+     * @property data Ранее загруженные данные, доступные при ошибке.
+     */
     data class Error<out T>(
         val exception: Throwable,
-        val data: T? = null  // кэш остаётся при ошибке
+        val data: T? = null
     ) : DataResult<T>
+
+    /**
+     * @property data Ранее загруженные данные, доступные во время загрузки.
+     */
     data class Loading<out T>(
-        val data: T? = null  // кэш виден пока грузится
+        val data: T? = null
     ) : DataResult<T>
+
     data object Initial : DataResult<Nothing>
     data object Empty : DataResult<Nothing>
 }
@@ -28,12 +37,13 @@ val DataResult<*>.isEmpty get() = this is DataResult.Empty
 /**
  * Самый важный аксессуар. Пытается достать данные из ЛЮБОГО состояния.
  */
-val <T> DataResult<T>.dataOrNull: T? get() = when (this) {
-    is DataResult.Success -> data
-    is DataResult.Error -> data
-    is DataResult.Loading -> data
-    else -> null
-}
+val <T> DataResult<T>.dataOrNull: T?
+    get() = when (this) {
+        is DataResult.Success -> data
+        is DataResult.Error -> data
+        is DataResult.Loading -> data
+        else -> null
+    }
 
 fun <T> DataResult<T>.getOrThrow(): T = when (this) {
     is DataResult.Success -> data

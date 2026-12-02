@@ -14,11 +14,14 @@ fun <T> DataResultHandler(
 ) {
     when (result) {
         is DataResult.Initial -> initial()
+
         is DataResult.Empty -> empty()
+
         is DataResult.Loading -> {
             // Если данные в Loading есть — вызываем success, если нет — loading
             result.data?.let { success(it) } ?: loading()
         }
+
         is DataResult.Error -> {
             // Если данные в Error есть — показываем их и вызываем ошибку (снекбар)
             result.data?.let {
@@ -26,6 +29,7 @@ fun <T> DataResultHandler(
                 error(result.exception)
             } ?: error(result.exception)
         }
+
         is DataResult.Success -> success(result.data)
     }
 }

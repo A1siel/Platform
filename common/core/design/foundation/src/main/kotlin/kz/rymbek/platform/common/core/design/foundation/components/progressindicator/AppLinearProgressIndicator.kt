@@ -53,4 +53,3 @@ fun AppLinearProgressIndicator(
         gapSize = gapSize,
     )
 }
-

@@ -43,7 +43,7 @@ fun AppListItem(
 }
 
 @Composable
-fun ListItem(
+fun AppListItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -82,7 +82,7 @@ fun ListItem(
 }
 
 @Composable
-fun ListItem(
+fun AppListItem(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -123,7 +123,7 @@ fun ListItem(
 }
 
 @Composable
-fun ListItem(
+fun AppListItem(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,

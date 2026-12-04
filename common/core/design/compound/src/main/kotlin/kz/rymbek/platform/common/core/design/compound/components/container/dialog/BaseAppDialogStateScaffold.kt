@@ -23,7 +23,8 @@ internal fun BaseAppDialogStateScaffold(
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     appSnackbarState: AppSnackbarState = rememberAppSnackbarState(),
-    onSnackbarClick: () -> Unit = {},
+    snackbarActionLabel: String? = null,
+    onSnackbarActionClick: () -> Unit = {},
     floatingActionButton: @Composable (() -> Unit) = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     containerColor: Color = Color.Transparent,
@@ -53,8 +54,8 @@ internal fun BaseAppDialogStateScaffold(
                 is ResultFlow.Error -> {
                     appSnackbarState.showSnackbar(
                         message = "Ошибка: ${state.exception.message}",
-                        actionLabel = "Скрыть",
-                        onActionClick = onSnackbarClick
+                        actionLabel = snackbarActionLabel,
+                        onActionClick = onSnackbarActionClick
                     )
                 }
 

@@ -18,7 +18,7 @@ class AppSnackbarState(
     fun showSnackbar(
         message: String,
         actionLabel: String? = null,
-        withDismissAction: Boolean = actionLabel != null,
+        withDismissAction: Boolean = true,
         duration: SnackbarDuration =
             if (actionLabel == null) SnackbarDuration.Short else SnackbarDuration.Indefinite,
         onDismissClick: () -> Unit = {},

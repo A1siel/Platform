@@ -10,14 +10,11 @@ import androidx.compose.ui.Modifier
 fun AppSnackbarHost(
     hostState: SnackbarHostState,
     modifier: Modifier = Modifier,
+    snackbar: @Composable (SnackbarData) -> Unit = { AppSnackbar(it) },
 ) {
     SnackbarHost(
         hostState = hostState,
         modifier = modifier,
-        snackbar = { snackbarData: SnackbarData ->
-            AppSnackbar(
-                snackbarData = snackbarData,
-            )
-        }
+        snackbar = snackbar,
     )
 }

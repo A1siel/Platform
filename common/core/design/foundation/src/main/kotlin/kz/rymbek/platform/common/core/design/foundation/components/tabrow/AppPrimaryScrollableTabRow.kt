@@ -49,11 +49,9 @@ fun AppPrimaryScrollableTabRow(
 @Composable
 fun <T> AppPrimaryScrollableTabsWithPager(
     tabItems: List<T>,
-    tabTitle: (T) -> String,
+    tab: @Composable (item: T, selected: Boolean, onClick: () -> Unit) -> Unit,
     modifier: Modifier = Modifier,
-    pagerState: PagerState = rememberPagerState {
-        tabItems.size
-    },
+    pagerState: PagerState = rememberPagerState { tabItems.size },
     scrollState: ScrollState = rememberScrollState(),
     pageContent: @Composable (page: Int) -> Unit,
 ) {
@@ -66,11 +64,7 @@ fun <T> AppPrimaryScrollableTabsWithPager(
                 scrollState = scrollState,
                 tabs = {
                     tabItems.forEachIndexed { index, item ->
-                        AppTab(
-                            selected = selectedTabIndex == index,
-                            onClick = { onTabClick(index) },
-                            title = tabTitle(item),
-                        )
+                        tab(item, selectedTabIndex == index) { onTabClick(index) }
                     }
                 },
             )

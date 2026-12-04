@@ -161,6 +161,7 @@ private fun CollapsingHeader(
             .clipToBounds(),
         content = {
             AppAsyncImage(
+                model = imageModel,
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer {
@@ -171,7 +172,6 @@ private fun CollapsingHeader(
                         // Берём реальный сдвиг в пикселях, а не fraction: у fraction свой диапазон.
                         translationY = state.scrolledPx * (1f - parallaxFraction)
                     },
-                model = imageModel,
                 // Fit (дефолт Coil) оставляет пустые поля по бокам, если пропорции картинки
                 // и шапки не совпадают. Crop заполняет шапку целиком, TopCenter не режет верх постера.
                 contentScale = ContentScale.Crop,

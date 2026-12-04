@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun AppBadgedBox(
-    badge: @Composable (BoxScope.() -> Unit),
+    badge: @Composable BoxScope.() -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {

@@ -3,9 +3,11 @@ package kz.rymbek.platform.common.core.architecture
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.transform
 import kz.rymbek.platform.common.core.architecture.ResultFlow.Empty
 import kz.rymbek.platform.common.core.architecture.ResultFlow.Error
 import kz.rymbek.platform.common.core.architecture.ResultFlow.Initial
@@ -242,3 +244,27 @@ fun <T> DataResult<T>.asResultFlow(): ResultFlow<T> = when (this) {
  */
 fun <T> Flow<DataResult<T>>.asResultFlowBridge(): Flow<ResultFlow<T>> =
     this.map { it.asResultFlow() }
+
+/**
+ * Преобразует успешный результат в другой Flow<ResultFlow>,
+ * передавая остальные состояния без изменений.
+ *
+ * Success -> transform(data)
+ * Error -> Error
+ * Loading -> Loading
+ * Initial -> Initial
+ * Empty -> Empty
+ *
+ * Внутренние Flow собираются последовательно.
+ */
+fun <T, R> Flow<ResultFlow<T>>.flatMapResult(
+    transformSuccess: suspend (T) -> Flow<ResultFlow<R>>,
+): Flow<ResultFlow<R>> = transform { result ->
+    when (result) {
+        is Success -> emitAll(transformSuccess(result.data))
+        is Error -> emit(result)
+        Loading -> emit(Loading)
+        Initial -> emit(Initial)
+        Empty -> emit(Empty)
+    }
+}

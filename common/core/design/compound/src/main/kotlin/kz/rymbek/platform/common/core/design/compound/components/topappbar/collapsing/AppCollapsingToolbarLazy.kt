@@ -35,11 +35,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarNavigationIcon
 import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarTitle
+import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.image.AppAsyncImage
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.column.AppLazyColumn
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppLinearProgressIndicator
-import kz.rymbek.platform.common.core.design.foundation.components.topappbar.AppTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformAspectRatio
 
 private const val HEADER_KEY = "collapsing_toolbar_header"

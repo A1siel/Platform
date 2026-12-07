@@ -1,4 +1,4 @@
-package kz.rymbek.platform.common.core.design.foundation.components.topappbar
+package kz.rymbek.platform.common.core.design.foundation.components.appbar
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.BottomAppBarScrollBehavior
+import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,7 +26,7 @@ fun AppFlexibleBottomAppBar(
     scrollBehavior: BottomAppBarScrollBehavior? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    AppFlexibleBottomAppBar(
+    FlexibleBottomAppBar(
         modifier = modifier,
         containerColor = containerColor,
         contentColor = contentColor,

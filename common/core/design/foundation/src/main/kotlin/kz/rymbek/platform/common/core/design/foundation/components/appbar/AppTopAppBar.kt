@@ -1,4 +1,4 @@
-package kz.rymbek.platform.common.core.design.foundation.components.topappbar
+package kz.rymbek.platform.common.core.design.foundation.components.appbar
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -38,7 +38,7 @@ fun AppTopAppBar(
 }
 
 @Composable
-fun TopAppBar(
+fun AppTopAppBar(
     title: @Composable () -> Unit,
     subtitle: @Composable () -> Unit,
     modifier: Modifier = Modifier,

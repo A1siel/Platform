@@ -26,11 +26,11 @@ fun AppOutlinedTextFieldPassword(
         modifier = modifier,
         label = { TextFieldLabel(text = label) },
         textObfuscationMode =
-            if (passwordHidden) {
-                TextObfuscationMode.RevealLastTyped
-            } else {
-                TextObfuscationMode.Visible
-            },
+        if (passwordHidden) {
+            TextObfuscationMode.RevealLastTyped
+        } else {
+            TextObfuscationMode.Visible
+        },
         trailingIcon = {
             val icon = if (passwordHidden) {
                 PlatformIcons.OutlinedVisibilityOff

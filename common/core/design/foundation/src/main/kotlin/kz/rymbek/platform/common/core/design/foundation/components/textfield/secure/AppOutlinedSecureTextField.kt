@@ -1,6 +1,7 @@
 package kz.rymbek.platform.common.core.design.foundation.components.textfield.secure
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
 
 @Composable
 fun AppOutlinedSecureTextField(
@@ -36,7 +38,7 @@ fun AppOutlinedSecureTextField(
     inputTransformation: InputTransformation? = null,
     textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
     // textObfuscationCharacter: Char = DefaultObfuscationCharacter,
-    // keyboardOptions: KeyboardOptions = androidx.compose.material3.SecureTextFieldKeyboardOptions,
+    keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     shape: Shape = OutlinedTextFieldDefaults.shape,
@@ -62,7 +64,7 @@ fun AppOutlinedSecureTextField(
         inputTransformation = inputTransformation,
         textObfuscationMode = textObfuscationMode,
         // textObfuscationCharacter = textObfuscationCharacter,
-        // keyboardOptions = keyboardOptions,
+        keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         onTextLayout = onTextLayout,
         shape = shape,

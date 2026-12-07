@@ -6,8 +6,8 @@ import androidx.compose.runtime.Composable
 import kz.rymbek.platform.common.base.feature.architecture.IEvent
 import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarNavigationIcon
 import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarTitle
+import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppCenterAlignedTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.components.scaffold.AppScaffold
-import kz.rymbek.platform.common.core.design.foundation.components.topappbar.AppCenterAlignedTopAppBar
 import kz.rymbek.platform.common.feature.settings.theme.viewmodel.event.SettingsThemeEvent
 import kz.rymbek.platform.common.feature.settings.theme.viewmodel.state.SettingsThemeUiState
 

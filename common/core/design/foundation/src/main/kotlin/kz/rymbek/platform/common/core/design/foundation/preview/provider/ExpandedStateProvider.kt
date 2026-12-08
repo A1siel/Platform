@@ -1,4 +1,4 @@
-package kz.rymbek.platform.common.core.design.foundation.components.fab
+package kz.rymbek.platform.common.core.design.foundation.preview.provider
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 

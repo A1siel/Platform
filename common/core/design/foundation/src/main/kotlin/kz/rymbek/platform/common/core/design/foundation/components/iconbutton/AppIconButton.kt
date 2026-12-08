@@ -4,22 +4,25 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.IconButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppIconButton(
-    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    tintIcon: Color = LocalContentColor.current,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
+    shape: Shape = IconButtonDefaults.standardShape,
+    content: @Composable () -> Unit,
 ) {
     IconButton(
         onClick = onClick,
@@ -27,11 +30,61 @@ fun AppIconButton(
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
+        shape = shape,
+        content = content
+    )
+}
+
+@Composable
+fun AppIconButton(
+    onClick: () -> Unit,
+    shapes: IconButtonShapes,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable () -> Unit,
+) {
+    IconButton(
+        onClick = onClick,
+        shapes = shapes,
+        modifier = modifier,
+        enabled = enabled,
+        colors = colors,
+        interactionSource = interactionSource,
+        content = content
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppIconButtonPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppIconButton(
+        onClick = {},
+        enabled = enabled,
         content = {
             AppIcon(
-                imageVector = icon,
-                tint = tintIcon,
+                imageVector = PlatformIcons.FilledCheck,
+                contentDescription = "Check",
             )
-        }
+        },
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppIconButtonShapesPreview() {
+    AppIconButton(
+        onClick = {},
+        shapes = IconButtonDefaults.shapes(),
+        content = {
+            AppIcon(
+                imageVector = PlatformIcons.FilledCheck,
+                contentDescription = "Check",
+            )
+        },
     )
 }

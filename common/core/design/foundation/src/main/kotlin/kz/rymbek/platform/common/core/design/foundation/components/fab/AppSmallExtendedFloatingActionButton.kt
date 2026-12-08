@@ -66,9 +66,6 @@ fun AppSmallExtendedFloatingActionButton(
     )
 }
 
-/**
- * Preview of the custom content overload.
- */
 @ComponentPreviews
 @Composable
 private fun AppSmallExtendedFloatingActionButtonContentPreview() {
@@ -82,9 +79,6 @@ private fun AppSmallExtendedFloatingActionButtonContentPreview() {
     )
 }
 
-/**
- * Preview of the icon and text overload.
- */
 @ComponentPreviews
 @Composable
 private fun AppSmallExtendedFloatingActionButtonSlotsPreview(
@@ -107,4 +101,3 @@ private fun AppSmallExtendedFloatingActionButtonSlotsPreview(
         },
     )
 }
-

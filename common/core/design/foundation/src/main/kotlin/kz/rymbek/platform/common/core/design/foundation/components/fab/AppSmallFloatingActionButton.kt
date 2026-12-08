@@ -9,6 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSmallFloatingActionButton(
@@ -30,5 +33,19 @@ fun AppSmallFloatingActionButton(
         elevation = elevation,
         interactionSource = interactionSource,
         content = content,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSmallFloatingActionButtonPreview() {
+    AppSmallFloatingActionButton(
+        onClick = {},
+        content = {
+            AppIcon(
+                imageVector = PlatformIcons.FilledCheck,
+                contentDescription = "Check",
+            )
+        },
     )
 }

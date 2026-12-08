@@ -2,7 +2,6 @@ package kz.rymbek.platform.common.core.design.foundation.components.fab
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonElevation
 import androidx.compose.material3.MediumExtendedFloatingActionButton
@@ -11,10 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
-import kz.rymbek.platform.common.core.design.foundation.components.spacer.AppSpacer
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
-import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
@@ -73,25 +71,27 @@ fun AppMediumExtendedFloatingActionButton(
 private fun AppMediumExtendedFloatingActionButtonContentPreview() {
     AppMediumExtendedFloatingActionButton(
         onClick = {},
-    ) {
-        AppIcon(
-            imageVector = PlatformIcons.FilledCheck,
-        )
-        AppSpacer(modifier = Modifier.width(PlatformPaddings.default))
-        AppText(
-            text = "Extended FAB",
-        )
-    }
+        content = {
+            AppText(
+                text = "Extended FAB",
+            )
+        }
+    )
 }
 
 @ComponentPreviews
 @Composable
-private fun AppMediumExtendedFloatingActionButtonSlotsPreview() {
+private fun AppMediumExtendedFloatingActionButtonSlotsPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
     AppMediumExtendedFloatingActionButton(
         onClick = {},
+        expanded = expanded,
         icon = {
             AppIcon(
                 imageVector = PlatformIcons.FilledCheck,
+                contentDescription = "Create item",
             )
         },
         text = {

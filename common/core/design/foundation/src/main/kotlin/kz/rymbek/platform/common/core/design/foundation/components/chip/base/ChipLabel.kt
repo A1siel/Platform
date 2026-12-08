@@ -5,7 +5,7 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 
 @Composable
 fun ChipLabel(
-    label: String
+    text: String
 ) {
-    AppText(text = label)
+    AppText(text = text)
 }

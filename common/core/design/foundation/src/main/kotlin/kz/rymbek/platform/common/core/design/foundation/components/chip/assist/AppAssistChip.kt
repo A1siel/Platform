@@ -11,12 +11,11 @@ import androidx.compose.material3.ChipElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
 
 @Composable
 fun AppAssistChip(
-    label: String,
     onClick: () -> Unit,
+    label: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
@@ -31,7 +30,7 @@ fun AppAssistChip(
 ) {
     AssistChip(
         onClick = onClick,
-        label = { ChipLabel(label) },
+        label = label,
         modifier = modifier,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,

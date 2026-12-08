@@ -11,12 +11,11 @@ import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
 
 @Composable
 fun AppElevatedAssistChip(
     onClick: () -> Unit,
-    label: String,
+    label: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     leadingIcon: @Composable (() -> Unit)? = null,
@@ -27,11 +26,11 @@ fun AppElevatedAssistChip(
     border: BorderStroke? = null,
     horizontalArrangement: Arrangement.Horizontal = AssistChipDefaults.horizontalArrangement(),
     contentPadding: PaddingValues = AssistChipDefaults.ContentPadding,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
 ) {
     ElevatedAssistChip(
         onClick = onClick,
-        label = { ChipLabel(label) },
+        label = label,
         modifier = modifier,
         enabled = enabled,
         leadingIcon = leadingIcon,

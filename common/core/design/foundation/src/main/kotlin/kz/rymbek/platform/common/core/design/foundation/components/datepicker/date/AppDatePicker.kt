@@ -12,10 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
-import kz.rymbek.platform.common.core.design.foundation.components.background.ThemePreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
 
-@ThemePreviews
+@ComponentPreviews
 @Composable
 fun AppDatePickerPreview() {
     AppTheme {

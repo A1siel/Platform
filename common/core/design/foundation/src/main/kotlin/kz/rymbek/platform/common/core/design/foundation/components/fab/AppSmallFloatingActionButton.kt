@@ -9,12 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
-import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 
 @Composable
 fun AppSmallFloatingActionButton(
-    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = FloatingActionButtonDefaults.smallShape,
@@ -22,6 +19,7 @@ fun AppSmallFloatingActionButton(
     contentColor: Color = contentColorFor(containerColor),
     elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(),
     interactionSource: MutableInteractionSource? = null,
+    content: @Composable () -> Unit,
 ) {
     SmallFloatingActionButton(
         onClick = onClick,
@@ -31,10 +29,6 @@ fun AppSmallFloatingActionButton(
         contentColor = contentColor,
         elevation = elevation,
         interactionSource = interactionSource,
-        content = {
-            AppIcon(
-                imageVector = icon,
-            )
-        },
+        content = content,
     )
 }

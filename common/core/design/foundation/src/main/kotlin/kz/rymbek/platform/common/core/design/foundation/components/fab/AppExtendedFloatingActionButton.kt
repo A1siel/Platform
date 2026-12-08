@@ -5,15 +5,16 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonElevation
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppExtendedFloatingActionButton(
@@ -40,8 +41,8 @@ fun AppExtendedFloatingActionButton(
 
 @Composable
 fun AppExtendedFloatingActionButton(
-    text: String,
-    icon: ImageVector,
+    text: @Composable () -> Unit,
+    icon: @Composable () -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     expanded: Boolean = true,
@@ -52,17 +53,8 @@ fun AppExtendedFloatingActionButton(
     interactionSource: MutableInteractionSource? = null,
 ) {
     ExtendedFloatingActionButton(
-        text = {
-            AppText(
-                text = text,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        },
-        icon = {
-            AppIcon(
-                imageVector = icon,
-            )
-        },
+        text = text,
+        icon = icon,
         onClick = onClick,
         modifier = modifier,
         expanded = expanded,
@@ -71,5 +63,41 @@ fun AppExtendedFloatingActionButton(
         contentColor = contentColor,
         elevation = elevation,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppExtendedFloatingActionButtonContentPreview() {
+    AppExtendedFloatingActionButton(
+        onClick = {},
+        content = {
+            AppText(
+                text = "Extended FAB",
+            )
+        },
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppExtendedFloatingActionButtonSlotsPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
+    AppExtendedFloatingActionButton(
+        text = {
+            AppText(
+                text = "Extended FAB",
+            )
+        },
+        icon = {
+            AppIcon(
+                imageVector = PlatformIcons.FilledCheck,
+                contentDescription = "Create item",
+            )
+        },
+        onClick = {},
+        expanded = expanded,
     )
 }

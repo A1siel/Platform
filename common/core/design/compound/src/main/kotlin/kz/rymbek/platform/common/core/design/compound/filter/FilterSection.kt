@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
 import kz.rymbek.platform.common.core.design.foundation.components.chip.filter.AppFilterChip
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppFlowRow
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
@@ -35,7 +36,7 @@ fun <T> FilterSection(
                         AppFilterChip(
                             selected = isSelected,
                             onClick = { onItemClick(item) },
-                            label = labelProvider(item),
+                            label = { ChipLabel(text = labelProvider(item)) },
                             leadingIcon = if (isSelected) {
                                 {
                                     AppIcon(

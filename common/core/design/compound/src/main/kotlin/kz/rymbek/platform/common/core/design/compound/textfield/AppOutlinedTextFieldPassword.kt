@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.secure.AppOutlinedSecureTextField
@@ -26,11 +27,11 @@ fun AppOutlinedTextFieldPassword(
         modifier = modifier,
         label = { TextFieldLabel(text = label) },
         textObfuscationMode =
-        if (passwordHidden) {
-            TextObfuscationMode.RevealLastTyped
-        } else {
-            TextObfuscationMode.Visible
-        },
+            if (passwordHidden) {
+                TextObfuscationMode.RevealLastTyped
+            } else {
+                TextObfuscationMode.Visible
+            },
         trailingIcon = {
             val icon = if (passwordHidden) {
                 PlatformIcons.OutlinedVisibilityOff
@@ -38,8 +39,8 @@ fun AppOutlinedTextFieldPassword(
                 PlatformIcons.OutlinedVisibility
             }
             AppIconButton(
-                icon = icon,
-                onClick = { passwordHidden = !passwordHidden }
+                onClick = { passwordHidden = !passwordHidden },
+                content = { AppIcon(imageVector = icon) }
             )
         },
     )

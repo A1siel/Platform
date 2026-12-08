@@ -1,6 +1,7 @@
 package kz.rymbek.platform.common.core.design.compound.components.topappbar
 
 import androidx.compose.runtime.Composable
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 
@@ -9,7 +10,7 @@ fun TopAppBarNavigationIcon(
     onClick: () -> Unit,
 ) {
     AppIconButton(
-        icon = PlatformIcons.FilledArrowBackIosNew,
-        onClick = onClick
+        onClick = onClick,
+        content = { AppIcon(imageVector = PlatformIcons.FilledArrowBackIosNew) },
     )
 }

@@ -1,4 +1,4 @@
-package kz.rymbek.platform.common.core.design.foundation.preview
+package kz.rymbek.platform.common.core.design.foundation.preview.wrapper
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -14,21 +14,18 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
  *
  * Includes:
  * - AppTheme
- * - AppBackground
- * - Standard component preview padding
+ * - AppBackgroundSurface
+ * - Component preview padding
  *
  * Must have a public zero-argument constructor.
  */
 class AppComponentPreviewWrapper : PreviewWrapperProvider {
-
     @Composable
     override fun Wrap(content: @Composable () -> Unit) {
         AppTheme {
             AppBackgroundSurface {
                 AppBox(
-                    modifier = Modifier.padding(
-                        PlatformPaddings.default,
-                    ),
+                    modifier = Modifier.padding(PlatformPaddings.section),
                 ) {
                     content()
                 }

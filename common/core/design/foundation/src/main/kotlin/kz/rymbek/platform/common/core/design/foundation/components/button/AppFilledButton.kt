@@ -3,7 +3,7 @@ package kz.rymbek.platform.common.core.design.foundation.components.button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -12,12 +12,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
-import kz.rymbek.platform.common.core.design.foundation.constants.PlatformSpacing
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppFilledButton(
-    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -27,11 +28,11 @@ fun AppFilledButton(
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     interactionSource: MutableInteractionSource? = null,
+    content: @Composable RowScope.() -> Unit,
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier
-            .heightIn(min = PlatformSpacing.space_12x),
+        modifier = modifier,
         enabled = enabled,
         shape = shape,
         colors = colors,
@@ -39,11 +40,19 @@ fun AppFilledButton(
         border = border,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
-        content = {
-            ButtonContent(
-                text = text,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-        },
+        content = content,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppFilledButtonPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppFilledButton(
+        onClick = {},
+        enabled = enabled,
+        content = { ButtonContent(text = "Continue") }
     )
 }

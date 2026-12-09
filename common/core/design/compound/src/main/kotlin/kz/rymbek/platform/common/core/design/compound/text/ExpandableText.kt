@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppOutlinedButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 
 @Composable
@@ -41,9 +42,10 @@ fun ExpandableText(
         AppOutlinedButton(
             modifier = Modifier
                 .fillMaxWidth(),
-            text = if (expanded) "Скрыть" else "Показать больше",
             onClick = { expanded = !expanded },
             border = null,
-        )
+        ) {
+            ButtonContent(text = if (expanded) "Скрыть" else "Показать больше")
+        }
     }
 }

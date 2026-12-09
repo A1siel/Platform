@@ -13,9 +13,8 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
-import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedStateProvider
-import kz.rymbek.platform.common.core.design.foundation.preview.provider.ToggleButtonPreviewState
-import kz.rymbek.platform.common.core.design.foundation.preview.provider.ToggleButtonStateProvider
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledState
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledStateProvider
 
 @Composable
 fun AppOutlinedIconToggleButton(
@@ -71,8 +70,8 @@ fun AppOutlinedIconToggleButton(
 @ComponentPreviews
 @Composable
 private fun AppOutlinedIconToggleButtonPreview(
-    @PreviewParameter(ToggleButtonStateProvider::class)
-    state: ToggleButtonPreviewState,
+    @PreviewParameter(CheckedEnabledStateProvider::class)
+    state: CheckedEnabledState,
 ) {
     AppOutlinedIconToggleButton(
         checked = state.checked,
@@ -90,15 +89,16 @@ private fun AppOutlinedIconToggleButtonPreview(
 @ComponentPreviews
 @Composable
 private fun AppOutlinedIconToggleButtonShapesPreview(
-    @PreviewParameter(CheckedStateProvider::class)
-    checked: Boolean,
+    @PreviewParameter(CheckedEnabledStateProvider::class)
+    state: CheckedEnabledState,
 ) {
     AppOutlinedIconToggleButton(
-        checked = checked,
+        checked = state.checked,
         onCheckedChange = {},
         shapes = IconToggleButtonShapes(
             shape = IconButtonDefaults.outlinedShape,
         ),
+        enabled = state.enabled,
         content = {
             AppIcon(
                 imageVector = PlatformIcons.FilledCheck,

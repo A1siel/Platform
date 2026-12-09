@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppOutlinedButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 
 @Composable
@@ -34,16 +35,18 @@ fun AppAlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             AppOutlinedButton(
-                text = confirmButtonText,
                 onClick = onConfirmationClick,
-            )
+            ) {
+                ButtonContent(text = confirmButtonText)
+            }
         },
         modifier = modifier,
         dismissButton = {
             AppOutlinedButton(
-                text = dismissButtonText,
                 onClick = onDismissRequest,
-            )
+            ) {
+                ButtonContent(text = dismissButtonText)
+            }
         },
         icon = icon,
         title = {

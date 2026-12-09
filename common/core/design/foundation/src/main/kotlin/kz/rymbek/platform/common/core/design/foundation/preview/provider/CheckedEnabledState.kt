@@ -2,39 +2,49 @@ package kz.rymbek.platform.common.core.design.foundation.preview.provider
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 
-internal data class ToggleButtonPreviewState(
+/**
+ * Reusable checked and enabled state combination.
+ *
+ * Suitable for Checkbox, Switch, RadioButton and toggle buttons.
+ */
+data class CheckedEnabledState(
     val checked: Boolean,
     val enabled: Boolean,
 ) {
+
     val displayName: String
         get() = "${if (enabled) "Enabled" else "Disabled"} · " +
                 if (checked) "Checked" else "Unchecked"
 }
 
-internal class ToggleButtonStateProvider :
-    PreviewParameterProvider<ToggleButtonPreviewState> {
+/**
+ * Provides all four checked and enabled combinations.
+ */
+class CheckedEnabledStateProvider :
+    PreviewParameterProvider<CheckedEnabledState> {
 
     private val states = listOf(
-        ToggleButtonPreviewState(
+        CheckedEnabledState(
             checked = false,
             enabled = true,
         ),
-        ToggleButtonPreviewState(
+        CheckedEnabledState(
             checked = true,
             enabled = true,
         ),
-        ToggleButtonPreviewState(
+        CheckedEnabledState(
             checked = false,
             enabled = false,
         ),
-        ToggleButtonPreviewState(
+        CheckedEnabledState(
             checked = true,
             enabled = false,
         ),
     )
 
-    override val values = states.asSequence()
+    override val values: Sequence<CheckedEnabledState> =
+        states.asSequence()
 
-    override fun getDisplayName(index: Int): String =
-        states[index].displayName
+    override fun getDisplayName(index: Int): String? =
+        states.getOrNull(index)?.displayName
 }

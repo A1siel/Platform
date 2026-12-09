@@ -4,13 +4,9 @@ import android.content.res.Configuration
 import androidx.compose.ui.tooling.preview.Preview
 
 /**
- * Light and dark previews without an automatically configured environment.
+ * Generates previews in light and dark themes.
  *
- * The preview function is responsible for its own theme,
- * background and layout.
- *
- * Use for screens, backgrounds, dialogs and scaffolds.
- * For regular UI components use [ComponentPreviews].
+ * Does not provide an application theme, background or layout.
  */
 @MustBeDocumented
 @Retention(AnnotationRetention.BINARY)
@@ -19,11 +15,13 @@ import androidx.compose.ui.tooling.preview.Preview
     AnnotationTarget.FUNCTION,
 )
 @Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
     name = "Light theme",
+    group = "Theme",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
 )
 @Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
     name = "Dark theme",
+    group = "Theme",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 annotation class ThemePreviews

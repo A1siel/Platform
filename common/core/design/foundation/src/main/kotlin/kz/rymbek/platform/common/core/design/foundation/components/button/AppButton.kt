@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -14,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformSpacing
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
@@ -32,7 +34,9 @@ fun AppButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.heightIn(
+            min = PlatformSpacing.space_12x,
+        ),
         enabled = enabled,
         shape = shape,
         colors = colors,

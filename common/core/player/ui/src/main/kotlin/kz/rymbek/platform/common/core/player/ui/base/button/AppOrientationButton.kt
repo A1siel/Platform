@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import kz.rymbek.platform.common.core.activity.rememberActivityUtils
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 import kz.rymbek.platform.common.core.player.ui.base.Constants
@@ -19,9 +20,13 @@ fun AppOrientationButton(
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     AppIconButton(
-        modifier = modifier,
-        icon = if (isLandscape) PlatformIcons.FilledFullscreenExit else PlatformIcons.FilledFullscreen,
-        tintIcon = tint,
         onClick = { utils.toggleOrientation() },
+        modifier = modifier,
+        content = {
+            AppIcon(
+                imageVector = if (isLandscape) PlatformIcons.FilledFullscreenExit else PlatformIcons.FilledFullscreen,
+                tint = tint
+            )
+        }
     )
 }

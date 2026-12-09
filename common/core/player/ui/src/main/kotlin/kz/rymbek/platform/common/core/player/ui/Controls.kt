@@ -29,6 +29,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformAlpha
@@ -91,9 +92,13 @@ internal fun BoxScope.TopContent(
                     ),
                 content = {
                     AppIconButton(
-                        icon = PlatformIcons.FilledKeyboardArrowDown,
-                        tintIcon = Constants.primary,
-                        onClick = onCloseClick
+                        onClick = onCloseClick,
+                        content = {
+                            AppIcon(
+                                imageVector = PlatformIcons.FilledKeyboardArrowDown,
+                                tint = Constants.primary
+                            )
+                        }
                     )
 
                     val mediaMetadata = rememberMediaMetadata(player)

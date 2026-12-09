@@ -18,7 +18,7 @@ import kz.rymbek.platform.common.core.design.foundation.preview.annotation.Compo
 import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
-fun AppFilledButton(
+fun AppButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -46,11 +46,11 @@ fun AppFilledButton(
 
 @ComponentPreviews
 @Composable
-private fun AppFilledButtonPreview(
+private fun AppButtonPreview(
     @PreviewParameter(EnabledStateProvider::class)
     enabled: Boolean,
 ) {
-    AppFilledButton(
+    AppButton(
         onClick = {},
         enabled = enabled,
         content = { ButtonContent(text = "Continue") }

@@ -16,7 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import kz.rymbek.platform.common.core.design.foundation.components.card.AppFilledCard
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
 import kz.rymbek.platform.common.core.design.foundation.components.dialog.AppDialog
 import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
 import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.exposed.AppDropdownMenuItem
@@ -59,7 +59,7 @@ fun <T : Any> LargeDropDownMenuDialog(
         AppDialog(
             onDismissRequest = { expanded.value = false },
             content = {
-                AppFilledCard(
+                AppCard(
                     content = {
                         AppTextField(
                             modifier = Modifier

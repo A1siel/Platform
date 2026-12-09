@@ -34,7 +34,7 @@ import kz.rymbek.platform.common.base.feature.architecture.IEvent
 import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
 import kz.rymbek.platform.common.business.model.ui.models.AppData
-import kz.rymbek.platform.common.core.design.foundation.components.card.AppFilledCard
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.row.AppLazyRow
@@ -140,7 +140,7 @@ fun ThemePreviewCard(
                 verticalArrangement = Arrangement.SpaceBetween,
                 horizontalAlignment = Alignment.CenterHorizontally,
                 content = {
-                    AppFilledCard(
+                    AppCard(
                         modifier = Modifier
                             .width(windowWidthDp / 2.5F)
                             .aspectRatio(9f / 16f)

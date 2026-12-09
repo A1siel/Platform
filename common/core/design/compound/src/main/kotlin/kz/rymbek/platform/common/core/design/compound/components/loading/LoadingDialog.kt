@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import kz.rymbek.platform.common.core.design.foundation.components.card.AppFilledCard
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
 import kz.rymbek.platform.common.core.design.foundation.components.dialog.AppDialog
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppCircularProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
@@ -43,7 +43,7 @@ fun LoadingDialog(
                 dismissOnClickOutside = false
             ),
             content = {
-                AppFilledCard(
+                AppCard(
                     content = {
                         Column(
                             modifier = Modifier

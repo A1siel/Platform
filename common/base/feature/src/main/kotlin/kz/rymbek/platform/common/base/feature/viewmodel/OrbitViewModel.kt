@@ -38,20 +38,12 @@ abstract class OrbitViewModel<STATE : Any, SIDE_EFFECT : IEvent.Navigation>(
         when (event) {
             is IEvent.Action -> handleAction(event)
             is IEvent.Update -> handleUpdate(event)
-            is IEvent.Navigation -> handleNavigation(event)
         }
     }
 
     protected open fun handleUpdate(event: IEvent.Update) = Unit
 
     protected open fun handleAction(event: IEvent.Action) = Unit
-
-    @Suppress("UNCHECKED_CAST")
-    protected open fun handleNavigation(event: IEvent.Navigation) {
-        intent {
-            postSideEffect(event as SIDE_EFFECT)
-        }
-    }
 
     /**
      * Утилита для Paging + cachedIn(viewModelScope).

@@ -15,7 +15,7 @@ fun SettingsThemeRoute(
 ) {
     viewModel.collectSideEffect {
         when (it) {
-            SettingsThemeEvent.Navigation.Back -> onNavigateBack()
+            SettingsThemeEvent.SideEffect.Back -> onNavigateBack()
         }
     }
 

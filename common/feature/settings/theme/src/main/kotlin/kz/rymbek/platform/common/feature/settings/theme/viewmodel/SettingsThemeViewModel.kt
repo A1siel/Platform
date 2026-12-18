@@ -12,7 +12,7 @@ import org.koin.core.annotation.KoinViewModel
 @KoinViewModel
 class SettingsThemeViewModel(
     private val appRepositoryInterface: AppRepositoryInterface,
-) : OrbitViewModel<SettingsThemeUiState, SettingsThemeEvent.Navigation>(SettingsThemeUiState()) {
+) : OrbitViewModel<SettingsThemeUiState, SettingsThemeEvent.SideEffect>(SettingsThemeUiState()) {
     override fun handleAction(
         event: IEvent.Action,
     ) {

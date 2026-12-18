@@ -4,7 +4,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -29,7 +28,7 @@ fun AppOutlinedTextFieldValidation(
         label = label,
         enabled = enabled,
         isError = errorMessage != null,
-        supportingText = errorMessage?.let { { ValidationSupportingText(it) } },
+        supportingText = errorMessage?.let { { AppText(it) } },
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
     )
@@ -51,16 +50,8 @@ fun AppOutlinedTextFieldValidation(
         label = label,
         enabled = enabled,
         isError = errorMessage != null,
-        supportingText = errorMessage?.let { { ValidationSupportingText(it) } },
+        supportingText = errorMessage?.let { { AppText(it) } },
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
-    )
-}
-
-@Composable
-fun ValidationSupportingText(errorMessage: String) {
-    AppText(
-        text = errorMessage,
-        color = MaterialTheme.colorScheme.error,
     )
 }

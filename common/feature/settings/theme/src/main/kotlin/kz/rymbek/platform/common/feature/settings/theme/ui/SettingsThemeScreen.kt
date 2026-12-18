@@ -21,7 +21,7 @@ internal fun SettingsThemeScreen(
             AppCenterAlignedTopAppBar(
                 title = { TopAppBarTitle("Внешний вид") },
                 navigationIcon = {
-                    TopAppBarNavigationIcon { onEvent(SettingsThemeEvent.Navigation.Back) }
+                    TopAppBarNavigationIcon { onEvent(SettingsThemeEvent.SideEffect.Back) }
                 }
             )
         },

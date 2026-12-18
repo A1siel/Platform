@@ -24,7 +24,7 @@ import org.orbitmvi.orbit.syntax.Syntax
  *  - Внутри intent { ... } — вызывать прямой reduce { ... }.
  *
  */
-abstract class OrbitViewModel<STATE : Any, SIDE_EFFECT : IEvent.Navigation>(
+abstract class OrbitViewModel<STATE : Any, SIDE_EFFECT : IEvent.SideEffect>(
     initialState: STATE,
 ) : ViewModel(),
     OrbitContainerHost<STATE, STATE, SIDE_EFFECT> {
@@ -38,12 +38,20 @@ abstract class OrbitViewModel<STATE : Any, SIDE_EFFECT : IEvent.Navigation>(
         when (event) {
             is IEvent.Action -> handleAction(event)
             is IEvent.Update -> handleUpdate(event)
+            is IEvent.SideEffect -> handleNavigation(event)
         }
     }
 
     protected open fun handleUpdate(event: IEvent.Update) = Unit
 
     protected open fun handleAction(event: IEvent.Action) = Unit
+
+    @Suppress("UNCHECKED_CAST")
+    protected open fun handleNavigation(event: IEvent.SideEffect) {
+        intent {
+            postSideEffect(event as SIDE_EFFECT)
+        }
+    }
 
     /**
      * Утилита для Paging + cachedIn(viewModelScope).

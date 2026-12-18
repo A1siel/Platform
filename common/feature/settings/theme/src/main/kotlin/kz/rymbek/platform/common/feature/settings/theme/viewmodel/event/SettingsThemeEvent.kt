@@ -10,7 +10,7 @@ sealed interface SettingsThemeEvent : IEvent {
         data class UpdateModeConfig(val modeConfig: ModeConfig) : Action
     }
 
-    sealed interface Navigation : SettingsThemeEvent, IEvent.Navigation {
-        data object Back : Navigation
+    sealed interface SideEffect : SettingsThemeEvent, IEvent.SideEffect {
+        data object Back : SideEffect
     }
 }

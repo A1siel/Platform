@@ -2,13 +2,11 @@ package kz.rymbek.platform.common.base.feature.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import org.orbitmvi.orbit.OrbitContainer
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.SettingsBuilder
-import org.orbitmvi.orbit.blockingIntent
 import org.orbitmvi.orbit.orbitContainer
 import org.orbitmvi.orbit.syntax.Syntax
 
@@ -48,32 +46,6 @@ abstract class MviViewModel<
     }
 
     protected open suspend fun Syntax<INTERNAL_STATE, SIDE_EFFECT>.onCreate() = Unit
-
-    /**
-     * Обновление состояния из внешнего контекста.
-     *
-     * Не использовать внутри существующего intent.
-     */
-    protected fun updateStateAsync(
-        transform: INTERNAL_STATE.() -> INTERNAL_STATE,
-    ): Job = intent {
-        reduce {
-            state.transform()
-        }
-    }
-
-    /**
-     * Обновление состояния из внешнего контекста.
-     *
-     * Не использовать внутри существующего intent.
-     */
-    protected fun updateStateBlocking(
-        transform: INTERNAL_STATE.() -> INTERNAL_STATE,
-    ): Unit = blockingIntent {
-        reduce {
-            state.transform()
-        }
-    }
 
     /**
      * Параллельный запуск независимых задач.

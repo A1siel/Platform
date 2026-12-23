@@ -2,11 +2,9 @@ package kz.rymbek.platform.common.base.feature.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.konform.validation.ValidationError
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kz.rymbek.platform.common.base.model.interfaces.HasValidator
 import org.orbitmvi.orbit.OrbitContainer
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.SettingsBuilder
@@ -90,24 +88,6 @@ abstract class MviViewModel<
             launch {
                 task()
             }
-        }
-    }
-
-    /* Валидация */
-    protected open fun validation(
-        onValid: suspend Syntax<INTERNAL_STATE, SIDE_EFFECT>.() -> Unit,
-    ) = Unit
-
-    protected suspend fun <T : HasValidator<T>> Syntax<INTERNAL_STATE, SIDE_EFFECT>.validation(
-        model: T,
-        copyErrors: INTERNAL_STATE.(List<ValidationError>) -> INTERNAL_STATE,
-        onValid: suspend Syntax<INTERNAL_STATE, SIDE_EFFECT>.() -> Unit,
-    ) {
-        val result = model.validator(model)
-        if (result.errors.isNotEmpty()) {
-            reduce { state.copyErrors(result.errors) }
-        } else {
-            onValid()
         }
     }
 }

@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import kz.rymbek.platform.common.core.file.FileUtils
 import org.koin.compose.koinInject
 
@@ -16,8 +17,9 @@ fun rememberCameraLauncher(
     fileUtils: FileUtils = koinInject(),
     onSuccess: (path: String, id: Int?) -> Unit
 ): CameraLauncher {
-    val currentPath = remember { mutableStateOf<String?>(null) }
-    val currentId = remember { mutableStateOf<Int?>(null) }
+    // Камера - отдельное приложение: пока она открыта, Android может пересоздать экран
+    val currentPath = rememberSaveable { mutableStateOf<String?>(null) }
+    val currentId = rememberSaveable { mutableStateOf<Int?>(null) }
 
     val launcher = rememberLauncherForActivityResult(
         contract = contract,

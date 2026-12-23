@@ -1,5 +1,6 @@
 plugins {
     alias(platformLibs.plugins.build.library)
+    alias(platformLibs.plugins.build.library.compose)
 }
 
 android {
@@ -19,4 +20,7 @@ dependencies {
 
     //PagingData
     implementation(platformLibs.androidx.paging.common)
+
+    //TextFieldState
+    implementation(platformLibs.androidx.compose.foundation)
 }

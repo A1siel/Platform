@@ -1,20 +1,20 @@
 # Правила для проектов на `platform`
 
-Как писать экраны и формы на базе этих модулей и как при этом работать. Файл общий для всех проектов.
+Как писать экраны и формы на этих модулях. Файл общий для всех проектов.
 
-- Действует для нового и переписываемого кода, старые экраны переводим по одному.
+- Действует для нового и переписываемого кода.
 - Здесь только то, что решил владелец или что уже работает в готовых экранах. Идеи и предложения сюда не пишем. Всё о конкретном проекте хранят его `AGENTS.md` и HANDOFF.
 - Правило мешает задаче: спросить владельца.
 - Поменялось правило или базовый класс: поправить этот файл в том же шаге.
-- Файл целиком попадает в контекст агента. Держать его короче 20 000 байт: Antigravity обрезает правила длиннее 24 000 байт, считая вместе с корневым `AGENTS.md`.
-- Новый проект: скопировать в корень `AGENTS.md` и `CLAUDE.md` из проекта, где они уже есть, и переписать в первом всё о проекте.
-- В скобках после имени указан модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`. Имена в примерах условные.
+- Держать файл короче 20 000 байт: Antigravity обрезает правила длиннее 24 000 вместе с корневым `AGENTS.md`.
+- Новый проект: скопировать в корень `AGENTS.md`, `CLAUDE.md` и `.editorconfig` из готового и переписать в первом всё о проекте.
+- В скобках после имени модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`. Имена в примерах условные.
 
 ## Как работаем
 
 1. Отвечать по-русски, имена классов и термины оставлять на английском.
-2. Состояние работ хранит файл проекта `docs/architecture/HANDOFF.md`: что готово, что дальше, известные проблемы, вопросы к владельцу. Прочитать его до начала и поправить в том же шаге.
-3. До начала посмотреть `git status`: черновик того же экрана мог оставить другой агент.
+2. Состояние работ хранит `docs/architecture/HANDOFF.md` проекта. Прочитать его до начала и поправить в том же шаге.
+3. До начала посмотреть `git status`: черновик мог оставить другой агент.
 4. Экраны переводим шагами: один экран или группа одинаковых. Сначала короткий план, код после согласия владельца. Согласие на шаг не действует на следующий.
 5. До правок прочитать готовый экран того же типа и выписать поведение старого: события, переходы, сообщения, тексты ошибок.
 6. Нашли проблему: записать в HANDOFF и сказать. Исправлять только с согласия.
@@ -52,7 +52,7 @@ internal class StreetFormViewModel(
     @InjectedParam key: StreetFormKey,
     private val streetRepository: StreetRepository,
 ) : SimpleMviViewModel<StreetFormUiState, StreetFormEvent, StreetFormSideEffect>(
-    initialState = StreetFormUiState()
+    initialState = StreetFormUiState(),
 ) {
     private val id = key.id
 
@@ -91,8 +91,7 @@ internal class StreetFormViewModel(
 - Базовый класс `SimpleMviViewModel` (`base:feature`). `MviViewModel` с отдельным состоянием для UI берём только по решению владельца.
 - `onEvent`: плоский `when`, одна строка на событие.
 - `onCreate` перечисляет шаги. Шаг: `private suspend fun … = subIntent { }`. Подписки, которые не заканчиваются, запускает `launchAll(::observeA, ::observeB)`.
-- Обработчик события: `private fun … = intent { }`.
-- Каждая работа с репозиторием вынесена в отдельную функцию с именем.
+- Каждая работа с репозиторием вынесена в отдельную функцию.
 - `viewModelScope` нужен только для `cachedIn`.
 
 ## События и эффекты
@@ -120,7 +119,11 @@ viewModel.collectSideEffect { sideEffect ->
         StreetFormSideEffect.LaunchCamera -> camera.launch()
     }
 }
-StreetFormScreen(uiState = uiState, onEvent = viewModel::onEvent, onSideEffect = viewModel::onSideEffect)
+StreetFormScreen(
+    uiState = uiState,
+    onEvent = viewModel::onEvent,
+    onSideEffect = viewModel::onSideEffect,
+)
 ```
 
 - Событие говорит, что произошло: `SaveClicked`, `DeleteConfirmed`, `PhotoTaken`. Команды вроде `Save` и `ShowQrCode` не подходят.
@@ -128,7 +131,6 @@ StreetFormScreen(uiState = uiState, onEvent = viewModel::onEvent, onSideEffect =
 - Это два плоских интерфейса без общих предков и групп `Update`/`Action`. Внутри только данные, без лямбд.
 - Переход без условий экран отправляет сам: `onSideEffect(XSideEffect.NavigateBack)`. Переход после работы отправляет ViewModel: `postSideEffect(…)`.
 - Любая навигация идёт через эффект. Его получает `XRoute` и вызывает `onNavigateX`, а `Navigator` известен только модулю приложения. Колбэки навигации в `XScreen` и `XContent` не передаём.
-- Сообщение показывает `XRoute` по эффекту `ShowMessage(message)`.
 - Диалог, загрузка и результат операции хранятся в состоянии. Диалог, который не касается ViewModel, держит `rememberSaveable` в `XContent`.
 - Если событий нет: пустой `XEvent` и `override fun onEvent(event: XEvent) = Unit`.
 
@@ -146,17 +148,17 @@ private suspend fun loadStreets() = subIntent {
 
 // XContent
 val streets = uiState.streets.collectAsLazyPagingItems()
-AppLazyVerticalGrid(
-    contentPadding = scaffoldPadding,
-    content = {
-        pagingItems(items = streets, key = { it.id }) { index, item -> StreetItem(…) }
-    },
-)
+AppLazyVerticalGrid(contentPadding = scaffoldPadding) {
+    pagingItems(
+        items = streets,
+        key = { it.id },
+    ) { index, item -> StreetItem(…) }
+}
 ```
 
-- Поток создаём до `reduce`: блок `reduce` может выполниться дважды.
+- Поток создаём до `reduce`.
 - Порядок строк задаёт репозиторий.
-- Ход и результат операции (синхронизация, отправка) хранит поле `ResultFlow<T> = ResultFlow.Initial` (`core:architecture`), показывает `AppDialogStateScaffold`.
+- Ход и результат операции хранит поле `ResultFlow<T> = ResultFlow.Initial` (`core:architecture`), показывает `AppDialogStateScaffold`.
 
 ## Форма
 
@@ -208,10 +210,9 @@ data class StreetUi(
 ## UI
 
 - Компоненты `App*` (`core:design`). Из Material напрямую берём только то, для чего обёртки нет.
-- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Размеры: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`. Прозрачность и пропорции: `PlatformAlpha`, `PlatformAspectRatio`.
+- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Размеры: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`. Рамки: `PlatformBorders`. Прозрачность и пропорции: `PlatformAlpha`, `PlatformAspectRatio`.
 - Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme`. Чисел `dp`, `sp` и своих цветов в экранах нет.
-- Поле ввода: `AppOutlinedTextField(state = uiState.fields.name, isError = uiState.nameError != null, supportingText = validationSupportingText(uiState.nameError))`.
-- Текст поля берём из `fields`, ошибку из геттера, остальное из `model`.
+- Поле ввода: текст берём из `fields`, ошибку из геттера, остальное из `model`.
 - Каркас собираем в `XScreen` из мелких компонентов. Общих экранов-обёрток с готовой шапкой и кнопками не делаем.
 
 | Нужно | Уже есть |
@@ -219,8 +220,34 @@ data class StreetUi(
 | камера | `rememberCameraLauncher` (`core:activity`) |
 | разрешения | `rememberPermissions` (`core:permission`) |
 | snackbar | `rememberAppSnackbarState`, `AppSnackbarHost` |
-| ожидание и ошибка операции | `AppDialogStateScaffold` |
 | изменить список в состоянии | `addItem`, `editItem`, `deleteItem`, `toggle` из `ListStateExtensions` (`base:feature`) |
+
+## Форматирование
+
+```kotlin
+AppCard(
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth(),
+) {
+    AppOutlinedTextField(
+        state = uiState.fields.name,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(PlatformPaddings.default),
+        supportingText = validationSupportingText(uiState.nameError),
+        isError = uiState.nameError != null,
+    )
+}
+```
+
+- Строка до 100 знаков. Лямбда в скобках одной строкой, если помещается.
+- Аргументы, параметры и вызовы в цепочке `Modifier`: один пишем в строку, от двух каждый с новой строки, в конце запятая. Аргументы без имён, как в `maxOf(a, b)`, остаются в строке.
+- Порядок аргументов как в объявлении функции.
+- `content` пишем после скобок: `AppRow { … }`, а не `AppRow(content = { … })`. `onClick` и слоты вроде `topBar` передаём в скобках по имени.
+- Параметры компонента: обязательные, `modifier: Modifier = Modifier`, необязательные, `content`.
+- Тип параметра лямбды не пишем: `{ scaffoldPadding -> }`. `it` только в короткой лямбде без вложенных.
+- `1f`, а не `1F`.
+- Остальное по Kotlin Coding Conventions и Android Kotlin Style Guide.
 
 ## Чем заменить старое
 
@@ -242,7 +269,7 @@ data class StreetUi(
 
 ## Отклонено
 
-Это уже обсуждали с владельцем и не взяли. Не предлагать снова, пока владелец не вернётся к теме.
+Не предлагать снова, пока владелец не вернётся к теме.
 
 - Arrow вместо Konform. Проверка и сброс ошибки при вводе.
 - Деление событий на `Update` и `Action`, лямбды в событиях, отдельный интерфейс для команд, которые UI отправляет сам (`FromUi`).
@@ -263,11 +290,10 @@ Orbit:
 Konform:
 - `errorAt(Model::field)` сравнивает саму ссылку на свойство. Ошибка со строковым путём или со свойством другой модели не найдётся никогда.
 - Вложенное поле: `errorAt(Parent::child, Child::field)`. Поле в списке: `errorAt(Parent::items, index, Item::field)`.
-- Свой текст для `required` задаёт `hint = "…"` внутри блока.
 
 ## Перед сдачей
 
-1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|AppOutlinedTextFieldValidation|launchIn|\.dp`.
+1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|AppOutlinedTextFieldValidation|launchIn|\.dp|content = \{|\dF\b|: PaddingValues ->|\(\w+ = .*, \w+ =`.
 2. Собираются модуль и приложение, в которое он входит.
 3. Все события, переходы, сообщения и тексты ошибок старого экрана на месте. Каждое отличие названо владельцу.
 4. HANDOFF проекта поправлен.

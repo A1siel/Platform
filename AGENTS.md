@@ -1,0 +1,274 @@
+# Правила для проектов на `platform`
+
+Как писать экраны и формы на базе этих модулей и как при этом работать. Файл общий для всех проектов.
+
+- Действует для нового и переписываемого кода, старые экраны переводим по одному.
+- Здесь только то, что решил владелец или что уже работает в готовых экранах. Идеи и предложения сюда не пишем. Всё о конкретном проекте хранят его `AGENTS.md` и HANDOFF.
+- Правило мешает задаче: спросить владельца.
+- Поменялось правило или базовый класс: поправить этот файл в том же шаге.
+- Файл целиком попадает в контекст агента. Держать его короче 20 000 байт: Antigravity обрезает правила длиннее 24 000 байт, считая вместе с корневым `AGENTS.md`.
+- Новый проект: скопировать в корень `AGENTS.md` и `CLAUDE.md` из проекта, где они уже есть, и переписать в первом всё о проекте.
+- В скобках после имени указан модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`. Имена в примерах условные.
+
+## Как работаем
+
+1. Отвечать по-русски, имена классов и термины оставлять на английском.
+2. Состояние работ хранит файл проекта `docs/architecture/HANDOFF.md`: что готово, что дальше, известные проблемы, вопросы к владельцу. Прочитать его до начала и поправить в том же шаге.
+3. До начала посмотреть `git status`: черновик того же экрана мог оставить другой агент.
+4. Экраны переводим шагами: один экран или группа одинаковых. Сначала короткий план, код после согласия владельца. Согласие на шаг не действует на следующий.
+5. До правок прочитать готовый экран того же типа и выписать поведение старого: события, переходы, сообщения, тексты ошибок.
+6. Нашли проблему: записать в HANDOFF и сказать. Исправлять только с согласия.
+7. В конце пройти раздел «Перед сдачей».
+8. Коммитит и пушит владелец.
+9. `platform` лежит в отдельном репозитории, его берут несколько проектов. Без отдельного согласия ничего в нём не переименовывать и не удалять.
+
+## Состав экрана
+
+```
+navigation/      ключ XKey, Navigator.navigateToX(), entry<XKey> { XRoute(…) }
+ui/              XRoute, XScreen, XContent
+viewmodel/       XViewModel, event/XEvent, event/XSideEffect, state/XUiState
+XFeatureModule   @ComponentScan @Module @Configuration
+```
+
+| Файл | Отвечает за | Чего в нём нет |
+|---|---|---|
+| `XRoute` | состояние, камера, сообщения, единственный `collectSideEffect` | вёрстки |
+| `XScreen` | каркас: `AppScaffold`, верхняя панель, кнопки | ViewModel |
+| `XContent` | содержимое экрана, приватные `XItem` | сортировки, вычислений, поиска ошибок |
+| `XViewModel` | события, загрузка, сохранение | `Navigator`, toast, `Context` |
+| `XUiState` | данные, тексты ошибок, флаги | полей без значения по умолчанию |
+
+- Всё `internal`, кроме ключа, функций навигации и Koin-модуля.
+- Порядок параметров: `XRoute(onNavigateX, viewModel)`, `XScreen(uiState, onEvent, onSideEffect)`, `XContent(scaffoldPadding, uiState, onEvent, onSideEffect)`. Ненужный параметр не передаём.
+- ViewModel создаёт запись навигации: `koinViewModel { parametersOf(it) }`. Ключ приходит в конструктор через `@InjectedParam`.
+- Если модуль разделён на `api` и `impl`, ключ и `navigateToX` лежат в `api`.
+
+## ViewModel
+
+```kotlin
+@KoinViewModel
+internal class StreetFormViewModel(
+    @InjectedParam key: StreetFormKey,
+    private val streetRepository: StreetRepository,
+) : SimpleMviViewModel<StreetFormUiState, StreetFormEvent, StreetFormSideEffect>(
+    initialState = StreetFormUiState()
+) {
+    private val id = key.id
+
+    override fun onEvent(event: StreetFormEvent) {
+        when (event) {
+            StreetFormEvent.SaveClicked -> save()
+            is StreetFormEvent.PhotoTaken -> updatePhotos { listOf(event.path) + it }
+            is StreetFormEvent.DeletePhotoClicked -> updatePhotos { it.deleteItem(event.index) }
+        }
+    }
+
+    override suspend fun Syntax<StreetFormUiState, StreetFormSideEffect>.onCreate() {
+        loadStreet()
+    }
+
+    private suspend fun loadStreet() = subIntent {
+        if (id != null) {
+            val street = streetRepository.get(id)
+            reduceModel { street }
+        }
+    }
+
+    private fun updatePhotos(transform: (List<String>) -> List<String>) = intent {
+        reduceModel { copy(photos = transform(photos)) }
+    }
+
+    private fun save() = intent {
+        validateModel { street ->
+            streetRepository.save(street)
+            postSideEffect(StreetFormSideEffect.NavigateBack)
+        }
+    }
+}
+```
+
+- Базовый класс `SimpleMviViewModel` (`base:feature`). `MviViewModel` с отдельным состоянием для UI берём только по решению владельца.
+- `onEvent`: плоский `when`, одна строка на событие.
+- `onCreate` перечисляет шаги. Шаг: `private suspend fun … = subIntent { }`. Подписки, которые не заканчиваются, запускает `launchAll(::observeA, ::observeB)`.
+- Обработчик события: `private fun … = intent { }`.
+- Каждая работа с репозиторием вынесена в отдельную функцию с именем.
+- `viewModelScope` нужен только для `cachedIn`.
+
+## События и эффекты
+
+```kotlin
+internal sealed interface StreetFormEvent {
+    data object SaveClicked : StreetFormEvent
+    data class PhotoTaken(val path: String) : StreetFormEvent
+    data class DeletePhotoClicked(val index: Int) : StreetFormEvent
+}
+
+internal sealed interface StreetFormSideEffect {
+    data object NavigateBack : StreetFormSideEffect
+    data object LaunchCamera : StreetFormSideEffect
+}
+
+// XRoute
+val uiState by viewModel.collectAsState()
+val camera = rememberCameraLauncher(
+    onSuccess = { path, _ -> viewModel.onEvent(StreetFormEvent.PhotoTaken(path)) },
+)
+viewModel.collectSideEffect { sideEffect ->
+    when (sideEffect) {
+        StreetFormSideEffect.NavigateBack -> onNavigateBack()
+        StreetFormSideEffect.LaunchCamera -> camera.launch()
+    }
+}
+StreetFormScreen(uiState = uiState, onEvent = viewModel::onEvent, onSideEffect = viewModel::onSideEffect)
+```
+
+- Событие говорит, что произошло: `SaveClicked`, `DeleteConfirmed`, `PhotoTaken`. Команды вроде `Save` и `ShowQrCode` не подходят.
+- Эффект говорит экрану, что сделать: `NavigateBack`, `NavigateToX`, `ShowMessage`, `LaunchCamera`.
+- Это два плоских интерфейса без общих предков и групп `Update`/`Action`. Внутри только данные, без лямбд.
+- Переход без условий экран отправляет сам: `onSideEffect(XSideEffect.NavigateBack)`. Переход после работы отправляет ViewModel: `postSideEffect(…)`.
+- Любая навигация идёт через эффект. Его получает `XRoute` и вызывает `onNavigateX`, а `Navigator` известен только модулю приложения. Колбэки навигации в `XScreen` и `XContent` не передаём.
+- Сообщение показывает `XRoute` по эффекту `ShowMessage(message)`.
+- Диалог, загрузка и результат операции хранятся в состоянии. Диалог, который не касается ViewModel, держит `rememberSaveable` в `XContent`.
+- Если событий нет: пустой `XEvent` и `override fun onEvent(event: XEvent) = Unit`.
+
+## Список с подгрузкой
+
+```kotlin
+// XUiState
+val streets: Flow<PagingData<StreetListUi>> = flowOf(PagingData.empty())
+
+// XViewModel, шаг onCreate
+private suspend fun loadStreets() = subIntent {
+    val streets = streetRepository.observePaged().cachedIn(viewModelScope)
+    reduce { state.copy(streets = streets) }
+}
+
+// XContent
+val streets = uiState.streets.collectAsLazyPagingItems()
+AppLazyVerticalGrid(
+    contentPadding = scaffoldPadding,
+    content = {
+        pagingItems(items = streets, key = { it.id }) { index, item -> StreetItem(…) }
+    },
+)
+```
+
+- Поток создаём до `reduce`: блок `reduce` может выполниться дважды.
+- Порядок строк задаёт репозиторий.
+- Ход и результат операции (синхронизация, отправка) хранит поле `ResultFlow<T> = ResultFlow.Initial` (`core:architecture`), показывает `AppDialogStateScaffold`.
+
+## Форма
+
+Общий код лежит в пакете `form` модуля `base:feature`.
+
+```kotlin
+internal data class StreetFormUiState(
+    override val model: StreetUi = StreetUi(),
+    override val fields: StreetFormFields = StreetFormFields(model),
+    override val errors: List<ValidationError> = emptyList(),
+) : FormUiState<StreetUi, StreetFormUiState> {
+    override fun withModel(model: StreetUi) = copy(model = model)
+    override fun withErrors(errors: List<ValidationError>) = copy(errors = errors)
+
+    val nameError: String? get() = errors.errorAt(StreetUi::name)
+}
+
+internal class StreetFormFields(model: StreetUi) : FormTextFields<StreetUi>(model) {
+    val name = text(StreetUi::name) { copy(name = it) }
+}
+
+data class StreetUi(
+    val name: String = "",
+    val latitude: Double? = null,
+    val photos: List<String> = emptyList(),
+) : HasValidator<StreetUi> {
+    override val validator
+        get() = Validation {
+            StreetUi::name { notBlank() hint "Необходимо указать название" }
+            StreetUi::latitude required {
+                hint = "Координаты не определены"
+                latitudeRange()
+            }
+        }
+}
+```
+
+- Модель меняет только `reduceModel { copy(…) }`. Он берёт её вместе с введённым текстом и сам обновляет поля ввода. Обычный `reduce` остаётся для других данных экрана.
+- Проверяет и сохраняет только `validateModel { model -> … }`. Блок выполняется, если ошибок нет, и получает проверенную модель.
+- В остальных местах модель целиком возвращает `state.toModel()`. В `state.model` текст отстаёт от ввода.
+- Проверяем только по кнопке. Текст пишем в модель как есть, без `trim`.
+- Одна кнопка «Сохранить» работает с одной моделью. Две модели под одной кнопкой объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
+- Правилу нужны данные экрана: переопределить `validator` в `XUiState`.
+- Условное правило: обычный `if` внутри `Validation { }`.
+- У каждого правила русский текст, иначе пользователь увидит английский.
+- Готовые правила (`base:model`): `greaterThan`, `latitudeRange`, `longitudeRange`, `finiteDecimal`, `positiveNumber`, `requiredPositiveDecimal`.
+- Тексты ошибок и флаги вроде `isNew`: геттеры в `XUiState`.
+
+## UI
+
+- Компоненты `App*` (`core:design`). Из Material напрямую берём только то, для чего обёртки нет.
+- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Размеры: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`. Прозрачность и пропорции: `PlatformAlpha`, `PlatformAspectRatio`.
+- Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme`. Чисел `dp`, `sp` и своих цветов в экранах нет.
+- Поле ввода: `AppOutlinedTextField(state = uiState.fields.name, isError = uiState.nameError != null, supportingText = validationSupportingText(uiState.nameError))`.
+- Текст поля берём из `fields`, ошибку из геттера, остальное из `model`.
+- Каркас собираем в `XScreen` из мелких компонентов. Общих экранов-обёрток с готовой шапкой и кнопками не делаем.
+
+| Нужно | Уже есть |
+|---|---|
+| камера | `rememberCameraLauncher` (`core:activity`) |
+| разрешения | `rememberPermissions` (`core:permission`) |
+| snackbar | `rememberAppSnackbarState`, `AppSnackbarHost` |
+| ожидание и ошибка операции | `AppDialogStateScaffold` |
+| изменить список в состоянии | `addItem`, `editItem`, `deleteItem`, `toggle` из `ListStateExtensions` (`base:feature`) |
+
+## Чем заменить старое
+
+| Старое | Новое |
+|---|---|
+| `OrbitViewModel` | `SimpleMviViewModel` |
+| `init { }`, `launchIn(viewModelScope)` | шаги `onCreate` с `subIntent` |
+| `handleAction`, `handleUpdate`, `handleNavigation` | `onEvent` |
+| `IEvent.Action`, `IEvent.Update`, `IEvent.SideEffect` | `XEvent` и `XSideEffect` |
+| `onEvent: (IEvent) -> Unit` | `onEvent: (XEvent) -> Unit` и `onSideEffect: (XSideEffect) -> Unit` |
+| `reduceAsync`, `reduceBlocking` | `intent { reduce { } }` |
+| `UpdateField { copy(…) }` для текста | поле в `FormTextFields` |
+| `UpdateField { copy(…) }` для выбора и переключателей | событие с данными, например `CategorySelected(id)`, и `reduceModel` |
+| `validation(…) { }` | `validateModel { model -> }` |
+| `cachedInVm { reduce { … } }` | `cachedIn(viewModelScope)` до `reduce` |
+| `errorAt` в `XContent` | геттер в `XUiState` |
+| `AppOutlinedTextFieldValidation` | `AppOutlinedTextField` и `validationSupportingText` |
+| toast во ViewModel | эффект `ShowMessage` |
+
+## Отклонено
+
+Это уже обсуждали с владельцем и не взяли. Не предлагать снова, пока владелец не вернётся к теме.
+
+- Arrow вместо Konform. Проверка и сброс ошибки при вводе.
+- Деление событий на `Update` и `Action`, лямбды в событиях, отдельный интерфейс для команд, которые UI отправляет сам (`FromUi`).
+- Навигация из UI мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
+- Дополнительные слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, перечисление полей с общим построителем UI.
+- `validate() ?: return@intent` и `exclusiveIntent`: неудобно читать. `locationLock`: рано усложнять.
+- Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `open fun validation`, `updateStateAsync`, `updateStateBlocking`, общий запуск камеры для всех экранов.
+- Путь к файлу вместо индекса в событиях с фото: порядок задаёт репозиторий, индексы совпадают.
+
+## Особенности библиотек
+
+Orbit:
+- `onCreate` запускается при первой подписке или первом `intent`, а не в конструкторе.
+- Код в `intent` выполняется на фоновом потоке. `TextFieldState` можно менять только на главном, `reduceModel` делает это сам. Запись с двух потоков сразу бросает исключение.
+- Внутри `reduce` только вычисляем новое состояние: блок может выполниться дважды.
+- Общего обработчика ошибок нет: исключение в `intent` роняет приложение.
+
+Konform:
+- `errorAt(Model::field)` сравнивает саму ссылку на свойство. Ошибка со строковым путём или со свойством другой модели не найдётся никогда.
+- Вложенное поле: `errorAt(Parent::child, Child::field)`. Поле в списке: `errorAt(Parent::items, index, Item::field)`.
+- Свой текст для `required` задаёт `hint = "…"` внутри блока.
+
+## Перед сдачей
+
+1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|AppOutlinedTextFieldValidation|launchIn|\.dp`.
+2. Собираются модуль и приложение, в которое он входит.
+3. Все события, переходы, сообщения и тексты ошибок старого экрана на месте. Каждое отличие названо владельцу.
+4. HANDOFF проекта поправлен.
+5. Владельцу сказано, что проверить на телефоне.

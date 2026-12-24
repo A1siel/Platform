@@ -3,6 +3,7 @@ package kz.rymbek.platform.common.core.date
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.format
 import kotlinx.datetime.format.MonthNames
@@ -19,8 +20,8 @@ object DateUtils {
     private val RUSSIAN_ABBREVIATED: MonthNames = MonthNames(
         listOf(
             "января", "февраля", "марта", "апреля", "мая", "июня",
-            "июля", "августа", "сентября", "октября", "ноября", "декабря"
-        )
+            "июля", "августа", "сентября", "октября", "ноября", "декабря",
+        ),
     )
 
     private val FORMATTED_DATE_TIME = LocalDateTime.Format {
@@ -46,7 +47,7 @@ object DateUtils {
     }
 
     private val currentTimeZone: TimeZone
-        get() = TimeZone.currentSystemDefault()
+        get() = TimeZoneContext.System.currentTimeZone()
 
     val instant: Instant
         get() = Clock.System.now()

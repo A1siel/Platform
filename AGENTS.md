@@ -196,14 +196,11 @@ data class StreetUi(
 }
 ```
 
-- Модель меняет только `reduceModel { copy(…) }`. Он берёт её вместе с введённым текстом и сам обновляет поля ввода. Обычный `reduce` остаётся для других данных экрана.
-- Проверяет и сохраняет только `validateModel { model -> … }`. Блок выполняется, если ошибок нет, и получает проверенную модель.
-- В остальных местах модель целиком возвращает `state.toModel()`. В `state.model` текст отстаёт от ввода.
-- Проверяем только по кнопке. Текст пишем в модель как есть, без `trim`.
+- Ввод и выборы меняют модель через `reduceModel`; проверка и сохранение идут через `validateModel`, в блоке будет модель с текущим текстом. Для остальных операций берите `state.toModel()`. Проверка по кнопке, текст сохраняем без `trim`.
 - Одна кнопка «Сохранить» работает с одной моделью. Две модели под одной кнопкой объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
-- Правилу нужны данные экрана: переопределить `validator` в `XUiState`.
-- Условное правило: обычный `if` внутри `Validation { }`.
-- У каждого правила русский текст, иначе пользователь увидит английский.
+- Nullable field: `val note = text({ it.note.orEmpty() }) { copy(note = it.ifEmpty { null }) }`.
+- Зависимый справочник: `map { it.model.categoryId }.distinctUntilChanged().flatMapLatest { directory.getItems(categoryId = it) }`. При смене родителя очистить зависимые поля через `reduceModel`, список обновить через `reduce`.
+- Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`. Текст каждого правила писать по-русски.
 - Готовые правила (`base:model`): `greaterThan`, `latitudeRange`, `longitudeRange`, `finiteDecimal`, `positiveNumber`, `requiredPositiveDecimal`.
 - Тексты ошибок и флаги вроде `isNew`: геттеры в `XUiState`.
 

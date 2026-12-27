@@ -21,6 +21,8 @@ koinPlugin = "1.2.4"
 komm = "0.85.6"
 kotlin = "2.4.21"
 kotlinxDatetime = "0.9.1"
+# After "spi." goes the kotlinxDatetime version, update them together
+kotlinxDatetimeZoneinfo = "2026f-spi.0.9.1"
 kotlinxSerialization = "1.13.0"
 kotlinxCoroutines = "1.11.0"
 ksp = "2.3.16"
@@ -116,6 +118,7 @@ ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serializatio
 
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+kotlinx-datetimeZoneinfo = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime-zoneinfo", version.ref = "kotlinxDatetimeZoneinfo" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 konform-jvm = { group = "io.konform", name = "konform-jvm", version.ref = "konform" }

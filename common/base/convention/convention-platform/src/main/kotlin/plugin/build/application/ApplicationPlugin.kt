@@ -66,6 +66,7 @@ class ApplicationPlugin : Plugin<Project> {
                 implementation(":platform:common:business:datastore")
                 implementation(":platform:common:business:model:ui")
                 implementation(":platform:common:core:architecture")
+                implementation(":platform:common:core:date")
                 implementation(":platform:common:core:design:foundation")
                 implementation(":platform:common:feature:settings:theme")
                 /**==============================================================================**/

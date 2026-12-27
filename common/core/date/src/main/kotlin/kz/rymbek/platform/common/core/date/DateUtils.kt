@@ -4,114 +4,44 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.TimeZoneContext
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.format
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
-import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.zoneinfo.Bundled
 import kotlin.time.Clock
-import kotlin.time.Duration
-import kotlin.time.DurationUnit
 import kotlin.time.Instant
-import kotlin.time.toDuration
 
+/**
+ * Текущее время и часовой пояс приложения.
+ *
+ * Тексты дат для экранов делают `toDateText` и `toDateTimeText` из `core:design:foundation`.
+ */
 object DateUtils {
-    private val RUSSIAN_ABBREVIATED: MonthNames = MonthNames(
-        listOf(
-            "января", "февраля", "марта", "апреля", "мая", "июня",
-            "июля", "августа", "сентября", "октября", "ноября", "декабря",
-        ),
-    )
+    @Volatile
+    private var projectTimeZone: TimeZone? = null
 
-    private val FORMATTED_DATE_TIME = LocalDateTime.Format {
-        year()
-        char('-')
-        monthNumber(Padding.ZERO)
-        char('-')
-        day(Padding.ZERO)
-        char('/')
-        hour()
-        char(':')
-        minute()
-        char(':')
-        second()
+    /**
+     * Пояс всех дат приложения: пояс устройства, если проект не задал свой через [setTimeZone].
+     * Другие классы берут пояс только отсюда.
+     */
+    val timeZone: TimeZone
+        get() = projectTimeZone ?: deviceTimeZone()
+
+    /**
+     * Один пояс для всего приложения, какой бы ни стоял на устройстве. Проект задаёт его один раз в
+     * `Application.onCreate`: `DateUtils.setTimeZone("Asia/Almaty")`. Открытый экран более позднюю
+     * смену не заметит. С `null` действует пояс устройства.
+     *
+     * @throws kotlinx.datetime.IllegalTimeZoneException если пояса [id] нет.
+     */
+    fun setTimeZone(id: String?) {
+        projectTimeZone = id?.let { TimeZoneContext.Bundled.get(it) }
     }
-
-    private val FORMATTED_MONTH = LocalDateTime.Format {
-        day(Padding.NONE)
-        char(' ')
-        monthName(RUSSIAN_ABBREVIATED)
-        char(' ')
-        year()
-    }
-
-    private val currentTimeZone: TimeZone
-        get() = TimeZoneContext.System.currentTimeZone()
 
     val instant: Instant
         get() = Clock.System.now()
 
-    val milliseconds: Long
-        get() = instant.toEpochMilliseconds()
-
     val localDateTime: LocalDateTime
-        get() = instant.toLocalDateTime(currentTimeZone)
+        get() = instant.toLocalDateTime(timeZone)
 
     val localDate: LocalDate
         get() = localDateTime.date
-
-    val year: Int
-        get() = localDate.year
-
-    val hour: Int
-        get() = localDateTime.hour
-
-    val minute: Int
-        get() = localDateTime.minute
-
-    val dayStartMilliseconds: Long
-        get() = localDate.atStartOfDayIn(currentTimeZone).toEpochMilliseconds()
-
-    val defaultInstant: Instant = Instant.DISTANT_PAST
-    val defaultLocalDateTime: LocalDateTime = defaultInstant.toLocalDateTime(currentTimeZone)
-    val defaultLocalDate: LocalDate = defaultLocalDateTime.date
-
-    fun Long?.toInstantOrDefault(def: Instant = defaultInstant): Instant =
-        if (this == null) def else Instant.fromEpochMilliseconds(this)
-
-    fun Long?.toLocalDateOrDefault(): LocalDate {
-        return this.toInstantOrDefault().toLocalDateTime(currentTimeZone).date
-    }
-
-    fun LocalDateTime?.toFormattedString(): String = this?.format(FORMATTED_DATE_TIME).orEmpty()
-
-    fun Instant?.toFormattedString(): String =
-        this?.toLocalDateTime(currentTimeZone).toFormattedString()
-
-    fun Instant?.toFormattedMonth(): String =
-        this?.toLocalDateTime(currentTimeZone)?.format(FORMATTED_MONTH).orEmpty()
-
-    /*fun Instant?.toRelativeString(): String {
-        if (this == null) return ""
-        val diff = Clock.System.now() - this
-        return when {
-            diff.inWholeMinutes < 1    -> "только что"
-            diff.inWholeHours < 1      -> "${diff.inWholeMinutes} мин. назад"
-            diff.inWholeDays < 1       -> "${diff.inWholeHours} ч. назад"
-            diff.inWholeDays == 1L     -> "вчера"
-            diff.inWholeDays < 7       -> "${diff.inWholeDays} дн. назад"
-            else                       -> toFormattedMonth()
-        }
-    }*/
-
-    fun Duration.toFormattedString(): String =
-        this.toComponents { minutes, seconds, _ ->
-            "%02d:%02d".format(minutes, seconds)
-        }
-
-    fun Long?.toFormattedString(): String = toInstantOrDefault().toFormattedString()
-
-    fun String.toDuration(): Duration =
-        toLongOrNull()?.toDuration(DurationUnit.SECONDS) ?: Duration.ZERO
 }

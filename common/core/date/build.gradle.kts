@@ -4,4 +4,5 @@ plugins {
 
 dependencies {
     api(platformLibs.kotlinx.datetime)
+    implementation(platformLibs.kotlinx.datetimeZoneinfo)
 }

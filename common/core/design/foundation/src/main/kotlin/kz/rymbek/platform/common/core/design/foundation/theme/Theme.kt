@@ -12,6 +12,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
+import kz.rymbek.platform.common.core.design.foundation.date.DEFAULT_LOCALE
+import kz.rymbek.platform.common.core.design.foundation.date.LocalAppDateFormatter
+import kz.rymbek.platform.common.core.design.foundation.date.rememberDateFormatter
 import kz.rymbek.platform.common.core.design.foundation.theme.background.BackgroundTheme
 import kz.rymbek.platform.common.core.design.foundation.theme.background.GradientColors
 import kz.rymbek.platform.common.core.design.foundation.theme.background.LocalBackgroundTheme
@@ -32,13 +35,19 @@ import kz.rymbek.platform.common.core.design.foundation.theme.color.custom.Custo
 import kz.rymbek.platform.common.core.design.foundation.theme.color.custom.LocalColorsPaletteCustom
 import kz.rymbek.platform.common.core.design.foundation.theme.tint.LocalTintTheme
 import kz.rymbek.platform.common.core.design.foundation.theme.tint.TintTheme
+import java.util.Locale
 
+/**
+ * @param locale Язык дат. Должен совпадать с языком надписей, а они пока только русские. При
+ * локализации приложение передаст сюда выбранный язык, и все даты на экране обновятся сами.
+ */
 @Composable
 fun AppTheme(
     modeConfig: ModeConfig = ModeConfig.FOLLOW_SYSTEM,
     appThemeBrand: AppThemeBrand = AppThemeBrand.DEFAULT,
     isDynamicColor: Boolean = false, // Dynamic color is available on Android 12+
-    content: @Composable () -> Unit
+    locale: Locale = DEFAULT_LOCALE,
+    content: @Composable () -> Unit,
 ) {
     val isDarkTheme = when (modeConfig) {
         ModeConfig.FOLLOW_SYSTEM -> isSystemInDarkTheme()
@@ -79,11 +88,12 @@ fun AppTheme(
         LocalBackgroundTheme provides backgroundTheme,
         LocalTintTheme provides tintTheme,
         LocalColorsPaletteCustom provides colorsPaletteCustom,
+        LocalAppDateFormatter provides rememberDateFormatter(locale),
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
-            content = content
+            content = content,
         )
     }
 }

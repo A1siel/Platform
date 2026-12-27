@@ -7,6 +7,7 @@ import androidx.compose.material3.DatePickerColors
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerFormatter
 import androidx.compose.material3.DatePickerState
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,7 +21,7 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
 fun AppDatePickerPreview() {
     AppTheme {
         AppDatePicker(
-            state = rememberDatePickerStateCustom()
+            state = rememberDatePickerState()
         )
     }
 }

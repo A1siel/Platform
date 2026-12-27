@@ -8,11 +8,22 @@ import androidx.compose.material3.DatePickerFormatter
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerDefaults
 import androidx.compose.material3.DateRangePickerState
+import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
+
+@ComponentPreviews
+@Composable
+fun AppDateRangePickerPreview() {
+    AppTheme {
+        AppDateRangePicker(state = rememberDateRangePickerState())
+    }
+}
 
 @Composable
 fun AppDateRangePicker(

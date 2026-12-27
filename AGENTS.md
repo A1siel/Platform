@@ -1,12 +1,12 @@
 # Правила для проектов на `platform`
 
-Как писать экраны и формы на этих модулях. Файл общий для всех проектов.
+Как писать экраны и формы. Файл общий для всех проектов.
 
 - Действует для нового и переписываемого кода.
-- Здесь только то, что решил владелец или что уже работает в готовых экранах. Идеи и предложения сюда не пишем. Всё о конкретном проекте хранят его `AGENTS.md` и HANDOFF.
+- Здесь решения владельца и приёмы из готовых экранов. Всё о конкретном проекте хранят его `AGENTS.md` и HANDOFF.
 - Правило мешает задаче: спросить владельца.
 - Поменялось правило или базовый класс: поправить этот файл в том же шаге.
-- Держать файл короче 20 000 байт: Antigravity обрезает правила длиннее 24 000 вместе с корневым `AGENTS.md`.
+- Держать файл короче 20 000 байт: вместе с корневым `AGENTS.md` Antigravity читает 24 000.
 - Новый проект: скопировать в корень `AGENTS.md`, `CLAUDE.md` и `.editorconfig` из готового и переписать в первом всё о проекте.
 - В скобках после имени модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`. Имена в примерах условные.
 
@@ -200,24 +200,27 @@ data class StreetUi(
 - Одна кнопка «Сохранить» работает с одной моделью. Две модели под одной кнопкой объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
 - Nullable field: `val note = text({ it.note.orEmpty() }) { copy(note = it.ifEmpty { null }) }`.
 - Зависимый справочник: `map { it.model.categoryId }.distinctUntilChanged().flatMapLatest { directory.getItems(categoryId = it) }`. При смене родителя очистить зависимые поля через `reduceModel`, список обновить через `reduce`.
-- Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`. Текст каждого правила писать по-русски.
+- Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`. Тексты правил по-русски.
 - Готовые правила (`base:model`): `greaterThan`, `latitudeRange`, `longitudeRange`, `finiteDecimal`, `positiveNumber`, `requiredPositiveDecimal`.
 - Тексты ошибок и флаги вроде `isNew`: геттеры в `XUiState`.
 
 ## UI
 
-- Компоненты `App*` (`core:design`). Из Material напрямую берём только то, для чего обёртки нет.
+- Компоненты `App*` (`core:design`). Обёртка нужна каждому компоненту Compose: недостающую добавить, неиспользуемую не удалять.
 - Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Размеры: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`. Рамки: `PlatformBorders`. Прозрачность и пропорции: `PlatformAlpha`, `PlatformAspectRatio`.
 - Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme`. Чисел `dp`, `sp` и своих цветов в экранах нет.
-- Поле ввода: текст берём из `fields`, ошибку из геттера, остальное из `model`.
-- Каркас собираем в `XScreen` из мелких компонентов. Общих экранов-обёрток с готовой шапкой и кнопками не делаем.
+- Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`.
+- Дата в модели: момент `Instant`, день `LocalDate`. Текст в `XContent` делают `toDateText()` и `toDateTimeText()`.
+- Каркас собираем в `XScreen` из мелких компонентов. Общих экранов-обёрток с шапкой и кнопками не делаем.
 
 | Нужно | Уже есть |
 |---|---|
 | камера | `rememberCameraLauncher` (`core:activity`) |
 | разрешения | `rememberPermissions` (`core:permission`) |
+| сейчас, пояс | `DateUtils` (`core:date`) |
+| выбор даты | `AppDatePickerDialog` |
 | snackbar | `rememberAppSnackbarState`, `AppSnackbarHost` |
-| изменить список в состоянии | `addItem`, `editItem`, `deleteItem`, `toggle` из `ListStateExtensions` (`base:feature`) |
+| изменить список в состоянии | `addItem`, `editItem`, `deleteItem`, `toggle` (`base:feature`) |
 
 ## Форматирование
 

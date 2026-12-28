@@ -90,7 +90,7 @@ internal class StreetFormViewModel(
 
 - Базовый класс `SimpleMviViewModel` (`base:feature`). `MviViewModel` с отдельным состоянием для UI берём только по решению владельца.
 - `onEvent`: плоский `when`, одна строка на событие.
-- `onCreate` перечисляет шаги. Шаг: `private suspend fun … = subIntent { }`. Подписки, которые не заканчиваются, запускает `launchAll(::observeA, ::observeB)`.
+- Шаги `onCreate`: `private suspend fun … = subIntent { }`. Последним `launchAll(::observeA, ::observeB)` запускает подписки: код после него не выполнится.
 - Каждая работа с репозиторием вынесена в отдельную функцию.
 - `viewModelScope` нужен только для `cachedIn`.
 

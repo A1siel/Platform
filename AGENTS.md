@@ -129,7 +129,7 @@ StreetFormScreen(
 - Событие говорит, что произошло: `SaveClicked`, `DeleteConfirmed`, `PhotoTaken`. Команды вроде `Save` и `ShowQrCode` не подходят.
 - Эффект говорит экрану, что сделать: `NavigateBack`, `NavigateToX`, `ShowMessage`, `LaunchCamera`.
 - Это два плоских интерфейса без общих предков и групп `Update`/`Action`. Внутри только данные, без лямбд.
-- Переход без условий экран отправляет сам: `onSideEffect(XSideEffect.NavigateBack)`. Переход после работы отправляет ViewModel: `postSideEffect(…)`.
+- Переход без условий экран отправляет сам: `onSideEffect(XSideEffect.NavigateBack)`. После работы отправляет ViewModel: `postSideEffect(…)`.
 - Любая навигация идёт через эффект. Его получает `XRoute` и вызывает `onNavigateX`, а `Navigator` известен только модулю приложения. Колбэки навигации в `XScreen` и `XContent` не передаём.
 - Диалог, загрузка и результат операции хранятся в состоянии. Диалог, который не касается ViewModel, держит `rememberSaveable` в `XContent`.
 - Если событий нет: пустой `XEvent` и `override fun onEvent(event: XEvent) = Unit`.
@@ -156,9 +156,8 @@ AppLazyVerticalGrid(contentPadding = scaffoldPadding) {
 }
 ```
 
-- Поток создаём до `reduce`.
 - Порядок строк задаёт репозиторий.
-- Ход и результат операции хранит поле `ResultFlow<T> = ResultFlow.Initial` (`core:architecture`), показывает `AppDialogStateScaffold`.
+- Ход и результат операции: поле `ResultFlow<T> = ResultFlow.Initial` (`core:architecture`), показывает `AppDialogStateScaffold`.
 
 ## Форма
 
@@ -196,8 +195,9 @@ data class StreetUi(
 }
 ```
 
-- Ввод и выборы меняют модель через `reduceModel`; проверка и сохранение идут через `validateModel`, в блоке будет модель с текущим текстом. Для остальных операций берите `state.toModel()`. Проверка по кнопке, текст сохраняем без `trim`.
-- Одна кнопка «Сохранить» работает с одной моделью. Две модели под одной кнопкой объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
+- Ввод и выборы меняют модель через `reduceModel`, сохранение идёт через `validateModel`: в блоке модель с текущим текстом. В остальных местах берём `state.toModel()`. Проверка по кнопке, текст сохраняем без `trim`.
+- Двойное касание отбрасывается само: второе «Сохранить» в `validateModel`, касания на переходе в `toEntries()`. `isSaving` и блокировка кнопок не нужны.
+- Одна кнопка «Сохранить» работает с одной моделью, две модели объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
 - Nullable field: `val note = text({ it.note.orEmpty() }) { copy(note = it.ifEmpty { null }) }`.
 - Зависимый справочник: `map { it.model.categoryId }.distinctUntilChanged().flatMapLatest { directory.getItems(categoryId = it) }`. При смене родителя очистить зависимые поля через `reduceModel`, список обновить через `reduce`.
 - Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`. Тексты правил по-русски.
@@ -263,7 +263,6 @@ AppCard(
 | `UpdateField { copy(…) }` для выбора и переключателей | событие с данными, например `CategorySelected(id)`, и `reduceModel` |
 | `validation(…) { }` | `validateModel { model -> }` |
 | `cachedInVm { reduce { … } }` | `cachedIn(viewModelScope)` до `reduce` |
-| `errorAt` в `XContent` | геттер в `XUiState` |
 | `AppOutlinedTextFieldValidation` | `AppOutlinedTextField` и `validationSupportingText` |
 | toast во ViewModel | эффект `ShowMessage` |
 
@@ -272,7 +271,7 @@ AppCard(
 Не предлагать снова, пока владелец не вернётся к теме.
 
 - Arrow вместо Konform. Проверка и сброс ошибки при вводе.
-- Деление событий на `Update` и `Action`, лямбды в событиях, отдельный интерфейс для команд, которые UI отправляет сам (`FromUi`).
+- Отдельный интерфейс для команд, которые UI отправляет сам (`FromUi`).
 - Навигация из UI мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
 - Дополнительные слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, перечисление полей с общим построителем UI.
 - `validate() ?: return@intent` и `exclusiveIntent`: неудобно читать. `locationLock`: рано усложнять.
@@ -284,11 +283,11 @@ AppCard(
 Orbit:
 - `onCreate` запускается при первой подписке или первом `intent`, а не в конструкторе.
 - Код в `intent` выполняется на фоновом потоке. `TextFieldState` можно менять только на главном, `reduceModel` делает это сам. Запись с двух потоков сразу бросает исключение.
-- Внутри `reduce` только вычисляем новое состояние: блок может выполниться дважды.
+- `state` читаем внутри `reduce`, а не до него, иначе пропадут изменения соседних `intent`. Там только вычисляем: блок может выполниться дважды.
 - Общего обработчика ошибок нет: исключение в `intent` роняет приложение.
 
 Konform:
-- `errorAt(Model::field)` сравнивает саму ссылку на свойство. Ошибка со строковым путём или со свойством другой модели не найдётся никогда.
+- `errorAt(Model::field)` сравнивает саму ссылку: ошибку со строковым путём или из другой модели не найдёт.
 - Вложенное поле: `errorAt(Parent::child, Child::field)`. Поле в списке: `errorAt(Parent::items, index, Item::field)`.
 
 ## Перед сдачей

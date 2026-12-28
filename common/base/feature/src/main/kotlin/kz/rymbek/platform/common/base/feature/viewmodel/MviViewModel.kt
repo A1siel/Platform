@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import org.orbitmvi.orbit.OrbitContainer
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.SettingsBuilder
@@ -33,6 +34,9 @@ abstract class MviViewModel<
             onCreate()
         },
     )
+
+    /** Закрыт, пока форма сохраняется: второе касание «Сохранить» не создаст ещё одну запись. */
+    internal val submissionMutex = Mutex()
 
     /**
      * Единая точка входа.

@@ -6,6 +6,12 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.architecture.ResultFlow
@@ -51,18 +57,46 @@ internal fun BaseAppDialogStateScaffold(
             when (state) {
                 is ResultFlow.Loading -> LoadingDialog(message = message)
 
-                is ResultFlow.Error -> {
-                    appSnackbarState.showSnackbar(
-                        message = "Ошибка: ${state.exception.message}",
-                        actionLabel = snackbarActionLabel,
-                        onActionClick = onSnackbarActionClick
-                    )
-                }
+                is ResultFlow.Error -> ErrorSnackbar(
+                    exception = state.exception,
+                    appSnackbarState = appSnackbarState,
+                    actionLabel = snackbarActionLabel,
+                    onActionClick = onSnackbarActionClick,
+                )
 
                 is ResultFlow.Success,
                 is ResultFlow.Empty,
-                is ResultFlow.Initial -> Unit
+                is ResultFlow.Initial,
+                -> Unit
             }
         },
     )
+}
+
+/** Показывает ошибку один раз. После поворота повторяет, только если её ещё не закрыли. */
+@Composable
+private fun ErrorSnackbar(
+    exception: Throwable,
+    appSnackbarState: AppSnackbarState,
+    actionLabel: String?,
+    onActionClick: () -> Unit,
+) {
+    // Номер ошибки, а не флаг: после перезапуска процесса новая ошибка не считается закрытой.
+    val errorId = System.identityHashCode(exception)
+    var closedErrorId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val currentOnActionClick by rememberUpdatedState(onActionClick)
+
+    LaunchedEffect(errorId) {
+        if (closedErrorId != errorId) {
+            appSnackbarState.showSnackbar(
+                message = "Ошибка: ${exception.message}",
+                actionLabel = actionLabel,
+                onDismissClick = { closedErrorId = errorId },
+                onActionClick = {
+                    closedErrorId = errorId
+                    currentOnActionClick()
+                },
+            )
+        }
+    }
 }

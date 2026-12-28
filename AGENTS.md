@@ -3,7 +3,7 @@
 Как писать экраны и формы. Файл общий для всех проектов.
 
 - Действует для нового и переписываемого кода.
-- Здесь решения владельца и приёмы из готовых экранов. О конкретном проекте: его `AGENTS.md` и HANDOFF.
+- О конкретном проекте: его `AGENTS.md` и HANDOFF.
 - Правило мешает задаче: спросить владельца.
 - Поменялось правило или базовый класс: поправить этот файл в том же шаге.
 - Держать файл короче 20 000 байт: вместе с корневым `AGENTS.md` Antigravity читает 24 000.
@@ -110,19 +110,21 @@ internal sealed interface StreetFormSideEffect {
 
 // XRoute
 val uiState by viewModel.collectAsState()
+val cameraPermission = rememberPermissions(PermissionConstants.CAMERA)
 val camera = rememberCameraLauncher(
     onSuccess = { path, _ -> viewModel.onEvent(StreetFormEvent.PhotoTaken(path)) },
 )
 viewModel.collectSideEffect { sideEffect ->
     when (sideEffect) {
         StreetFormSideEffect.NavigateBack -> onNavigateBack()
-        StreetFormSideEffect.LaunchCamera -> camera.launch()
+        StreetFormSideEffect.LaunchCamera -> cameraPermission.requestPermissions { camera.launch() }
     }
 }
 StreetFormScreen(
     uiState = uiState,
     onEvent = viewModel::onEvent,
     onSideEffect = viewModel::onSideEffect,
+    appSnackbarState = cameraPermission.appSnackbarState,
 )
 ```
 

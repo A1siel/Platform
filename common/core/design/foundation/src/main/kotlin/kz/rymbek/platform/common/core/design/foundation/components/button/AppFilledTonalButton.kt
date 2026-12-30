@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonElevation
+import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -48,6 +49,35 @@ fun AppFilledTonalButton(
     )
 }
 
+@Composable
+fun AppFilledTonalButton(
+    onClick: () -> Unit,
+    shapes: ButtonShapes,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(),
+    elevation: ButtonElevation? = ButtonDefaults.filledTonalButtonElevation(),
+    border: BorderStroke? = null,
+    contentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = shapes,
+        modifier = modifier.heightIn(
+            min = PlatformSpacing.space_12x,
+        ),
+        enabled = enabled,
+        colors = colors,
+        elevation = elevation,
+        border = border,
+        contentPadding = contentPadding,
+        interactionSource = interactionSource,
+        content = content,
+    )
+}
+
 @ComponentPreviews
 @Composable
 private fun AppFilledTonalButtonPreview(
@@ -57,6 +87,7 @@ private fun AppFilledTonalButtonPreview(
     AppFilledTonalButton(
         onClick = {},
         enabled = enabled,
-        content = { ButtonContent(text = "Filled Tonal Button") },
-    )
+    ) {
+        ButtonContent(text = "Filled Tonal Button")
+    }
 }

@@ -1,7 +1,9 @@
 package kz.rymbek.platform.common.core.design.foundation.components.datepicker.date
 
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.DatePickerColors
 import androidx.compose.material3.DatePickerDefaults
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.getSelectedDate
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
@@ -15,6 +17,31 @@ import kotlinx.datetime.toKotlinLocalDate
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.BaseDatePickerDialog
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.SelectableDateRange
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.defaultSelectableDates
+
+@Composable
+fun AppDatePickerDialog(
+    onDismissRequest: () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    dismissButton: @Composable (() -> Unit)? = null,
+    shape: Shape = DatePickerDefaults.shape,
+    tonalElevation: Dp = DatePickerDefaults.TonalElevation,
+    colors: DatePickerColors = DatePickerDefaults.colors(),
+    properties: DialogProperties = DialogProperties(usePlatformDefaultWidth = false),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    DatePickerDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = confirmButton,
+        modifier = modifier,
+        dismissButton = dismissButton,
+        shape = shape,
+        tonalElevation = tonalElevation,
+        colors = colors,
+        properties = properties,
+        content = content,
+    )
+}
 
 /**
  * Календарь на [LocalDate], открытый на [selectedDate]. Если даты нет или выбрать её уже нельзя,

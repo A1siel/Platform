@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonElevation
+import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
@@ -48,6 +49,35 @@ fun AppOutlinedButton(
     )
 }
 
+@Composable
+fun AppOutlinedButton(
+    onClick: () -> Unit,
+    shapes: ButtonShapes,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: ButtonColors = ButtonDefaults.outlinedButtonColors(),
+    elevation: ButtonElevation? = null,
+    border: BorderStroke? = ButtonDefaults.outlinedButtonBorder(enabled),
+    contentPadding: PaddingValues = ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
+    interactionSource: MutableInteractionSource? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        shapes = shapes,
+        modifier = modifier.heightIn(
+            min = PlatformSpacing.space_12x,
+        ),
+        enabled = enabled,
+        colors = colors,
+        elevation = elevation,
+        border = border,
+        contentPadding = contentPadding,
+        interactionSource = interactionSource,
+        content = content,
+    )
+}
+
 @ComponentPreviews
 @Composable
 private fun AppOutlinedButtonPreview(
@@ -57,6 +87,7 @@ private fun AppOutlinedButtonPreview(
     AppOutlinedButton(
         onClick = {},
         enabled = enabled,
-        content = { ButtonContent(text = "Outlined Button") },
-    )
+    ) {
+        ButtonContent(text = "Outlined Button")
+    }
 }

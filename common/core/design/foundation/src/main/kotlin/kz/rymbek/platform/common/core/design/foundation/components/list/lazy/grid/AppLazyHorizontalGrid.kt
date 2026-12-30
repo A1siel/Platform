@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformItemWidth
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
@@ -26,7 +27,10 @@ fun AppLazyHorizontalGrid(
     contentPadding: PaddingValues = PaddingValues(PlatformPaddings.element),
     reverseLayout: Boolean = false,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(PlatformPaddings.default),
-    horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(PlatformPaddings.default),
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(
+        space = PlatformPaddings.default,
+        alignment = if (!reverseLayout) Alignment.Start else Alignment.End,
+    ),
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),

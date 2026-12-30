@@ -16,13 +16,12 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 @Composable
 fun AppAlertDialog(
     onDismissRequest: () -> Unit,
-    onConfirmationClick: () -> Unit,
+    confirmButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    title: String = "",
-    confirmButtonText: String = "Подтвердить",
-    dismissButtonText: String = "Отменить",
+    dismissButton: @Composable (() -> Unit)? = null,
     icon: @Composable (() -> Unit)? = null,
-    content: @Composable (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
+    text: @Composable (() -> Unit)? = null,
     shape: Shape = AlertDialogDefaults.shape,
     containerColor: Color = AlertDialogDefaults.containerColor,
     iconContentColor: Color = AlertDialogDefaults.iconContentColor,
@@ -32,6 +31,43 @@ fun AppAlertDialog(
     properties: DialogProperties = DialogProperties(),
 ) {
     AlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = confirmButton,
+        modifier = modifier,
+        dismissButton = dismissButton,
+        icon = icon,
+        title = title,
+        text = text,
+        shape = shape,
+        containerColor = containerColor,
+        iconContentColor = iconContentColor,
+        titleContentColor = titleContentColor,
+        textContentColor = textContentColor,
+        tonalElevation = tonalElevation,
+        properties = properties,
+    )
+}
+
+/** Готовый вариант: заголовок и две кнопки задаются текстом. */
+@Composable
+fun AppAlertDialog(
+    onDismissRequest: () -> Unit,
+    onConfirmationClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    confirmButtonText: String = "Подтвердить",
+    dismissButtonText: String = "Отменить",
+    icon: @Composable (() -> Unit)? = null,
+    shape: Shape = AlertDialogDefaults.shape,
+    containerColor: Color = AlertDialogDefaults.containerColor,
+    iconContentColor: Color = AlertDialogDefaults.iconContentColor,
+    titleContentColor: Color = AlertDialogDefaults.titleContentColor,
+    textContentColor: Color = AlertDialogDefaults.textContentColor,
+    tonalElevation: Dp = AlertDialogDefaults.TonalElevation,
+    properties: DialogProperties = DialogProperties(),
+    content: @Composable (() -> Unit)? = null,
+) {
+    AppAlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             AppOutlinedButton(
@@ -49,11 +85,13 @@ fun AppAlertDialog(
             }
         },
         icon = icon,
-        title = {
-            AppText(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-            )
+        title = title?.let {
+            {
+                AppText(
+                    text = it,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
         },
         text = content,
         shape = shape,

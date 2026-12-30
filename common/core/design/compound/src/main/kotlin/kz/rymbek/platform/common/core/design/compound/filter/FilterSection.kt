@@ -26,31 +26,30 @@ fun <T> FilterSection(
     LabelContainer(
         title = title,
         modifier = modifier,
-        content = {
-            AppFlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(PlatformPaddings.default),
-                content = {
-                    items.forEach { item ->
-                        val isSelected = codeProvider(item) in selectedItems
-                        AppFilterChip(
-                            selected = isSelected,
-                            onClick = { onItemClick(item) },
-                            label = { ChipLabel(text = labelProvider(item)) },
-                            leadingIcon = if (isSelected) {
-                                {
-                                    AppIcon(
-                                        imageVector = PlatformIcons.FilledCheck,
-                                        modifier = Modifier.size(FilterChipDefaults.IconSize)
-                                    )
-                                }
-                            } else {
-                                null
-                            }
-                        )
-                    }
-                }
-            )
+    ) {
+        AppFlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(PlatformPaddings.default),
+        ) {
+            items.forEach { item ->
+                val isSelected = codeProvider(item) in selectedItems
+                AppFilterChip(
+                    selected = isSelected,
+                    onClick = { onItemClick(item) },
+                    label = { ChipLabel(text = labelProvider(item)) },
+                    leadingIcon = if (isSelected) {
+                        {
+                            AppIcon(
+                                imageVector = PlatformIcons.FilledCheck,
+                                modifier = Modifier.size(FilterChipDefaults.IconSize),
+                                contentDescription = null,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
+            }
         }
-    )
+    }
 }

@@ -1,66 +1,46 @@
 package kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.small
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExposedDropdownMenuBoxScope
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
-import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
-import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.exposed.AppDropdownMenuItem
+import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.DropDownMenuRow
 import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.exposed.AppExposedDropDownMenu
-import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 
+/** Меню под полем для короткого списка. */
 @Composable
 fun <T : Any> ExposedDropdownMenuBoxScope.SmallDropDownMenu(
-    modifier: Modifier = Modifier,
+    expanded: Boolean,
     items: List<T>,
-    expanded: MutableState<Boolean>,
+    selectedItem: T?,
+    itemLabel: (T) -> String,
+    itemImage: (T) -> Any?,
     onSelectItem: (item: T?) -> Unit,
-    selectedItemToString: (T) -> String,
-    selectedItemToImage: (T) -> Any?,
+    onDismissRequest: () -> Unit,
     allowEmptySelection: Boolean,
     emptyLabel: String,
+    modifier: Modifier = Modifier,
 ) {
     AppExposedDropDownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
         modifier = modifier,
-        expanded = expanded.value,
-        onDismissRequest = {
-            expanded.value = false
-        },
-        content = {
-            if (allowEmptySelection) {
-                AppDropdownMenuItem(
-                    text = emptyLabel,
-                    onClick = {
-                        expanded.value = false
-                        onSelectItem(null)
-                    }
-                )
-                AppHorizontalDivider(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = PlatformPaddings.default)
-                )
-            }
-
-            items.forEachIndexed { index: Int, item: T ->
-                AppDropdownMenuItem(
-                    text = selectedItemToString(item),
-                    trailingImageData = selectedItemToImage(item),
-                    onClick = {
-                        onSelectItem(item)
-                    },
-                )
-
-                if (index != items.lastIndex) {
-                    AppHorizontalDivider(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = PlatformPaddings.default)
-                    )
-                }
-            }
+    ) {
+        if (allowEmptySelection) {
+            DropDownMenuRow(
+                text = emptyLabel,
+                isSelected = selectedItem == null,
+                isLast = false,
+                onClick = { onSelectItem(null) },
+            )
         }
-    )
+        items.forEachIndexed { index, item ->
+            DropDownMenuRow(
+                text = itemLabel(item),
+                isSelected = item == selectedItem,
+                isLast = index == items.lastIndex,
+                onClick = { onSelectItem(item) },
+                image = itemImage(item),
+            )
+        }
+    }
 }

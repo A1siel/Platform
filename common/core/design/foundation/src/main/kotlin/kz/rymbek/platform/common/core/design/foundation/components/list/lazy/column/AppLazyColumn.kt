@@ -23,7 +23,10 @@ fun AppLazyColumn(
     state: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(PlatformPaddings.element),
     reverseLayout: Boolean = false,
-    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(PlatformPaddings.default),
+    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(
+        space = PlatformPaddings.default,
+        alignment = if (!reverseLayout) Alignment.Top else Alignment.Bottom,
+    ),
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,

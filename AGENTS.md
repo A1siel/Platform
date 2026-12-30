@@ -1,7 +1,5 @@
 # Правила для проектов на `platform`
 
-Как писать экраны и формы. Файл общий для всех проектов.
-
 - Действует для нового и переписываемого кода.
 - О конкретном проекте: его `AGENTS.md` и HANDOFF.
 - Правило мешает задаче: спросить владельца.
@@ -16,7 +14,7 @@
 2. Состояние работ хранит `docs/architecture/HANDOFF.md` проекта. Прочитать его до начала и поправить в том же шаге.
 3. До начала посмотреть `git status`: черновик мог оставить другой агент.
 4. Экраны переводим шагами: один экран или группа одинаковых. Сначала короткий план, код после согласия владельца. Согласие на шаг не действует на следующий.
-5. До правок прочитать готовый экран того же типа и выписать поведение старого: события, переходы, сообщения, тексты ошибок.
+5. До правок прочитать готовый экран того же типа и выписать поведение старого.
 6. Нашли проблему: записать в HANDOFF и сказать. Исправлять только с согласия.
 7. В конце пройти раздел «Перед сдачей».
 8. Коммитит и пушит владелец.
@@ -132,7 +130,7 @@ StreetFormScreen(
 - Эффект говорит экрану, что сделать: `NavigateBack`, `NavigateToX`, `ShowMessage`, `LaunchCamera`.
 - Это два плоских интерфейса без общих предков и групп `Update`/`Action`. Внутри только данные, без лямбд.
 - Переход без условий экран отправляет сам: `onSideEffect(XSideEffect.NavigateBack)`. После работы отправляет ViewModel: `postSideEffect(…)`.
-- Любая навигация идёт через эффект. Его получает `XRoute` и вызывает `onNavigateX`, а `Navigator` известен только модулю приложения. Колбэки навигации в `XScreen` и `XContent` не передаём.
+- Навигация идёт через эффект: его получает `XRoute` и вызывает `onNavigateX`. `Navigator` известен только модулю приложения, в `XScreen` и `XContent` колбэков навигации нет.
 - Диалог, загрузка и результат операции хранятся в состоянии. Диалог, который не касается ViewModel, держит `rememberSaveable` в `XContent`.
 - Если событий нет: пустой `XEvent` и `override fun onEvent(event: XEvent) = Unit`.
 
@@ -209,12 +207,13 @@ data class StreetUi(
 
 ## UI
 
-- Компоненты `App*` (`core:design`). Обёртка нужна каждому компоненту Compose и почти не меняет его поведение: недостающую добавить, неиспользуемую не удалять.
-- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Размеры: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`. Рамки: `PlatformBorders`. Прозрачность и пропорции: `PlatformAlpha`, `PlatformAspectRatio`.
+- Компоненты `App*` (`core:design`). Обёртка нужна каждому компоненту Compose: те же слоты и параметры, готовый вариант отдельной перегрузкой. Недостающую добавить, неиспользуемую не удалять.
+- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Остальное: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`, `PlatformBorders`, `PlatformAlpha`, `PlatformAspectRatio`.
 - Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme`. Чисел `dp`, `sp` и своих цветов в экранах нет.
-- Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`.
+- Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`. Два поля в строке: `AppRow(verticalAlignment = Alignment.Top)`.
 - Дата в модели: момент `Instant`, день `LocalDate`. Текст в `XContent` делают `toDateText()` и `toDateTimeText()`.
 - Каркас собираем в `XScreen` из мелких компонентов. Общих экранов с шапкой и кнопками не делаем.
+- Над клавиатурой содержимое поднимает `AppScaffold`, `imePadding` не нужен.
 
 | Нужно | Уже есть |
 |---|---|
@@ -277,8 +276,8 @@ AppCard(
 - Навигация из UI мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
 - Дополнительные слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, перечисление полей с общим построителем UI.
 - `validate() ?: return@intent` и `exclusiveIntent`: неудобно читать. `locationLock`: рано усложнять.
-- Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `open fun validation`, `updateStateAsync`, `updateStateBlocking`, общий запуск камеры для всех экранов.
-- Путь к файлу вместо индекса в событиях с фото: порядок задаёт репозиторий, индексы совпадают.
+- Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `FormTextField` (урезает `AppOutlinedTextField`), `open fun validation`, `updateStateAsync`, `updateStateBlocking`, общий запуск камеры для всех экранов.
+- Путь к файлу вместо индекса в событиях с фото: индексы совпадают.
 
 ## Особенности библиотек
 

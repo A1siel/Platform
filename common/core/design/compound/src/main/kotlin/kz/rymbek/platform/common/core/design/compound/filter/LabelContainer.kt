@@ -11,18 +11,17 @@ import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddin
 @Composable
 fun LabelContainer(
     title: String,
-    content: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 ) {
     AppColumn(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(PlatformPaddings.default),
-        content = {
-            AppText(
-                text = title,
-                style = MaterialTheme.typography.titleMedium
-            )
-            content()
-        }
-    )
+    ) {
+        AppText(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        content()
+    }
 }

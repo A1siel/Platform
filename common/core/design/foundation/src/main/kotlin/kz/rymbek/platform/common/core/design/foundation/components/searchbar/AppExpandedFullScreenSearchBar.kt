@@ -18,7 +18,7 @@ fun AppExpandedFullScreenSearchBar(
     inputField: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     collapsedShape: Shape = SearchBarDefaults.inputFieldShape,
-    colors: SearchBarColors = SearchBarDefaults.containedColors(state = state),
+    colors: SearchBarColors = SearchBarDefaults.colors(),
     tonalElevation: Dp = SearchBarDefaults.TonalElevation,
     shadowElevation: Dp = SearchBarDefaults.ShadowElevation,
     windowInsets: @Composable () -> WindowInsets = { SearchBarDefaults.fullScreenWindowInsets },

@@ -13,6 +13,9 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
@@ -30,7 +33,7 @@ fun AppBasicTextField(
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     interactionSource: MutableInteractionSource? = null,
-    // cursorBrush: Brush = BasicTextFieldDefaults.CursorBrush,
+    cursorBrush: Brush = SolidColor(Color.Black),
     outputTransformation: OutputTransformation? = null,
     decorator: TextFieldDecorator? = null,
     scrollState: ScrollState = rememberScrollState(),
@@ -47,7 +50,7 @@ fun AppBasicTextField(
         lineLimits = lineLimits,
         onTextLayout = onTextLayout,
         interactionSource = interactionSource,
-        // cursorBrush = cursorBrush,
+        cursorBrush = cursorBrush,
         outputTransformation = outputTransformation,
         decorator = decorator,
         scrollState = scrollState,

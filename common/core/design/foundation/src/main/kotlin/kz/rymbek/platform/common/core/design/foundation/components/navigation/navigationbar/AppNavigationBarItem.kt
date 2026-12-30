@@ -18,6 +18,32 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 fun RowScope.AppNavigationBarItem(
     selected: Boolean,
     onClick: () -> Unit,
+    icon: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    label: @Composable (() -> Unit)? = null,
+    alwaysShowLabel: Boolean = true,
+    colors: NavigationBarItemColors = NavigationBarItemDefaults.colors(),
+    interactionSource: MutableInteractionSource? = null,
+) {
+    NavigationBarItem(
+        selected = selected,
+        onClick = onClick,
+        icon = icon,
+        modifier = modifier,
+        enabled = enabled,
+        label = label,
+        alwaysShowLabel = alwaysShowLabel,
+        colors = colors,
+        interactionSource = interactionSource,
+    )
+}
+
+/** Готовый вариант: иконка по состоянию, подпись и метка задаются значениями. */
+@Composable
+fun RowScope.AppNavigationBarItem(
+    selected: Boolean,
+    onClick: () -> Unit,
     image: ImageVector,
     selectedImage: ImageVector,
     modifier: Modifier = Modifier,
@@ -26,31 +52,31 @@ fun RowScope.AppNavigationBarItem(
     alwaysShowLabel: Boolean = true,
     badgeText: String? = null,
     colors: NavigationBarItemColors = NavigationBarItemDefaults.colors(),
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
 ) {
-    NavigationBarItem(
+    AppNavigationBarItem(
         selected = selected,
         onClick = onClick,
         icon = {
             AppBadgedBox(
                 badge = {
-                    badgeText?.let {
-                        AppBadge(content = { AppText(it) })
+                    if (badgeText != null) {
+                        AppBadge { AppText(text = badgeText) }
                     }
                 },
-                content = {
-                    AppIcon(
-                        imageVector = if (selected) selectedImage else image,
-                    )
-                }
-            )
+            ) {
+                AppIcon(
+                    imageVector = if (selected) selectedImage else image,
+                    contentDescription = null,
+                )
+            }
         },
         modifier = modifier,
         enabled = enabled,
         label = {
             AppText(
                 text = label,
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.labelSmall,
             )
         },
         alwaysShowLabel = alwaysShowLabel,

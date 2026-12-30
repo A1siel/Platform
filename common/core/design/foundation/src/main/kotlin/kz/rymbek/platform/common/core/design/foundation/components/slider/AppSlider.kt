@@ -26,7 +26,11 @@ fun AppSlider(
         )
     },
     track: @Composable (SliderState) -> Unit = { sliderState ->
-        SliderDefaults.Track(colors = colors, enabled = enabled, sliderState = sliderState)
+        SliderDefaults.Track(
+            colors = colors,
+            enabled = enabled,
+            sliderState = sliderState,
+        )
     },
 ) {
     Slider(
@@ -35,6 +39,7 @@ fun AppSlider(
         modifier = modifier,
         enabled = enabled,
         onValueChangeFinished = onValueChangeFinished,
+        colors = colors,
         interactionSource = interactionSource,
         thumb = thumb,
         track = track,

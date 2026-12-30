@@ -11,8 +11,8 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 fun TextFieldLabel(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.primary,
-    style: TextStyle = MaterialTheme.typography.labelMedium
+    color: Color = Color.Unspecified,
+    style: TextStyle = MaterialTheme.typography.labelMedium,
 ) {
     AppText(
         text = text,

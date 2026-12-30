@@ -3,7 +3,6 @@ package kz.rymbek.platform.common.core.design.foundation.components.list.lazy
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -16,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppFilledTonalIconButton
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformIconSize
@@ -28,7 +28,7 @@ fun ScrollToTopButton(
 ) {
     val scope = rememberCoroutineScope()
 
-    val isAtTop by remember {
+    val isAtTop by remember(state) {
         derivedStateOf {
             state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0
         }
@@ -37,13 +37,13 @@ fun ScrollToTopButton(
     AnimatedVisibility(
         visible = !isAtTop,
         enter = fadeIn(),
-        exit = fadeOut()
+        exit = fadeOut(),
     ) {
-        Box(
+        AppBox(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(bottom = PlatformPaddings.default),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             AppFilledTonalIconButton(
                 onClick = {
@@ -52,8 +52,12 @@ fun ScrollToTopButton(
                     }
                 },
                 modifier = Modifier.size(PlatformIconSize.xl),
-                content = { AppIcon(imageVector = PlatformIcons.FilledKeyboardDoubleArrowUp) }
-            )
+            ) {
+                AppIcon(
+                    imageVector = PlatformIcons.FilledKeyboardDoubleArrowUp,
+                    contentDescription = "Наверх",
+                )
+            }
         }
     }
 }

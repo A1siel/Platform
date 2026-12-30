@@ -1,6 +1,5 @@
 package kz.rymbek.platform.common.core.design.compound.components.container.paging
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +11,6 @@ import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -48,7 +46,7 @@ fun <T : Any> AppPagingBox(
             appSnackbarState.showSnackbar(
                 message = "Ошибка: ${error.localizedMessage}",
                 actionLabel = "Повторить",
-                onActionClick = { items.retry() }
+                onActionClick = { items.retry() },
             )
         }
     }
@@ -64,7 +62,7 @@ fun <T : Any> AppPagingBox(
             }
 
             state.isEmptyWithError -> {
-                Box(
+                AppBox(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState()),
@@ -72,13 +70,13 @@ fun <T : Any> AppPagingBox(
                 ) {
                     ErrorContentColumn(
                         text = "Ошибка загрузки.\nПотяните вниз или нажмите «Повторить»",
-                        onClick = { items.retry() }
+                        onClick = { items.retry() },
                     )
                 }
             }
 
             state.isEmpty -> {
-                Box(
+                AppBox(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState()),
@@ -116,11 +114,17 @@ fun LazyGridScope.pagingAppendItem(
     span: (LazyGridItemSpanScope.() -> GridItemSpan)? = { GridItemSpan(maxLineSpan) },
 ) {
     when {
-        state.isAppendLoading -> item(key = "paging_append_loading", span = span) {
+        state.isAppendLoading -> item(
+            key = "paging_append_loading",
+            span = span,
+        ) {
             AppendLoadingContent()
         }
 
-        state.appendError != null -> item(key = "paging_append_error", span = span) {
+        state.appendError != null -> item(
+            key = "paging_append_error",
+            span = span,
+        ) {
             ErrorContentRow(onClick = onRetry)
         }
     }
@@ -128,44 +132,43 @@ fun LazyGridScope.pagingAppendItem(
 
 @Composable
 private fun AppendLoadingContent() {
-    Box(
+    AppBox(
         modifier = Modifier
             .fillMaxWidth()
             .padding(PlatformPaddings.default),
         contentAlignment = Alignment.Center,
     ) {
         AppCircularProgressIndicator(
-            modifier = Modifier.size(PlatformIconSize.lg)
+            modifier = Modifier.size(PlatformIconSize.lg),
         )
     }
 }
 
 @Composable
 fun ScreenEmptyContent(
-    text: String = "Данных нет"
+    text: String = "Данных нет",
 ) {
     AppBox(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
-        content = {
-            AppText(
-                text = text,
-                style = MaterialTheme.typography.titleMedium,
-            )
-        }
-    )
+    ) {
+        AppText(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
 }
 
 @Composable
 fun InitialLoadingContent(
     content: @Composable (BoxScope.() -> Unit) = {
-        CircularProgressIndicator()
-    }
+        AppCircularProgressIndicator()
+    },
 ) {
     AppBox(
-        Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
-        content = content
+        content = content,
     )
 }
 
@@ -173,24 +176,18 @@ fun InitialLoadingContent(
 fun ErrorContentRow(
     onClick: () -> Unit,
 ) {
-    AppRow(
-        content = {
-            AppText(
-                modifier = Modifier
-                    .weight(1F),
-                text = "Ошибка загрузки",
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.outline
-            )
+    AppRow {
+        AppText(
+            text = "Ошибка загрузки",
+            modifier = Modifier.weight(1f),
+            color = MaterialTheme.colorScheme.outline,
+            textAlign = TextAlign.Center,
+        )
 
-            AppTextButton(
-                onClick = onClick,
-                content = {
-                    ButtonContent(text = "Повторить")
-                }
-            )
+        AppTextButton(onClick = onClick) {
+            ButtonContent(text = "Повторить")
         }
-    )
+    }
 }
 
 @Composable
@@ -198,20 +195,14 @@ fun ErrorContentColumn(
     text: String = "Ошибка загрузки",
     onClick: () -> Unit,
 ) {
-    AppColumn(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        content = {
-            AppText(
-                text = text,
-                color = MaterialTheme.colorScheme.outline
-            )
+    AppColumn(horizontalAlignment = Alignment.CenterHorizontally) {
+        AppText(
+            text = text,
+            color = MaterialTheme.colorScheme.outline,
+        )
 
-            AppTextButton(
-                onClick = onClick,
-                content = {
-                    ButtonContent(text = "Повторить попытку")
-                }
-            )
+        AppTextButton(onClick = onClick) {
+            ButtonContent(text = "Повторить попытку")
         }
-    )
+    }
 }

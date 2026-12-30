@@ -22,6 +22,7 @@ fun AppNavigationBar(
 ) {
     NavigationBar(
         modifier = modifier,
+        containerColor = containerColor,
         contentColor = contentColor,
         tonalElevation = tonalElevation,
         windowInsets = windowInsets,

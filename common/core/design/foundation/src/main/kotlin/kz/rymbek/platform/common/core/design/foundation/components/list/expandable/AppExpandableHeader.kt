@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformIconSize
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 
 @Composable
@@ -23,30 +23,24 @@ fun ExpandableHeader(
     AppRow(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.background)
-            .clickable {
-                onClick()
+            .clickable(onClick = onClick),
+    ) {
+        AppIcon(
+            imageVector = if (isExpanded) {
+                PlatformIcons.FilledExpandLess
+            } else {
+                PlatformIcons.FilledExpandMore
             },
-        content = {
-            AppIcon(
-                modifier = Modifier
-                    .size(PlatformIconSize.xxl),
-                imageVector = if (isExpanded) {
-                    PlatformIcons.FilledExpandLess
-                } else {
-                    PlatformIcons.FilledExpandMore
-                },
-            )
-            AppText(
-                text = title,
-                modifier = Modifier
-                    .padding(
-                        top = 15.dp,
-                        bottom = 15.dp
-                    )
-                    .weight(1f),
-                color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleMedium,
-            )
-        }
-    )
+            modifier = Modifier.size(PlatformIconSize.xxl),
+            contentDescription = if (isExpanded) "Свернуть" else "Развернуть",
+        )
+        AppText(
+            text = title,
+            modifier = Modifier
+                .padding(vertical = PlatformPaddings.section)
+                .weight(1f),
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
 }

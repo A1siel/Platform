@@ -44,9 +44,9 @@ fun AppSnackbar(
     shape: Shape = SnackbarDefaults.shape,
     containerColor: Color = MaterialTheme.colorScheme.background,
     contentColor: Color = MaterialTheme.colorScheme.onBackground,
-    actionColor: Color = SnackbarDefaults.actionColor,
-    actionContentColor: Color = SnackbarDefaults.actionContentColor,
-    dismissActionContentColor: Color = SnackbarDefaults.dismissActionContentColor,
+    actionColor: Color = MaterialTheme.colorScheme.primary,
+    actionContentColor: Color = MaterialTheme.colorScheme.primary,
+    dismissActionContentColor: Color = MaterialTheme.colorScheme.onBackground,
 ) {
     Snackbar(
         snackbarData = snackbarData,

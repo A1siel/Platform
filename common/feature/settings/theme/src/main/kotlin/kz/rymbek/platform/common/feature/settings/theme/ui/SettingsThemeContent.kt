@@ -3,7 +3,6 @@ package kz.rymbek.platform.common.feature.settings.theme.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +34,7 @@ import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
 import kz.rymbek.platform.common.business.model.ui.models.AppData
 import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.row.AppLazyRow
@@ -88,7 +88,7 @@ internal fun SettingsThemeContent(
                         text = it.label,
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                }
+                },
             )
 
             AppLazyRow(
@@ -110,13 +110,13 @@ internal fun SettingsThemeContent(
                                     coroutineScope.launch {
                                         listState.animateScrollToItem(index)
                                     }
-                                }
+                                },
                             )
-                        }
+                        },
                     )
-                }
+                },
             )
-        }
+        },
     )
 }
 
@@ -125,7 +125,7 @@ fun ThemePreviewCard(
     appThemeBrand: AppThemeBrand,
     isSelected: Boolean,
     onClick: () -> Unit,
-    modeConfig: ModeConfig
+    modeConfig: ModeConfig,
 ) {
     val windowWidthDp = with(LocalDensity.current) {
         LocalWindowInfo.current.containerSize.width.toDp()
@@ -147,13 +147,13 @@ fun ThemePreviewCard(
                             .border(
                                 width = if (isSelected) 4.dp else 0.dp,
                                 color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(12.dp),
                             ),
                         onClick = onClick,
                         shape = RoundedCornerShape(12.dp),
                         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                         content = {
-                            Box(
+                            AppBox(
                                 modifier = Modifier.fillMaxSize(),
                             ) {
                                 val primary = MaterialTheme.colorScheme.primary
@@ -179,7 +179,7 @@ fun ThemePreviewCard(
                                             color = surfaceVariant,
                                             topLeft = Offset(width * 0.1f, topOffset),
                                             size = Size(width * 0.8f, cardHeight),
-                                            cornerRadius = CornerRadius(cornerRadius)
+                                            cornerRadius = CornerRadius(cornerRadius),
                                         )
 
                                         // Элементы внутри только во 2-й карточке (индекс 1)
@@ -189,10 +189,10 @@ fun ThemePreviewCard(
                                                 color = inversePrimary,
                                                 topLeft = Offset(
                                                     width * 0.12f,
-                                                    topOffset + cardHeight * 0.15f
+                                                    topOffset + cardHeight * 0.15f,
                                                 ),
                                                 size = Size(squareSize, squareSize * 1.8F),
-                                                cornerRadius = CornerRadius(4.dp.toPx())
+                                                cornerRadius = CornerRadius(4.dp.toPx()),
                                             )
 
                                             // Два прямоугольника
@@ -205,20 +205,20 @@ fun ThemePreviewCard(
                                                 color = tertiary,
                                                 topLeft = Offset(
                                                     contentStartX,
-                                                    topOffset + cardHeight * 0.15f
+                                                    topOffset + cardHeight * 0.15f,
                                                 ),
                                                 size = Size(contentWidth, cardHeight * 0.25f),
-                                                cornerRadius = rectCornerRadius
+                                                cornerRadius = rectCornerRadius,
                                             )
 
                                             drawRoundRect(
                                                 color = secondary,
                                                 topLeft = Offset(
                                                     contentStartX,
-                                                    topOffset + cardHeight * 0.55f
+                                                    topOffset + cardHeight * 0.55f,
                                                 ),
                                                 size = Size(contentWidth, cardHeight * 0.25f),
-                                                cornerRadius = rectCornerRadius
+                                                cornerRadius = rectCornerRadius,
                                             )
                                         }
                                     }
@@ -227,7 +227,7 @@ fun ThemePreviewCard(
                                     drawRect(
                                         color = surfaceContainer,
                                         topLeft = Offset(0f, height * 0.85f),
-                                        size = Size(width, height * 0.15f)
+                                        size = Size(width, height * 0.15f),
                                     )
 
                                     // Bottom Bar элементы (квадраты с закруглёнными углами)
@@ -237,10 +237,10 @@ fun ThemePreviewCard(
                                             color = primary,
                                             topLeft = Offset(
                                                 width * (0.15f + i * 0.3f),
-                                                height * 0.89f
+                                                height * 0.89f,
                                             ),
                                             size = Size(iconSize, iconSize),
-                                            cornerRadius = CornerRadius(4.dp.toPx())
+                                            cornerRadius = CornerRadius(4.dp.toPx()),
                                         )
                                     }
 
@@ -249,7 +249,7 @@ fun ThemePreviewCard(
                                         color = primary,
                                         topLeft = Offset(width * 0.75f, height * 0.72f),
                                         size = Size(48F, 48F),
-                                        cornerRadius = CornerRadius(4.dp.toPx())
+                                        cornerRadius = CornerRadius(4.dp.toPx()),
                                     )
                                 }
 
@@ -264,7 +264,7 @@ fun ThemePreviewCard(
                                     )
                                 }
                             }
-                        }
+                        },
                     )
 
                     AppText(
@@ -273,9 +273,9 @@ fun ThemePreviewCard(
                         style = MaterialTheme.typography.titleSmall,
                         textAlign = TextAlign.Center,
                     )
-                }
+                },
             )
-        }
+        },
     )
 }
 
@@ -290,9 +290,9 @@ fun PreviewSettingsThemeContent() {
                     modeConfig = ModeConfig.FOLLOW_SYSTEM,
                     appThemeBrand = AppThemeBrand.DEFAULT,
                 ),
-                themes = AppThemeBrand.entries
+                themes = AppThemeBrand.entries,
             ),
-            onEvent = {}
+            onEvent = {},
         )
     }
 }

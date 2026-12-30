@@ -2,6 +2,7 @@ package kz.rymbek.platform.common.core.design.foundation.components.textfield.re
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -50,7 +51,12 @@ fun AppTextField(
     scrollState: ScrollState = rememberScrollState(),
     shape: Shape = TextFieldDefaults.shape,
     colors: TextFieldColors = TextFieldDefaults.colors(),
-    // contentPadding: PaddingValues = TextFieldDefaults.defaultContentPadding(label, labelPosition),
+    contentPadding: PaddingValues =
+        if (label == null || labelPosition is TextFieldLabelPosition.Above) {
+            TextFieldDefaults.contentPaddingWithoutLabel()
+        } else {
+            TextFieldDefaults.contentPaddingWithLabel()
+        },
     interactionSource: MutableInteractionSource? = null,
 ) {
     TextField(
@@ -77,7 +83,7 @@ fun AppTextField(
         scrollState = scrollState,
         shape = shape,
         colors = colors,
-        // contentPadding = contentPadding,
+        contentPadding = contentPadding,
         interactionSource = interactionSource,
     )
 }

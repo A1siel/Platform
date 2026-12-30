@@ -32,6 +32,7 @@ fun AppAssistChip(
         onClick = onClick,
         label = label,
         modifier = modifier,
+        enabled = enabled,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         shape = shape,

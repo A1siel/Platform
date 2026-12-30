@@ -49,7 +49,7 @@ fun AppFilterChip(
 }
 
 @Composable
-fun FilterChip(
+fun AppFilterChip(
     selected: Boolean,
     onClick: () -> Unit,
     label: @Composable () -> Unit,
@@ -67,6 +67,42 @@ fun FilterChip(
     interactionSource: MutableInteractionSource? = null,
 ) {
     FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = label,
+        shapes = shapes,
+        modifier = modifier,
+        enabled = enabled,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        colors = colors,
+        elevation = elevation,
+        border = border,
+        horizontalArrangement = horizontalArrangement,
+        contentPadding = contentPadding,
+        interactionSource = interactionSource,
+    )
+}
+
+@Composable
+fun FilterChip(
+    selected: Boolean,
+    onClick: () -> Unit,
+    label: @Composable () -> Unit,
+    shapes: ChipShapes,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    colors: SelectableChipColors = FilterChipDefaults.tonalFilterChipColors(),
+    elevation: SelectableChipElevation? = FilterChipDefaults.filterChipElevation(),
+    border: BorderStroke? = FilterChipDefaults.filterChipBorder(enabled, selected),
+    horizontalArrangement: Arrangement.Horizontal =
+        FilterChipDefaults.horizontalArrangement(leadingIcon != null, trailingIcon != null),
+    contentPadding: PaddingValues = FilterChipDefaults.ContentPadding,
+    interactionSource: MutableInteractionSource? = null,
+) {
+    AppFilterChip(
         selected = selected,
         onClick = onClick,
         label = label,

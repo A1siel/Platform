@@ -9,8 +9,10 @@ import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 fun TopAppBarNavigationIcon(
     onClick: () -> Unit,
 ) {
-    AppIconButton(
-        onClick = onClick,
-        content = { AppIcon(imageVector = PlatformIcons.FilledArrowBackIosNew) },
-    )
+    AppIconButton(onClick = onClick) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledArrowBackIosNew,
+            contentDescription = "Назад",
+        )
+    }
 }

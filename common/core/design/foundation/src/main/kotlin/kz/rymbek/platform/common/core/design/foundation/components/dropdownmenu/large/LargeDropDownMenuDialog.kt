@@ -2,129 +2,128 @@ package kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
-import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
+import androidx.compose.ui.window.DialogProperties
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppElevatedCard
 import kz.rymbek.platform.common.core.design.foundation.components.dialog.AppDialog
-import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
-import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.exposed.AppDropdownMenuItem
+import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.DropDownMenuRow
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.column.AppLazyColumn
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldPlaceholder
-import kz.rymbek.platform.common.core.design.foundation.components.textfield.regular.AppTextField
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.outlined.AppOutlinedTextField
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
-import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * Окно с поиском для длинного списка. Открывается на [selectedItem], искать каждый раз начинают
+ * заново.
+ */
 @Composable
 fun <T : Any> LargeDropDownMenuDialog(
-    expanded: MutableState<Boolean>,
     items: List<T>,
-    selectedItemToString: (T) -> String,
-    selectedItemToImage: (T) -> Any?,
-    key: ((T) -> Any)? = null,
+    selectedItem: T?,
+    itemLabel: (T) -> String,
+    itemImage: (T) -> Any?,
+    key: ((T) -> Any)?,
     onSelectItem: (item: T?) -> Unit,
+    onDismissRequest: () -> Unit,
     allowEmptySelection: Boolean,
     emptyLabel: String,
+    modifier: Modifier = Modifier,
 ) {
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-
-    // Don't use rememberSaveable, on intent you may get percelable error
-    var filteredItems by remember(items) { mutableStateOf(items) }
-
-    LaunchedEffect(searchQuery) {
-        delay(300.milliseconds)
-        filteredItems = items.filter {
-            selectedItemToString(it).contains(searchQuery, ignoreCase = true)
-        }
+    val searchState = rememberTextFieldState()
+    val query = searchState.text.trim().toString()
+    val foundItems = remember(items, query) {
+        items.filter { itemLabel(it).contains(query, ignoreCase = true) }
     }
-
-    val shown = remember(filteredItems) {
-        filteredItems.mapIndexed { idx, it -> it to (idx == filteredItems.lastIndex) }
-    }
-
-    if (expanded.value) {
-        AppDialog(
-            onDismissRequest = { expanded.value = false },
-            content = {
-                AppCard(
-                    content = {
-                        AppTextField(
-                            modifier = Modifier
-                                .fillMaxWidth(),
-                            value = searchQuery,
-                            onValueChange = {
-                                searchQuery = it
-                            },
-                            leadingIcon = {
-                                AppIcon(imageVector = PlatformIcons.OutlinedSearch)
-                            },
-                            placeholder = {
-                                TextFieldPlaceholder(
-                                    placeholder = "Поиск",
-                                )
-                            },
-                        )
-
-                        AppLazyColumn(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentPadding = PaddingValues(0.dp),
-                            verticalArrangement = Arrangement.Center,
-                        ) {
-                            if (allowEmptySelection && searchQuery.isBlank()) {
-                                item("empty_item") {
-                                    AppDropdownMenuItem(
-                                        text = emptyLabel,
-                                        onClick = {
-                                            expanded.value = false
-                                            onSelectItem(null)
-                                        }
-                                    )
-                                    AppHorizontalDivider(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = PlatformPaddings.default)
-                                    )
-                                }
-                            }
-
-                            items(
-                                items = shown,
-                                key = { (item, _) ->
-                                    key?.invoke(item) ?: System.identityHashCode(item)
-                                },
-                                itemContent = { (item, isLast) ->
-                                    AppDropdownMenuItem(
-                                        text = selectedItemToString(item),
-                                        trailingImageData = selectedItemToImage(item),
-                                        onClick = { onSelectItem(item) }
-                                    )
-
-                                    if (!isLast) {
-                                        AppHorizontalDivider(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = PlatformPaddings.default)
-                                        )
-                                    }
-                                }
-                            )
-                        }
-                    }
-                )
-            }
+    // Строка над выбранной видна, чтобы было понятно, что список начинается выше.
+    val listState = remember(query) {
+        LazyListState(
+            firstVisibleItemIndex = if (query.isEmpty()) {
+                (items.indexOf(selectedItem) - 1).coerceAtLeast(0)
+            } else {
+                0
+            },
         )
+    }
+
+    AppDialog(
+        onDismissRequest = onDismissRequest,
+        // Окно само отступает от клавиатуры, иначе она закрывает конец списка.
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        AppElevatedCard(
+            modifier = modifier
+                .safeDrawingPadding()
+                .padding(PlatformPaddings.content)
+                // Высота не зависит от числа найденных строк: поле поиска стоит на месте.
+                .fillMaxHeight(),
+        ) {
+            AppOutlinedTextField(
+                state = searchState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(PlatformPaddings.default),
+                placeholder = { TextFieldPlaceholder(placeholder = "Поиск") },
+                leadingIcon = {
+                    AppIcon(
+                        imageVector = PlatformIcons.OutlinedSearch,
+                        contentDescription = null,
+                    )
+                },
+                lineLimits = TextFieldLineLimits.SingleLine,
+            )
+            AppLazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(0.dp),
+                verticalArrangement = Arrangement.Top,
+            ) {
+                if (allowEmptySelection && query.isEmpty()) {
+                    item(key = "empty_item") {
+                        DropDownMenuRow(
+                            text = emptyLabel,
+                            isSelected = selectedItem == null,
+                            isLast = false,
+                            onClick = { onSelectItem(null) },
+                        )
+                    }
+                }
+                itemsIndexed(
+                    items = foundItems,
+                    key = { index, item -> key?.invoke(item) ?: index },
+                ) { index, item ->
+                    DropDownMenuRow(
+                        text = itemLabel(item),
+                        isSelected = item == selectedItem,
+                        isLast = index == foundItems.lastIndex,
+                        onClick = { onSelectItem(item) },
+                        image = itemImage(item),
+                    )
+                }
+                if (foundItems.isEmpty()) {
+                    item(key = "not_found") {
+                        AppText(
+                            text = "Ничего не найдено",
+                            modifier = Modifier.padding(PlatformPaddings.section),
+                        )
+                    }
+                }
+            }
+        }
     }
 }

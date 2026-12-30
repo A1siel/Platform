@@ -1,6 +1,7 @@
 package kz.rymbek.platform.common.core.design.foundation.components.textfield.secure
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
@@ -18,6 +19,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.DEFAULT_OBFUSCATION_CHARACTER
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
 
 @Composable
@@ -37,14 +39,18 @@ fun AppOutlinedSecureTextField(
     isError: Boolean = false,
     inputTransformation: InputTransformation? = null,
     textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
-    // textObfuscationCharacter: Char = DefaultObfuscationCharacter,
+    textObfuscationCharacter: Char = DEFAULT_OBFUSCATION_CHARACTER,
     keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
     shape: Shape = OutlinedTextFieldDefaults.shape,
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
-    /*contentPadding: PaddingValues =
-        OutlinedTextFieldDefaults.defaultContentPadding(label, labelPosition),*/
+    contentPadding: PaddingValues =
+        if (label != null && labelPosition is TextFieldLabelPosition.Inside) {
+            OutlinedTextFieldDefaults.contentPaddingWithLabel()
+        } else {
+            OutlinedTextFieldDefaults.contentPaddingWithoutLabel()
+        },
     interactionSource: MutableInteractionSource? = null,
 ) {
     OutlinedSecureTextField(
@@ -63,13 +69,13 @@ fun AppOutlinedSecureTextField(
         isError = isError,
         inputTransformation = inputTransformation,
         textObfuscationMode = textObfuscationMode,
-        // textObfuscationCharacter = textObfuscationCharacter,
+        textObfuscationCharacter = textObfuscationCharacter,
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         onTextLayout = onTextLayout,
         shape = shape,
         colors = colors,
-        // contentPadding = contentPadding,
+        contentPadding = contentPadding,
         interactionSource = interactionSource,
     )
 }

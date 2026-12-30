@@ -23,13 +23,16 @@ fun AppLazyRow(
     state: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(PlatformPaddings.element),
     reverseLayout: Boolean = false,
-    horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(PlatformPaddings.default),
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.spacedBy(
+        space = PlatformPaddings.default,
+        alignment = if (!reverseLayout) Alignment.Start else Alignment.End,
+    ),
     verticalAlignment: Alignment.Vertical = Alignment.Top,
     flingBehavior: FlingBehavior = ScrollableDefaults.flingBehavior(),
     userScrollEnabled: Boolean = true,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
     cacheWindow: LazyLayoutCacheWindow = LazyListDefaults.cacheWindow(state),
-    content: LazyListScope.() -> Unit
+    content: LazyListScope.() -> Unit,
 ) {
     LazyRow(
         modifier = modifier,

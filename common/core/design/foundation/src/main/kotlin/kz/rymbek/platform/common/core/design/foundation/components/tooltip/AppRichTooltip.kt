@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun TooltipScope.AppRichTooltip(
@@ -18,6 +19,8 @@ fun TooltipScope.AppRichTooltip(
     maxWidth: Dp = TooltipDefaults.richTooltipMaxWidth,
     shape: Shape = TooltipDefaults.richTooltipContainerShape,
     colors: RichTooltipColors = TooltipDefaults.richTooltipColors(),
+    tonalElevation: Dp = 0.dp,
+    shadowElevation: Dp = 3.dp,
     text: @Composable () -> Unit,
 ) {
     RichTooltip(
@@ -28,6 +31,8 @@ fun TooltipScope.AppRichTooltip(
         maxWidth = maxWidth,
         shape = shape,
         colors = colors,
+        tonalElevation = tonalElevation,
+        shadowElevation = shadowElevation,
         text = text,
     )
 }

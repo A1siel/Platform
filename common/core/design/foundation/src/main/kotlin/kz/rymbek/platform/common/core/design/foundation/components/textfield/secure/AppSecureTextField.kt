@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.DEFAULT_OBFUSCATION_CHARACTER
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
 
 @Composable
@@ -38,7 +39,7 @@ fun AppSecureTextField(
     isError: Boolean = false,
     inputTransformation: InputTransformation? = null,
     textObfuscationMode: TextObfuscationMode = TextObfuscationMode.System,
-    // textObfuscationCharacter: Char = DefaultObfuscationCharacter,
+    textObfuscationCharacter: Char = DEFAULT_OBFUSCATION_CHARACTER,
     keyboardOptions: KeyboardOptions = SecureTextFieldKeyboardOptions,
     onKeyboardAction: KeyboardActionHandler? = null,
     onTextLayout: (Density.(getResult: () -> TextLayoutResult?) -> Unit)? = null,
@@ -68,7 +69,7 @@ fun AppSecureTextField(
         isError = isError,
         inputTransformation = inputTransformation,
         textObfuscationMode = textObfuscationMode,
-        // textObfuscationCharacter = textObfuscationCharacter,
+        textObfuscationCharacter = textObfuscationCharacter,
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
         onTextLayout = onTextLayout,

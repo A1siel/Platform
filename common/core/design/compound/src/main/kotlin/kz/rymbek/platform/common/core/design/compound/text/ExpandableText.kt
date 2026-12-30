@@ -3,19 +3,25 @@ package kz.rymbek.platform.common.core.design.compound.text
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppOutlinedButton
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 
+/** Столько строк видно, пока текст свёрнут. */
+private const val COLLAPSED_LINES = 5
+
+/** Кнопка под текстом появляется, только если он не помещается в свёрнутом виде. */
 @Composable
 fun ExpandableText(
     text: String,
@@ -23,29 +29,34 @@ fun ExpandableText(
     initialExpanded: Boolean = false,
 ) {
     var expanded by rememberSaveable { mutableStateOf(initialExpanded) }
-    Column(
-        modifier = modifier
-            .animateContentSize(
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessLow
-                )
-            )
-    ) {
+    var canExpand by remember(text) { mutableStateOf(false) }
+
+    AppColumn(modifier = modifier) {
         AppText(
-            modifier = Modifier
-                .fillMaxWidth(),
             text = text,
-            maxLines = if (expanded) Int.MAX_VALUE else 5,
+            modifier = Modifier
+                .fillMaxWidth()
+                .animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessLow,
+                    ),
+                ),
+            overflow = TextOverflow.Ellipsis,
+            maxLines = if (expanded) Int.MAX_VALUE else COLLAPSED_LINES,
+            onTextLayout = {
+                canExpand = it.hasVisualOverflow || it.lineCount > COLLAPSED_LINES
+            },
             style = MaterialTheme.typography.bodySmall,
         )
-        AppOutlinedButton(
-            modifier = Modifier
-                .fillMaxWidth(),
-            onClick = { expanded = !expanded },
-            border = null,
-        ) {
-            ButtonContent(text = if (expanded) "Скрыть" else "Показать больше")
+        if (canExpand) {
+            AppOutlinedButton(
+                onClick = { expanded = !expanded },
+                modifier = Modifier.fillMaxWidth(),
+                border = null,
+            ) {
+                ButtonContent(text = if (expanded) "Скрыть" else "Показать больше")
+            }
         }
     }
 }

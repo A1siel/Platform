@@ -18,18 +18,17 @@ fun IconWithContent(
     modifier: Modifier = Modifier,
     iconSize: Dp = PlatformIconSize.xs,
     spacing: Dp = PlatformPaddings.element,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     AppRow(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing),
-        content = {
-            AppIcon(
-                imageVector = icon,
-                modifier = Modifier.size(iconSize),
-            )
-            content()
-        }
-    )
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AppIcon(
+            imageVector = icon,
+            modifier = Modifier.size(iconSize),
+        )
+        content()
+    }
 }

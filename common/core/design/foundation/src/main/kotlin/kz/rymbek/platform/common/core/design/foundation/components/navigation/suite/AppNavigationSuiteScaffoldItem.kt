@@ -19,14 +19,16 @@ fun NavigationSuiteScope.appNavigationSuiteScaffoldItem(
     alwaysShowLabel: Boolean = true,
     badge: (@Composable () -> Unit)? = null,
     colors: NavigationSuiteItemColors? = null,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
 ) {
     item(
         selected = selected,
         onClick = onClick,
         icon = {
+            val image = if (selected) selectedIcon else unselectedIcon
             AppIcon(
-                imageVector = if (selected) selectedIcon else unselectedIcon,
+                imageVector = image,
+                contentDescription = image.name.takeIf { label == null },
             )
         },
         modifier = modifier,

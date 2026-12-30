@@ -25,7 +25,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Density
-import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 
 @Composable
 fun AppOutlinedTextField(
@@ -52,7 +51,12 @@ fun AppOutlinedTextField(
     scrollState: ScrollState = rememberScrollState(),
     shape: Shape = OutlinedTextFieldDefaults.shape,
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
-    contentPadding: PaddingValues = PaddingValues(PlatformPaddings.section),
+    contentPadding: PaddingValues =
+        if (label != null && labelPosition is TextFieldLabelPosition.Inside) {
+            OutlinedTextFieldDefaults.contentPaddingWithLabel()
+        } else {
+            OutlinedTextFieldDefaults.contentPaddingWithoutLabel()
+        },
     interactionSource: MutableInteractionSource? = null,
 ) {
     OutlinedTextField(

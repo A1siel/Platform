@@ -198,11 +198,12 @@ data class StreetUi(
 ```
 
 - Ввод и выборы меняют модель через `reduceModel`, сохранение идёт через `validateModel`: в блоке модель с текущим текстом. В остальных местах берём `state.toModel()`. Проверка по кнопке, текст сохраняем без `trim`.
+- Внутри `reduceModel { }` имя без точки берётся из модели: `copy(userId = userId)` ничего не изменит. Одноимённое поле ViewModel прочитать в переменную до блока.
 - Двойное касание отбрасывается само: второе «Сохранить» в `validateModel`, касания на переходе в `toEntries()`. `isSaving` и блокировка кнопок не нужны.
 - Одна кнопка «Сохранить» работает с одной моделью, две модели объединяет общая: `Parent::child { run(child.validator) }`. Разные кнопки: разные ViewModel.
 - Nullable field: `val note = text({ it.note.orEmpty() }) { copy(note = it.ifEmpty { null }) }`.
 - Зависимый справочник: `map { it.model.categoryId }.distinctUntilChanged().flatMapLatest { directory.getItems(categoryId = it) }`. При смене родителя очистить зависимые поля через `reduceModel`, список обновить через `reduce`.
-- Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`. Тексты правил по-русски.
+- Проверка по справочнику: переопределить `validator` в `XUiState`, использовать её данные в `Validation { if (…) { … } }`.
 - Готовые правила (`base:model`): `greaterThan`, `latitudeRange`, `longitudeRange`, `finiteDecimal`, `positiveNumber`, `requiredPositiveDecimal`.
 - Тексты ошибок и флаги вроде `isNew`: геттеры в `XUiState`.
 
@@ -259,7 +260,6 @@ AppCard(
 | `init { }`, `launchIn(viewModelScope)` | шаги `onCreate` с `subIntent` |
 | `handleAction`, `handleUpdate`, `handleNavigation` | `onEvent` |
 | `IEvent.Action`, `IEvent.Update`, `IEvent.SideEffect` | `XEvent` и `XSideEffect` |
-| `onEvent: (IEvent) -> Unit` | `onEvent: (XEvent) -> Unit` и `onSideEffect: (XSideEffect) -> Unit` |
 | `reduceAsync`, `reduceBlocking` | `intent { reduce { } }` |
 | `UpdateField { copy(…) }` для текста | поле в `FormTextFields` |
 | `UpdateField { copy(…) }` для выбора и переключателей | событие с данными, например `CategorySelected(id)`, и `reduceModel` |
@@ -284,7 +284,7 @@ AppCard(
 
 Orbit:
 - `onCreate` запускается при первой подписке или первом `intent`, а не в конструкторе.
-- Код в `intent` выполняется на фоновом потоке. `TextFieldState` можно менять только на главном, `reduceModel` делает это сам. Запись с двух потоков сразу бросает исключение.
+- Код в `intent` выполняется на фоновом потоке. `TextFieldState` можно менять только на главном, `reduceModel` делает это сам.
 - `state` читаем внутри `reduce`, а не до него, иначе пропадут изменения соседних `intent`. Там только вычисляем: блок может выполниться дважды.
 - Общего обработчика ошибок нет: исключение в `intent` роняет приложение.
 

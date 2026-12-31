@@ -8,7 +8,8 @@ import kz.rymbek.platform.common.core.design.foundation.preview.wrapper.AppScree
  *
  * Generates light and dark previews with the default Platform screen environment.
  *
- * Use for screens, dialogs, sheets and scaffolds.
+ * Use for screens, scaffolds and everything drawn in its own window: dialogs, sheets, menus and
+ * tooltips. The component environment is as small as its content, so it cuts such windows off.
  */
 @MustBeDocumented
 @Retention(AnnotationRetention.BINARY)

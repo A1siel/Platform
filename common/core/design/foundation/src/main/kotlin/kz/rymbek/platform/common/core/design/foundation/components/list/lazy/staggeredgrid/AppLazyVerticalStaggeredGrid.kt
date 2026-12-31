@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.layout.LazyLayoutCacheWindow
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDefaults
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
@@ -17,6 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppLazyVerticalStaggeredGrid(
@@ -76,4 +81,20 @@ fun AppLazyVerticalStaggeredGrid(
         overscrollEffect = overscrollEffect,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLazyVerticalStaggeredGridPreview() {
+    AppLazyVerticalStaggeredGrid(columns = StaggeredGridCells.Fixed(2)) {
+        items(5) { index ->
+            AppCard {
+                AppText(
+                    text = "Item ${index + 1}",
+                    modifier = Modifier.padding(PlatformPaddings.section),
+                    minLines = index % 3 + 1,
+                )
+            }
+        }
+    }
 }

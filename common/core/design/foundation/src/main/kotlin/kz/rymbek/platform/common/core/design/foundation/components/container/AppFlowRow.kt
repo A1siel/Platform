@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
+import kz.rymbek.platform.common.core.design.foundation.components.chip.suggestion.AppSuggestionChip
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppFlowRow(
@@ -27,4 +30,17 @@ fun AppFlowRow(
         maxLines = maxLines,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppFlowRowPreview() {
+    AppFlowRow {
+        repeat(8) { index ->
+            AppSuggestionChip(
+                onClick = {},
+                label = { ChipLabel(text = "Item ${index + 1}") },
+            )
+        }
+    }
 }

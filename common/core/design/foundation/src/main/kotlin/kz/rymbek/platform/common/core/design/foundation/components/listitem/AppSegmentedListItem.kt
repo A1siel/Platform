@@ -1,6 +1,7 @@
 package kz.rymbek.platform.common.core.design.foundation.components.listitem
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
@@ -10,6 +11,9 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
+import kz.rymbek.platform.common.core.design.foundation.components.listitem.base.ListItemContent
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSegmentedListItem(
@@ -161,4 +165,23 @@ fun AppSegmentedListItem(
         interactionSource = interactionSource,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSegmentedListItemPreview() {
+    AppColumn(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+        repeat(3) { index ->
+            AppSegmentedListItem(
+                selected = index == 0,
+                onClick = {},
+                shapes = ListItemDefaults.segmentedShapes(
+                    index = index,
+                    count = 3,
+                ),
+            ) {
+                ListItemContent(text = "Item ${index + 1}")
+            }
+        }
+    }
 }

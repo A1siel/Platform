@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppNavigationBar(
@@ -28,4 +30,20 @@ fun AppNavigationBar(
         windowInsets = windowInsets,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppNavigationBarPreview() {
+    AppNavigationBar {
+        repeat(3) { index ->
+            AppNavigationBarItem(
+                selected = index == 0,
+                onClick = {},
+                image = PlatformIcons.OutlinedSettings,
+                selectedImage = PlatformIcons.FilledSettings,
+                label = "Item ${index + 1}",
+            )
+        }
+    }
 }

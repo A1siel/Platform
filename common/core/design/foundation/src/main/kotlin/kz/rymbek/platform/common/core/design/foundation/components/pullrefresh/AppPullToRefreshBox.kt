@@ -1,6 +1,8 @@
 package kz.rymbek.platform.common.core.design.foundation.components.pullrefresh
 
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
@@ -10,6 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppPullToRefreshBox(
@@ -40,4 +45,18 @@ fun AppPullToRefreshBox(
         threshold = threshold,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppPullToRefreshBoxPreview() {
+    AppPullToRefreshBox(
+        isRefreshing = true,
+        onRefresh = {},
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(PlatformImageSize.xl),
+    ) {
+        AppText(text = "Content")
+    }
 }

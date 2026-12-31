@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -21,6 +22,7 @@ import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.Ap
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformIconSize
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun ScrollToTopButton(
@@ -60,4 +62,10 @@ fun ScrollToTopButton(
             }
         }
     }
+}
+
+@ScreenPreviews
+@Composable
+private fun ScrollToTopButtonPreview() {
+    ScrollToTopButton(state = rememberLazyGridState(initialFirstVisibleItemIndex = 1))
 }

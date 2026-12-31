@@ -12,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppFlexibleBottomAppBar(
@@ -37,4 +41,20 @@ fun AppFlexibleBottomAppBar(
         scrollBehavior = scrollBehavior,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppFlexibleBottomAppBarPreview() {
+    AppFlexibleBottomAppBar {
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.FilledMenu)
+        }
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+        }
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSettings)
+        }
+    }
 }

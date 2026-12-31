@@ -6,16 +6,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarDefaults.inputFieldColors
 import androidx.compose.material3.SearchBarDefaults.inputFieldShape
 import androidx.compose.material3.SearchBarState
 import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSearchBarInputField(
@@ -57,5 +62,17 @@ fun AppSearchBarInputField(
         shape = shape,
         colors = colors,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSearchBarInputFieldPreview() {
+    AppSearchBarInputField(
+        textFieldState = rememberTextFieldState(initialText = "Query"),
+        searchBarState = rememberSearchBarState(),
+        onSearch = {},
+        leadingIcon = { AppIcon(imageVector = PlatformIcons.OutlinedSearch) },
+        trailingIcon = { AppIcon(imageVector = PlatformIcons.FilledClose) },
     )
 }

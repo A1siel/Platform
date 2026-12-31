@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppLinearProgressIndicator(
@@ -52,4 +53,16 @@ fun AppLinearProgressIndicator(
         strokeCap = strokeCap,
         gapSize = gapSize,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLinearProgressIndicatorPreview() {
+    AppLinearProgressIndicator()
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLinearProgressIndicatorProgressPreview() {
+    AppLinearProgressIndicator(progress = { 0.7f })
 }

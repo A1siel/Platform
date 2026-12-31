@@ -6,9 +6,13 @@ import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.rememberRangeSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 @ExperimentalMaterial3Api
@@ -55,5 +59,21 @@ fun AppRangeSlider(
         startThumb = startThumb,
         endThumb = endThumb,
         track = track,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppRangeSliderPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppRangeSlider(
+        state = rememberRangeSliderState(
+            startValue = 0.2f,
+            endValue = 0.7f,
+        ),
+        onValueChange = {},
+        enabled = enabled,
     )
 }

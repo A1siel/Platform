@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun LabelContainer(
@@ -23,5 +24,13 @@ fun LabelContainer(
             style = MaterialTheme.typography.titleMedium,
         )
         content()
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun LabelContainerPreview() {
+    LabelContainer(title = "Title") {
+        AppText(text = "Content")
     }
 }

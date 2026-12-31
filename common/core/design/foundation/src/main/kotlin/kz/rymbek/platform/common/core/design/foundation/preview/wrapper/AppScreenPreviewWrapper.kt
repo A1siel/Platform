@@ -10,6 +10,7 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
  *
  * Includes:
  * - AppTheme
+ * - PreviewImages
  * - Full-size AppBackground
  *
  * Does not constrain screen layout or add component padding.
@@ -21,8 +22,10 @@ class AppScreenPreviewWrapper : PreviewWrapperProvider {
     @Composable
     override fun Wrap(content: @Composable () -> Unit) {
         AppTheme {
-            AppBackground {
-                content()
+            PreviewImages {
+                AppBackground {
+                    content()
+                }
             }
         }
     }

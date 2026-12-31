@@ -5,9 +5,13 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppSlider(
@@ -43,5 +47,18 @@ fun AppSlider(
         interactionSource = interactionSource,
         thumb = thumb,
         track = track,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSliderPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppSlider(
+        state = rememberSliderState(value = 0.5f),
+        onValueChange = {},
+        enabled = enabled,
     )
 }

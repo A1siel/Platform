@@ -2,6 +2,7 @@ package kz.rymbek.platform.common.core.design.compound.components.container.dial
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.contentColorFor
@@ -11,8 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.architecture.ResultFlow
 import kz.rymbek.platform.common.core.architecture.combineStatus
+import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarTitle
+import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppDialogStateScaffold(
@@ -121,4 +127,21 @@ fun AppDialogStateScaffold(
         contentWindowInsets = contentWindowInsets,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDialogStateScaffoldPreview() {
+    AppDialogStateScaffold(
+        resultFlow = ResultFlow.Loading,
+        message = "Loading",
+        topBar = { AppTopAppBar(title = { TopAppBarTitle(text = "Title") }) },
+    ) { scaffoldPadding ->
+        AppText(
+            text = "Content",
+            modifier = Modifier
+                .padding(scaffoldPadding)
+                .padding(PlatformPaddings.section),
+        )
+    }
 }

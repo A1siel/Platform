@@ -5,6 +5,10 @@ import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSplitButtonLayout(
@@ -18,5 +22,22 @@ fun AppSplitButtonLayout(
         trailingButton = trailingButton,
         modifier = modifier,
         spacing = spacing,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSplitButtonLayoutPreview() {
+    AppSplitButtonLayout(
+        leadingButton = {
+            SplitButtonDefaults.LeadingButton(onClick = {}) {
+                AppText(text = "Save")
+            }
+        },
+        trailingButton = {
+            SplitButtonDefaults.TrailingButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledKeyboardArrowDown)
+            }
+        },
     )
 }

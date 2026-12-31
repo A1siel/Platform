@@ -3,6 +3,7 @@ package kz.rymbek.platform.common.core.design.compound.components.container.data
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
@@ -14,12 +15,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.architecture.DataResult
+import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarTitle
+import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppLinearProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.components.scaffold.AppScaffold
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarHost
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun <T> AppDataScaffold(
@@ -83,5 +89,21 @@ private fun HandleError(
                 onActionClick = onActionClick,
             )
         }
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDataScaffoldPreview() {
+    AppDataScaffold(
+        result = DataResult.Loading(data = "Content"),
+        topBar = { AppTopAppBar(title = { TopAppBarTitle(text = "Title") }) },
+    ) { scaffoldPadding, data ->
+        AppText(
+            text = data,
+            modifier = Modifier
+                .padding(scaffoldPadding)
+                .padding(PlatformPaddings.section),
+        )
     }
 }

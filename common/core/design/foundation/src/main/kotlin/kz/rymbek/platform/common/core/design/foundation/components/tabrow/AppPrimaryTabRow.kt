@@ -10,6 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppPrimaryTabRow(
@@ -60,4 +64,37 @@ fun <T> AppPrimaryTabsWithPager(
         },
         pageContent = pageContent,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppPrimaryTabRowPreview() {
+    AppPrimaryTabRow(selectedTabIndex = 0) {
+        repeat(3) { index ->
+            AppTab(
+                selected = index == 0,
+                onClick = {},
+                text = { AppText(text = "Tab ${index + 1}") },
+            )
+        }
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppPrimaryTabsWithPagerPreview() {
+    AppColumn {
+        AppPrimaryTabsWithPager(
+            tabItems = List(3) { index -> "Tab ${index + 1}" },
+            tab = { item, selected, onClick ->
+                AppTab(
+                    selected = selected,
+                    onClick = onClick,
+                    text = { AppText(text = item) },
+                )
+            },
+        ) { page ->
+            AppText(text = "Page ${page + 1}")
+        }
+    }
 }

@@ -17,6 +17,7 @@ import kotlinx.datetime.toKotlinLocalDate
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.BaseDatePickerDialog
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.SelectableDateRange
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.defaultSelectableDates
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppDatePickerDialog(
@@ -80,4 +81,15 @@ fun AppDatePickerDialog(
     ) {
         AppDatePicker(state = datePickerState)
     }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDatePickerDialogPreview() {
+    AppDatePickerDialog(
+        selectedDate = LocalDate(2026, 1, 15),
+        onDateSelected = {},
+        onDismissRequest = {},
+        selectableDates = LocalDate(2026, 1, 1)..LocalDate(2026, 12, 31),
+    )
 }

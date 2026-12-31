@@ -11,9 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kz.rymbek.platform.common.core.design.foundation.components.button.AppButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppCircularProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformIconSize
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 /** Пока [isLoading], поверх содержимого лежит затемнение с индикатором или [loadingOverlay]. */
 @Composable
@@ -43,6 +47,20 @@ fun ClickWithLoading(
                     AppCircularProgressIndicator(
                         modifier = Modifier.size(PlatformIconSize.md),
                     )
+                }
+            }
+        }
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun ClickWithLoadingPreview() {
+    AppRow {
+        listOf(false, true).forEach { isLoading ->
+            ClickWithLoading(isLoading = isLoading) {
+                AppButton(onClick = {}) {
+                    ButtonContent(text = "Button")
                 }
             }
         }

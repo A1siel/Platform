@@ -11,6 +11,10 @@ import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppElevatedAssistChip(
@@ -42,5 +46,18 @@ fun AppElevatedAssistChip(
         horizontalArrangement = horizontalArrangement,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppElevatedAssistChipPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppElevatedAssistChip(
+        onClick = {},
+        label = { ChipLabel(text = "Assist") },
+        enabled = enabled,
     )
 }

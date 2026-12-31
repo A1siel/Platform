@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListDefaults
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -15,7 +16,10 @@ import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppLazyRow(
@@ -47,4 +51,19 @@ fun AppLazyRow(
         cacheWindow = cacheWindow,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLazyRowPreview() {
+    AppLazyRow {
+        items(5) { index ->
+            AppCard {
+                AppText(
+                    text = "Item ${index + 1}",
+                    modifier = Modifier.padding(PlatformPaddings.section),
+                )
+            }
+        }
+    }
 }

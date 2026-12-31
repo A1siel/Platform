@@ -11,9 +11,14 @@ import androidx.compose.material3.MenuItemColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.image.AppAsyncImage
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppDropdownMenuItem(
@@ -102,5 +107,19 @@ fun AppDropdownMenuItem(
         colors = colors,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppDropdownMenuItemPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppDropdownMenuItem(
+        text = { AppText(text = "Item") },
+        onClick = {},
+        leadingIcon = { AppIcon(imageVector = PlatformIcons.OutlinedSettings) },
+        enabled = enabled,
     )
 }

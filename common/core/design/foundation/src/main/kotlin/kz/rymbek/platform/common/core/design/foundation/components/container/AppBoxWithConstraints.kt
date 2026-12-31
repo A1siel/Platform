@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.UiComposable
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppBoxWithConstraints(
@@ -22,4 +24,12 @@ fun AppBoxWithConstraints(
         propagateMinConstraints = propagateMinConstraints,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppBoxWithConstraintsPreview() {
+    AppBoxWithConstraints {
+        AppText(text = "Max width: $maxWidth")
+    }
 }

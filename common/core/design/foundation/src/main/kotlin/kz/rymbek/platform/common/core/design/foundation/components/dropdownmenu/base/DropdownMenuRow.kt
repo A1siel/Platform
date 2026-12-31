@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
 import kz.rymbek.platform.common.core.design.foundation.components.divider.AppHorizontalDivider
 import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.AppDropdownMenuItem
@@ -16,6 +17,8 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.SelectedStateProvider
 
 /** Строка меню и окна с поиском. Выбранная отмечена галочкой, под последней нет линии. */
 @Composable
@@ -62,4 +65,18 @@ internal fun DropdownMenuRow(
             modifier = Modifier.padding(horizontal = PlatformPaddings.default),
         )
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun DropdownMenuRowPreview(
+    @PreviewParameter(SelectedStateProvider::class)
+    selected: Boolean,
+) {
+    DropdownMenuRow(
+        text = "Item",
+        isSelected = selected,
+        isLast = false,
+        onClick = {},
+    )
 }

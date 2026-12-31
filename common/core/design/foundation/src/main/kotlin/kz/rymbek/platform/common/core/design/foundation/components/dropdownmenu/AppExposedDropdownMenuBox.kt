@@ -13,11 +13,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.LargeDropdownMenuDialog
 import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.SmallDropdownMenu
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.validationSupportingText
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.outlined.AppOutlinedTextField
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 /** С этого числа строк вместо меню открывается окно с поиском. */
 private const val SEARCH_MIN_ITEMS = 10
@@ -155,4 +158,34 @@ fun <T : Any, KEY : Any> AppExposedDropdownMenuBox(
             )
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppExposedDropdownMenuBoxPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppExposedDropdownMenuBox(
+        items = listOf("Item 1", "Item 2", "Item 3"),
+        selectedKey = "Item 1",
+        itemLabel = { it },
+        key = { it },
+        onItemSelected = {},
+        enabled = enabled,
+        label = "Label",
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppExposedDropdownMenuBoxErrorPreview() {
+    AppExposedDropdownMenuBox(
+        items = listOf("Item 1", "Item 2", "Item 3"),
+        key = { it },
+        onItemSelected = {},
+        label = "Label",
+        errorMessage = "Error",
+        emptyLabel = "Not selected",
+    )
 }

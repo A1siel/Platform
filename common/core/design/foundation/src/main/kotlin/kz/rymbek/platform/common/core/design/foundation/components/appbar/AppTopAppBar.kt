@@ -11,6 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppTopAppBar(
@@ -63,5 +68,42 @@ fun AppTopAppBar(
         colors = colors,
         scrollBehavior = scrollBehavior,
         contentPadding = contentPadding,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTopAppBarPreview() {
+    AppTopAppBar(
+        title = { AppText(text = "Title") },
+        navigationIcon = {
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledArrowBackIosNew)
+            }
+        },
+        actions = {
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+            }
+        },
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTopAppBarSubtitlePreview() {
+    AppTopAppBar(
+        title = { AppText(text = "Title") },
+        subtitle = { AppText(text = "Subtitle") },
+        navigationIcon = {
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledArrowBackIosNew)
+            }
+        },
+        actions = {
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+            }
+        },
     )
 }

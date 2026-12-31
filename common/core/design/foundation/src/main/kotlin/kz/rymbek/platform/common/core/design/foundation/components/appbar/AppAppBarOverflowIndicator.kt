@@ -6,8 +6,10 @@ import androidx.compose.material3.AppBarOverflowIndicator
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppAppBarOverflowIndicator(
@@ -26,4 +28,10 @@ fun AppAppBarOverflowIndicator(
         colors = colors,
         interactionSource = interactionSource,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppAppBarOverflowIndicatorPreview() {
+    AppAppBarOverflowIndicator(menuState = remember { AppBarMenuState() })
 }

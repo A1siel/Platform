@@ -11,6 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppModalDrawerSheet(
@@ -54,4 +59,21 @@ fun AppModalDrawerSheet(
         windowInsets = windowInsets,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppModalDrawerSheetPreview() {
+    AppRow {
+        AppModalDrawerSheet {
+            repeat(3) { index ->
+                AppNavigationDrawerItem(
+                    label = { AppText(text = "Item ${index + 1}") },
+                    selected = index == 0,
+                    onClick = {},
+                    icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                )
+            }
+        }
+    }
 }

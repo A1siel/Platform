@@ -4,6 +4,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +17,7 @@ import kz.rymbek.platform.common.core.design.foundation.components.textfield.bas
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.secure.AppOutlinedSecureTextField
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppOutlinedTextFieldPassword(
@@ -60,4 +62,10 @@ fun AppOutlinedTextFieldPassword(
         keyboardOptions = keyboardOptions,
         onKeyboardAction = onKeyboardAction,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppOutlinedTextFieldPasswordPreview() {
+    AppOutlinedTextFieldPassword(state = rememberTextFieldState(initialText = "password"))
 }

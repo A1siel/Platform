@@ -8,6 +8,10 @@ import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppTab(
@@ -80,4 +84,34 @@ fun AppTab(
         interactionSource = interactionSource,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTabPreview() {
+    AppPrimaryTabRow(selectedTabIndex = 0) {
+        repeat(2) { index ->
+            AppTab(
+                selected = index == 0,
+                onClick = {},
+                text = { AppText(text = "Tab ${index + 1}") },
+                icon = { AppIcon(imageVector = PlatformIcons.FilledCheck) },
+            )
+        }
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLeadingIconTabPreview() {
+    AppPrimaryTabRow(selectedTabIndex = 0) {
+        repeat(2) { index ->
+            AppLeadingIconTab(
+                selected = index == 0,
+                onClick = {},
+                text = { AppText(text = "Tab ${index + 1}") },
+                icon = { AppIcon(imageVector = PlatformIcons.FilledCheck) },
+            )
+        }
+    }
 }

@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun ListItemSupportingContent(
@@ -15,4 +16,10 @@ fun ListItemSupportingContent(
         style = MaterialTheme.typography.labelMedium,
         color = color,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun ListItemSupportingContentPreview() {
+    ListItemSupportingContent(text = "Supporting text")
 }

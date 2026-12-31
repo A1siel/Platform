@@ -6,6 +6,10 @@ import androidx.compose.material3.RadioButtonColors
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledState
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledStateProvider
 
 @Composable
 fun AppRadioButton(
@@ -23,5 +27,18 @@ fun AppRadioButton(
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppRadioButtonPreview(
+    @PreviewParameter(CheckedEnabledStateProvider::class)
+    state: CheckedEnabledState,
+) {
+    AppRadioButton(
+        selected = state.checked,
+        onClick = {},
+        enabled = state.enabled,
     )
 }

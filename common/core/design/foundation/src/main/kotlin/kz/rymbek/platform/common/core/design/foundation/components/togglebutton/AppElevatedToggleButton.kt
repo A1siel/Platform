@@ -12,6 +12,11 @@ import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.material3.ToggleButtonSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledState
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledStateProvider
 
 @Composable
 fun AppElevatedToggleButton(
@@ -45,4 +50,19 @@ fun AppElevatedToggleButton(
         interactionSource = interactionSource,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppElevatedToggleButtonPreview(
+    @PreviewParameter(CheckedEnabledStateProvider::class)
+    state: CheckedEnabledState,
+) {
+    AppElevatedToggleButton(
+        checked = state.checked,
+        onCheckedChange = {},
+        enabled = state.enabled,
+    ) {
+        ButtonContent(text = "Toggle")
+    }
 }

@@ -2,6 +2,7 @@ package kz.rymbek.platform.common.core.design.compound.components.container.regu
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.contentColorFor
@@ -11,8 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.architecture.ResultFlow
 import kz.rymbek.platform.common.core.architecture.combineStatus
+import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarTitle
+import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppTopAppBar
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun <T> AppStateScaffold(
@@ -119,4 +125,21 @@ fun <T> AppStateScaffold(
         content = content,
         appSnackbarState = appSnackbarState,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppStateScaffoldPreview() {
+    AppStateScaffold(
+        remote = ResultFlow.Loading,
+        local = ResultFlow.Success(data = "Content"),
+        topBar = { AppTopAppBar(title = { TopAppBarTitle(text = "Title") }) },
+    ) { scaffoldPadding, data ->
+        AppText(
+            text = data,
+            modifier = Modifier
+                .padding(scaffoldPadding)
+                .padding(PlatformPaddings.section),
+        )
+    }
 }

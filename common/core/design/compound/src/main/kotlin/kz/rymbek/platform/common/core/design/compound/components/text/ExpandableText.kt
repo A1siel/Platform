@@ -13,10 +13,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppOutlinedButton
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.ExpandedStateProvider
 
 /** Столько строк видно, пока текст свёрнут. */
 private const val COLLAPSED_LINES = 5
@@ -59,4 +62,16 @@ fun ExpandableText(
             }
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun ExpandableTextPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
+    ExpandableText(
+        text = "Long text ".repeat(60),
+        initialExpanded = expanded,
+    )
 }

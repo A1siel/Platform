@@ -12,6 +12,10 @@ import androidx.compose.material3.SelectableChipElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.chip.base.ChipLabel
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.SelectedStateProvider
 
 @Composable
 fun AppFilterChip(
@@ -81,5 +85,18 @@ fun AppFilterChip(
         horizontalArrangement = horizontalArrangement,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppFilterChipPreview(
+    @PreviewParameter(SelectedStateProvider::class)
+    selected: Boolean,
+) {
+    AppFilterChip(
+        selected = selected,
+        onClick = {},
+        label = { ChipLabel(text = "Filter") },
     )
 }

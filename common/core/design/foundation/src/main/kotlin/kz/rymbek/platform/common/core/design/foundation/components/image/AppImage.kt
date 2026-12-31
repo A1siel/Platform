@@ -1,6 +1,8 @@
 package kz.rymbek.platform.common.core.design.foundation.components.image
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -9,9 +11,12 @@ import androidx.compose.ui.graphics.DefaultAlpha
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope.Companion.DefaultFilterQuality
+import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppImage(
@@ -75,5 +80,14 @@ fun AppImage(
         contentScale = contentScale,
         alpha = alpha,
         colorFilter = colorFilter,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppImagePreview() {
+    AppImage(
+        painter = ColorPainter(MaterialTheme.colorScheme.primary),
+        modifier = Modifier.size(PlatformImageSize.xl),
     )
 }

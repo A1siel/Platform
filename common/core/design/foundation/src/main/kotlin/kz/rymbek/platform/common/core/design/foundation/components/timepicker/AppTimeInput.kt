@@ -7,6 +7,9 @@ import androidx.compose.material3.TimePickerShapes
 import androidx.compose.material3.TimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kotlinx.datetime.LocalTime
+import kz.rymbek.platform.common.core.design.foundation.components.timepicker.base.rememberTimePickerStateCustom
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppTimeInput(
@@ -51,4 +54,10 @@ fun AppTimeInput(
         modifier = modifier,
         colors = colors,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTimeInputPreview() {
+    AppTimeInput(state = rememberTimePickerStateCustom(initialTime = LocalTime(10, 30)))
 }

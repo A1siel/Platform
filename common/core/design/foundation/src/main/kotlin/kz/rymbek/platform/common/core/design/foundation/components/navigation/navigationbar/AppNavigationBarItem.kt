@@ -9,10 +9,15 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.badge.AppBadge
 import kz.rymbek.platform.common.core.design.foundation.components.badge.AppBadgedBox
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.SelectedStateProvider
 
 @Composable
 fun RowScope.AppNavigationBarItem(
@@ -83,4 +88,22 @@ fun RowScope.AppNavigationBarItem(
         colors = colors,
         interactionSource = interactionSource,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppNavigationBarItemPreview(
+    @PreviewParameter(SelectedStateProvider::class)
+    selected: Boolean,
+) {
+    AppRow {
+        AppNavigationBarItem(
+            selected = selected,
+            onClick = {},
+            image = PlatformIcons.OutlinedSettings,
+            selectedImage = PlatformIcons.FilledSettings,
+            label = "Item",
+            badgeText = "3",
+        )
+    }
 }

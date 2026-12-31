@@ -3,6 +3,7 @@ package kz.rymbek.platform.common.core.design.compound.components.info
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun InfoSection(
@@ -17,4 +18,13 @@ fun InfoSection(
             )
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun InfoSectionPreview() {
+    InfoSection(
+        "First key" to "First value",
+        "Second key" to "Second value",
+    )
 }

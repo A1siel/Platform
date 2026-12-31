@@ -12,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun SingleChoiceSegmentedButtonRowScope.AppSegmentedButton(
@@ -82,4 +86,27 @@ private fun SegmentedButtonColors.borderColor(
     enabled -> inactiveBorderColor
     active -> disabledActiveBorderColor
     else -> disabledInactiveBorderColor
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSegmentedButtonPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppSingleChoiceSegmentedButtonRow {
+        repeat(2) { index ->
+            AppSegmentedButton(
+                selected = index == 0,
+                onClick = {},
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index,
+                    count = 2,
+                ),
+                enabled = enabled,
+            ) {
+                AppText(text = "Item ${index + 1}")
+            }
+        }
+    }
 }

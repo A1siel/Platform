@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.column.AppLazyColumn
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun <PARENT, CHILD> AppExpandableLazyColumn(
@@ -59,4 +61,23 @@ fun <PARENT, CHILD> AppExpandableLazyColumn(
             }
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppExpandableLazyColumnPreview() {
+    AppExpandableLazyColumn(
+        parentList = listOf(1L, 2L),
+        childList = { parent -> listOf("Item $parent.1", "Item $parent.2") },
+        parentKey = { it },
+        childKey = { it },
+        content = { _, child -> AppText(text = child) },
+        header = { parent, isExpanded, onClick ->
+            ExpandableHeader(
+                title = "Group $parent",
+                isExpanded = isExpanded,
+                onClick = onClick,
+            )
+        },
+    )
 }

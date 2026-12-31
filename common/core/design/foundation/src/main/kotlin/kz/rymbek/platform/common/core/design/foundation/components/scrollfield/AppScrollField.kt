@@ -5,8 +5,10 @@ import androidx.compose.material3.ScrollField
 import androidx.compose.material3.ScrollFieldColors
 import androidx.compose.material3.ScrollFieldDefaults
 import androidx.compose.material3.ScrollFieldState
+import androidx.compose.material3.rememberScrollFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppScrollField(
@@ -36,5 +38,14 @@ fun AppScrollField(
         fieldAccessibilityDescription = fieldAccessibilityDescription,
         interactionSource = interactionSource,
         field = field,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppScrollFieldPreview() {
+    AppScrollField(
+        state = rememberScrollFieldState(itemCount = 12),
+        contentDescription = null,
     )
 }

@@ -16,6 +16,7 @@ import kotlinx.datetime.toKotlinLocalDate
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.BaseDatePickerDialog
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.SelectableDateRange
 import kz.rymbek.platform.common.core.design.foundation.components.datepicker.base.defaultSelectableDates
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 /**
  * Календарь периода на [LocalDate], открытый на [selectedDateRange]. Если периода нет или выбрать
@@ -63,4 +64,15 @@ fun AppDateRangePickerDialog(
     ) {
         AppDateRangePicker(state = dateRangePickerState)
     }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDateRangePickerDialogPreview() {
+    AppDateRangePickerDialog(
+        selectedDateRange = LocalDate(2026, 1, 12)..LocalDate(2026, 1, 15),
+        onDateRangeSelected = {},
+        onDismissRequest = {},
+        selectableDates = LocalDate(2026, 1, 1)..LocalDate(2026, 12, 31),
+    )
 }

@@ -21,6 +21,8 @@ import kz.rymbek.platform.common.core.design.foundation.components.scaffold.AppS
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarHost
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 internal fun <T> BaseAppStateScaffold(
@@ -109,6 +111,29 @@ private fun HandleError(
                 message = "Ошибка: $message",
                 actionLabel = "Скрыть",
                 onActionClick = onActionClick,
+            )
+        }
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun ResultFlowHandlerPreview() {
+    AppColumn {
+        listOf<ResultFlow<String>>(
+            ResultFlow.Initial,
+            ResultFlow.Loading,
+            ResultFlow.Empty,
+            ResultFlow.Error(exception = IllegalStateException()),
+            ResultFlow.Success(data = "Success"),
+        ).forEach { result ->
+            ResultFlowHandler(
+                result = result,
+                loading = { AppText(text = "Loading") },
+                error = { AppText(text = "Error") },
+                empty = { AppText(text = "Empty") },
+                initial = { AppText(text = "Initial") },
+                success = { AppText(text = it) },
             )
         }
     }

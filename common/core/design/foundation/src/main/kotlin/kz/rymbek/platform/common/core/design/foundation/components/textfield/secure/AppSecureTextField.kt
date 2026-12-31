@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.TextFieldColors
@@ -18,9 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.DEFAULT_OBFUSCATION_CHARACTER
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppSecureTextField(
@@ -77,5 +83,29 @@ fun AppSecureTextField(
         colors = colors,
         contentPadding = contentPadding,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSecureTextFieldPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppSecureTextField(
+        state = rememberTextFieldState(initialText = "Text"),
+        enabled = enabled,
+        label = { TextFieldLabel(text = "Label") },
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSecureTextFieldErrorPreview() {
+    AppSecureTextField(
+        state = rememberTextFieldState(),
+        label = { TextFieldLabel(text = "Label") },
+        supportingText = { AppText(text = "Error") },
+        isError = true,
     )
 }

@@ -6,6 +6,8 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppMultiChoiceSegmentedButtonRow(
@@ -45,4 +47,15 @@ fun <T : Any> AppMultiChoiceSegmentedButtonRow(
             )
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppMultiChoiceSegmentedButtonRowPreview() {
+    AppMultiChoiceSegmentedButtonRow(
+        items = listOf("Day", "Week", "Month"),
+        checkedItems = setOf("Day", "Month"),
+        onItemCheckedChange = { _, _ -> },
+        label = { AppText(text = it) },
+    )
 }

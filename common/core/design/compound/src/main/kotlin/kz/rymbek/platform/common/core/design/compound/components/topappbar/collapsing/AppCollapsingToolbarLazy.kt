@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.core.design.compound.components.topappbar.TopAppBarNavigationIcon
@@ -39,8 +40,12 @@ import kz.rymbek.platform.common.core.design.foundation.components.appbar.AppTop
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.image.AppAsyncImage
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.column.AppLazyColumn
+import kz.rymbek.platform.common.core.design.foundation.components.listitem.AppListItem
+import kz.rymbek.platform.common.core.design.foundation.components.listitem.base.ListItemContent
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppLinearProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformAspectRatio
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.ExpandedStateProvider
 
 private const val HEADER_KEY = "collapsing_toolbar_header"
 private const val LOADING_KEY = "collapsing_toolbar_loading"
@@ -267,4 +272,26 @@ private class HeaderCollapseState(private val listState: LazyListState) {
 
     /** Постер выцвел наполовину: иконки пора перекрашивать из белого в цвет поверхности. */
     val isPosterFaded: Boolean by derivedStateOf { fraction >= CONTENT_SWITCH_FRACTION }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppCollapsingToolbarLazyPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
+    AppCollapsingToolbarLazy(
+        imageModel = "photo",
+        onNavigateBack = {},
+        title = "Title",
+        lazyState = rememberLazyListState(
+            initialFirstVisibleItemIndex = if (expanded) 0 else 1,
+        ),
+    ) {
+        items(20) { index ->
+            AppListItem {
+                ListItemContent(text = "Item ${index + 1}")
+            }
+        }
+    }
 }

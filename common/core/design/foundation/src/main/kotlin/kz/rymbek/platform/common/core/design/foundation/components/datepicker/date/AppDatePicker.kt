@@ -14,17 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
-import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
-
-@ComponentPreviews
-@Composable
-fun AppDatePickerPreview() {
-    AppTheme {
-        AppDatePicker(
-            state = rememberDatePickerState(),
-        )
-    }
-}
+import java.time.LocalDate
 
 @Composable
 fun AppDatePicker(
@@ -59,5 +49,13 @@ fun AppDatePicker(
         headline = headline,
         showModeToggle = showModeToggle,
         focusRequester = focusRequester,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppDatePickerPreview() {
+    AppDatePicker(
+        state = rememberDatePickerState(initialSelectedDate = LocalDate.of(2026, 1, 15)),
     )
 }

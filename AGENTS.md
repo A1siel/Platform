@@ -209,12 +209,13 @@ data class StreetUi(
 
 - Обёртка `App*` (`core:design`) нужна каждому компоненту Compose: те же слоты и параметры, готовый вариант отдельной перегрузкой. Недостающую добавить.
 - Других обёрток и общих экранов не делаем, даже если код повторяется: от них только вред. Одинаковый вид держат общие константы, в компонент выносим поведение.
-- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48, `fab` 80. Остальные размеры рядом, в папке `constants`.
+- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48, `fab` 80. Остальные размеры в папке `constants`.
 - Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme` и `colorSchemeCustom`. Чисел `dp`, `sp` и своих цветов в экранах нет.
 - Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`. Два поля в строке: `AppRow(verticalAlignment = Alignment.Top)`.
 - Дата в модели: момент `Instant`, день `LocalDate`. Текст в `XContent` делают `toDateText()` и `toDateTimeText()`.
 - Круглая кнопка на экране одна, в конце списка под ней `PlatformPaddings.fab`. Кнопка поля стоит в его строке.
-- `contentDescription` значка: действие словами, у украшения `null`.
+- `contentDescription` не добавляем, пока нельзя сменить язык.
+- Превью: приватная `XPreview` под компонентом, `@ComponentPreviews`, для окон, меню и каркасов `@ScreenPreviews`. Текст английский, даты постоянные.
 
 | Нужно | Уже есть |
 |---|---|
@@ -273,12 +274,12 @@ AppCard(
 Не предлагать, пока владелец не вернётся к теме.
 
 - Arrow вместо Konform. Проверка и сброс ошибки при вводе.
-- Отдельный интерфейс для команд, которые UI отправляет сам (`FromUi`).
-- Навигация из UI мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
-- Дополнительные слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, перечисление полей с общим построителем UI.
-- `validate() ?: return@intent` и `exclusiveIntent`: неудобно читать. `locationLock`: рано усложнять.
+- Отдельный интерфейс `FromUi` для команд самого UI.
+- Навигация мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
+- Слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, построитель полей.
+- `validate() ?: return@intent`, `exclusiveIntent`, `locationLock`.
 - Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `FormTextField`, `FormCard`, `DateItem`, `AppPagingGrid`, `open fun validation`, `updateStateAsync`, `updateStateBlocking`, общий запуск камеры.
-- Путь к файлу вместо индекса в событиях с фото: индексы совпадают.
+- Путь к файлу вместо индекса в событиях с фото.
 
 ## Особенности библиотек
 

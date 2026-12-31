@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun ListItemOverlineContent(
@@ -15,4 +16,10 @@ fun ListItemOverlineContent(
         style = MaterialTheme.typography.bodyMedium,
         color = color,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun ListItemOverlineContentPreview() {
+    ListItemOverlineContent(text = "Overline")
 }

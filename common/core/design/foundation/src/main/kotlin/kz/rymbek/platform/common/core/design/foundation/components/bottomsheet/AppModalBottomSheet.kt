@@ -2,10 +2,12 @@ package kz.rymbek.platform.common.core.design.foundation.components.bottomsheet
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.rememberBottomSheetState
@@ -15,6 +17,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppModalBottomSheet(
@@ -49,4 +54,18 @@ fun AppModalBottomSheet(
         properties = properties,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppModalBottomSheetPreview() {
+    AppModalBottomSheet(
+        onDismissRequest = {},
+        sheetState = rememberBottomSheetState(initialValue = SheetValue.Expanded),
+    ) {
+        AppText(
+            text = "Sheet content",
+            modifier = Modifier.padding(PlatformPaddings.section),
+        )
+    }
 }

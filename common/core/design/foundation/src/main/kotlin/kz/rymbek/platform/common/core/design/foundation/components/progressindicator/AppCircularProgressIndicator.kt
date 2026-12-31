@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppCircularProgressIndicator(
@@ -46,4 +47,16 @@ fun AppCircularProgressIndicator(
         strokeCap = strokeCap,
         gapSize = gapSize,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppCircularProgressIndicatorPreview() {
+    AppCircularProgressIndicator()
+}
+
+@ComponentPreviews
+@Composable
+private fun AppCircularProgressIndicatorProgressPreview() {
+    AppCircularProgressIndicator(progress = { 0.7f })
 }

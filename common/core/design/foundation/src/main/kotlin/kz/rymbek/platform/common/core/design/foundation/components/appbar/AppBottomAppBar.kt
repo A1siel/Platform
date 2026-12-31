@@ -11,6 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.fab.AppFloatingActionButton
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppBottomAppBar(
@@ -57,5 +62,25 @@ fun AppBottomAppBar(
         windowInsets = windowInsets,
         scrollBehavior = scrollBehavior,
         content = content,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppBottomAppBarPreview() {
+    AppBottomAppBar(
+        actions = {
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledMenu)
+            }
+            AppIconButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+            }
+        },
+        floatingActionButton = {
+            AppFloatingActionButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledCheck)
+            }
+        },
     )
 }

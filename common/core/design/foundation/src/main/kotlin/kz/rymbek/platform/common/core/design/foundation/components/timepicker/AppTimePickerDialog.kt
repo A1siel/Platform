@@ -12,6 +12,7 @@ import kotlinx.datetime.LocalTime
 import kz.rymbek.platform.common.core.date.DateUtils
 import kz.rymbek.platform.common.core.design.foundation.components.timepicker.base.BaseTimePickerDialog
 import kz.rymbek.platform.common.core.design.foundation.components.timepicker.base.rememberTimePickerStateCustom
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppTimePickerDialog(
@@ -67,5 +68,15 @@ fun AppTimePickerDialog(
         properties = properties,
         shape = shape,
         containerColor = containerColor,
+    )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppTimePickerDialogPreview() {
+    AppTimePickerDialog(
+        selectedTime = LocalTime(10, 30),
+        onTimeSelected = {},
+        onDismissRequest = {},
     )
 }

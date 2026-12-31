@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun KeyValueRow(
@@ -27,4 +28,13 @@ fun KeyValueRow(
             style = MaterialTheme.typography.bodySmall,
         )
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun KeyValueRowPreview() {
+    KeyValueRow(
+        key = "Key",
+        value = "Value",
+    )
 }

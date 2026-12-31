@@ -14,21 +14,34 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.paging.LoadState
+import androidx.paging.LoadStates
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
+import kotlinx.coroutines.flow.MutableStateFlow
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppTextButton
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.column.AppLazyColumn
+import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.pagingItems
+import kz.rymbek.platform.common.core.design.foundation.components.listitem.AppListItem
+import kz.rymbek.platform.common.core.design.foundation.components.listitem.base.ListItemContent
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppCircularProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.components.pullrefresh.AppPullToRefreshBox
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformIconSize
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun <T : Any> AppPagingBox(
@@ -208,4 +221,67 @@ fun ErrorContentColumn(
             ButtonContent(text = "Повторить попытку")
         }
     }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppPagingBoxPreview() {
+    val pages = remember {
+        MutableStateFlow(
+            PagingData.from(
+                data = List(3) { "Item ${it + 1}" },
+                sourceLoadStates = LoadStates(
+                    refresh = LoadState.NotLoading(endOfPaginationReached = false),
+                    prepend = LoadState.NotLoading(endOfPaginationReached = true),
+                    append = LoadState.Error(IllegalStateException()),
+                ),
+            ),
+        )
+    }
+    val items = pages.collectAsLazyPagingItems()
+
+    AppPagingBox(
+        items = items,
+        appSnackbarState = rememberAppSnackbarState(),
+    ) {
+        AppLazyColumn {
+            pagingItems(
+                items = items,
+                key = { it },
+            ) { _, item ->
+                AppListItem {
+                    ListItemContent(text = item)
+                }
+            }
+
+            pagingAppendItem(
+                state = items.toPagingUiState(),
+                onRetry = {},
+            )
+        }
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun ScreenEmptyContentPreview() {
+    ScreenEmptyContent()
+}
+
+@ScreenPreviews
+@Composable
+private fun InitialLoadingContentPreview() {
+    InitialLoadingContent()
+}
+
+@ComponentPreviews
+@Composable
+private fun ErrorContentRowPreview() {
+    ErrorContentRow(onClick = {})
+}
+
+@ComponentPreviews
+@Composable
+private fun ErrorContentColumnPreview() {
+    ErrorContentColumn(onClick = {})
 }

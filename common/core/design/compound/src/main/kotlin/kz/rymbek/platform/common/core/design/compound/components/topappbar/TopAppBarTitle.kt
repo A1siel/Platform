@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun TopAppBarTitle(
@@ -16,4 +17,10 @@ fun TopAppBarTitle(
         text = text,
         style = MaterialTheme.typography.titleMedium,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun TopAppBarTitlePreview() {
+    TopAppBarTitle(text = "Title")
 }

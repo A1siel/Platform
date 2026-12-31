@@ -11,7 +11,14 @@ import androidx.compose.material3.VerticalFloatingToolbar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.fab.AppFloatingActionButton
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.iconbutton.AppIconButton
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.ExpandedStateProvider
 
 @Composable
 fun AppVerticalFloatingToolbar(
@@ -72,4 +79,40 @@ fun AppVerticalFloatingToolbar(
         collapsedShadowElevation = collapsedShadowElevation,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppVerticalFloatingToolbarPreview() {
+    AppVerticalFloatingToolbar(expanded = true) {
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+        }
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSettings)
+        }
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppVerticalFloatingToolbarWithFabPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
+    AppVerticalFloatingToolbar(
+        expanded = expanded,
+        floatingActionButton = {
+            AppFloatingActionButton(onClick = {}) {
+                AppIcon(imageVector = PlatformIcons.FilledCheck)
+            }
+        },
+    ) {
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSearch)
+        }
+        AppIconButton(onClick = {}) {
+            AppIcon(imageVector = PlatformIcons.OutlinedSettings)
+        }
+    }
 }

@@ -9,6 +9,8 @@ import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppIcon(
@@ -68,4 +70,10 @@ fun AppIcon(
         contentDescription = contentDescription,
         modifier = modifier,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppIconPreview() {
+    AppIcon(imageVector = PlatformIcons.FilledCheck)
 }

@@ -8,6 +8,11 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.navigation.suite.base.NavigationSuiteScaffoldLabel
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppNavigationSuiteScaffoldLayout(
@@ -43,4 +48,28 @@ fun AppNavigationSuiteScaffoldLayout(
         state = state,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppNavigationSuiteScaffoldLayoutPreview() {
+    AppNavigationSuiteScaffoldLayout(
+        navigationSuite = {
+            AppNavigationSuite(
+                navigationSuiteType = NavigationSuiteType.ShortNavigationBarCompact,
+            ) {
+                repeat(3) { index ->
+                    AppNavigationSuiteItem(
+                        selected = index == 0,
+                        onClick = {},
+                        icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                        label = { NavigationSuiteScaffoldLabel(label = "Item ${index + 1}") },
+                    )
+                }
+            }
+        },
+        navigationSuiteType = NavigationSuiteType.ShortNavigationBarCompact,
+    ) {
+        AppText(text = "Content")
+    }
 }

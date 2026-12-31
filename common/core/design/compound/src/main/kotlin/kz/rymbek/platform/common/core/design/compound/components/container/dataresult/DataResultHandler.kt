@@ -2,6 +2,9 @@ package kz.rymbek.platform.common.core.design.compound.components.container.data
 
 import androidx.compose.runtime.Composable
 import kz.rymbek.platform.common.core.architecture.DataResult
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun <T> DataResultHandler(
@@ -31,5 +34,28 @@ fun <T> DataResultHandler(
         }
 
         is DataResult.Success -> success(result.data)
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun DataResultHandlerPreview() {
+    AppColumn {
+        listOf<DataResult<String>>(
+            DataResult.Initial,
+            DataResult.Loading(),
+            DataResult.Empty,
+            DataResult.Error(exception = IllegalStateException()),
+            DataResult.Success(data = "Success"),
+        ).forEach { result ->
+            DataResultHandler(
+                result = result,
+                loading = { AppText(text = "Loading") },
+                error = { AppText(text = "Error") },
+                empty = { AppText(text = "Empty") },
+                initial = { AppText(text = "Initial") },
+                success = { AppText(text = it) },
+            )
+        }
     }
 }

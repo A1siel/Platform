@@ -8,6 +8,7 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.PopupProperties
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppDropdownMenuPopup(
@@ -27,4 +28,22 @@ fun AppDropdownMenuPopup(
         properties = properties,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDropdownMenuPopupPreview() {
+    AppDropdownMenuPopup(
+        expanded = true,
+        onDismissRequest = {},
+    ) {
+        AppDropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+            repeat(3) { index ->
+                AppDropdownMenuItem(
+                    text = "Item ${index + 1}",
+                    onClick = {},
+                )
+            }
+        }
+    }
 }

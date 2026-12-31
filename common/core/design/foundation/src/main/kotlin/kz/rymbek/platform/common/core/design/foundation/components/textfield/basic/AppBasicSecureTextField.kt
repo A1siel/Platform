@@ -10,6 +10,9 @@ import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -20,6 +23,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.DEFAULT_OBFUSCATION_CHARACTER
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.SecureTextFieldKeyboardOptions
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppBasicSecureTextField(
@@ -55,5 +59,14 @@ fun AppBasicSecureTextField(
         textObfuscationMode = textObfuscationMode,
         textObfuscationCharacter = textObfuscationCharacter,
         scrollState = scrollState,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppBasicSecureTextFieldPreview() {
+    AppBasicSecureTextField(
+        state = rememberTextFieldState(initialText = "Text"),
+        textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
     )
 }

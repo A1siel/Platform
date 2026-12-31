@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppColumn(
@@ -20,4 +22,14 @@ fun AppColumn(
         horizontalAlignment = horizontalAlignment,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppColumnPreview() {
+    AppColumn {
+        repeat(3) { index ->
+            AppText(text = "Item ${index + 1}")
+        }
+    }
 }

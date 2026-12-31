@@ -8,6 +8,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
@@ -21,6 +22,10 @@ import kz.rymbek.platform.common.core.design.foundation.components.container.App
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppLinearProgressIndicator
 import kz.rymbek.platform.common.core.design.foundation.components.pullrefresh.AppPullToRefreshBox
 import kz.rymbek.platform.common.core.design.foundation.components.snackbar.AppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.snackbar.rememberAppSnackbarState
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun <T> AppStateContainer(
@@ -107,6 +112,22 @@ private fun BoxScope.RemoteLoadingOverlay(
     ) {
         AppLinearProgressIndicator(
             modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppStateContainerPreview() {
+    AppStateContainer(
+        local = ResultFlow.Success(data = "Content"),
+        remote = ResultFlow.Loading,
+        appSnackbarState = rememberAppSnackbarState(),
+        onRefresh = {},
+    ) { data ->
+        AppText(
+            text = data,
+            modifier = Modifier.padding(PlatformPaddings.section),
         )
     }
 }

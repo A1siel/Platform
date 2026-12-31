@@ -8,12 +8,18 @@ import androidx.compose.material3.ModalWideNavigationRailProperties
 import androidx.compose.material3.WideNavigationRailColors
 import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.WideNavigationRailState
+import androidx.compose.material3.WideNavigationRailValue
 import androidx.compose.material3.rememberWideNavigationRailState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppModalWideNavigationRail(
@@ -47,4 +53,26 @@ fun AppModalWideNavigationRail(
         contentPadding = contentPadding,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppModalWideNavigationRailPreview() {
+    AppRow {
+        AppModalWideNavigationRail(
+            state = rememberWideNavigationRailState(
+                initialValue = WideNavigationRailValue.Expanded,
+            ),
+        ) {
+            repeat(3) { index ->
+                AppWideNavigationRailItem(
+                    selected = index == 0,
+                    onClick = {},
+                    icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                    label = { AppText(text = "Item ${index + 1}") },
+                    railExpanded = true,
+                )
+            }
+        }
+    }
 }

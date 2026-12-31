@@ -8,6 +8,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.datetime.LocalTime
+import kz.rymbek.platform.common.core.design.foundation.components.button.AppTextButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.components.timepicker.base.rememberTimePickerStateCustom
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppVibrantTimePickerDialog(
@@ -32,4 +37,19 @@ fun AppVibrantTimePickerDialog(
         containerColor = containerColor,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppVibrantTimePickerDialogPreview() {
+    AppVibrantTimePickerDialog(
+        onDismissRequest = {},
+        confirmButton = {
+            AppTextButton(onClick = {}) {
+                ButtonContent(text = "Confirm")
+            }
+        },
+    ) {
+        AppTimePicker(state = rememberTimePickerStateCustom(initialTime = LocalTime(10, 30)))
+    }
 }

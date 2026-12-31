@@ -11,6 +11,7 @@ import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -24,7 +25,12 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppOutlinedTextField(
@@ -191,5 +197,29 @@ fun AppOutlinedTextField(
         interactionSource = interactionSource,
         shape = shape,
         colors = colors,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppOutlinedTextFieldPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppOutlinedTextField(
+        state = rememberTextFieldState(initialText = "Text"),
+        enabled = enabled,
+        label = { TextFieldLabel(text = "Label") },
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppOutlinedTextFieldErrorPreview() {
+    AppOutlinedTextField(
+        state = rememberTextFieldState(),
+        label = { TextFieldLabel(text = "Label") },
+        supportingText = { AppText(text = "Error") },
+        isError = true,
     )
 }

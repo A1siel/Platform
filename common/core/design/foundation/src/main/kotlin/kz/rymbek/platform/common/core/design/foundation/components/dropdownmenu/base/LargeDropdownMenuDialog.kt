@@ -24,6 +24,7 @@ import kz.rymbek.platform.common.core.design.foundation.components.textfield.bas
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.outlined.AppOutlinedTextField
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 /**
  * Окно с поиском для длинного списка. Открывается на [selectedItem], искать каждый раз начинают
@@ -125,4 +126,20 @@ internal fun <T : Any> LargeDropdownMenuDialog(
             }
         }
     }
+}
+
+@ScreenPreviews
+@Composable
+private fun LargeDropdownMenuDialogPreview() {
+    LargeDropdownMenuDialog(
+        items = List(12) { index -> "Item ${index + 1}" },
+        selectedItem = "Item 2",
+        itemLabel = { it },
+        itemImage = { null },
+        key = { it },
+        onSelectItem = {},
+        onDismissRequest = {},
+        allowEmptySelection = true,
+        emptyLabel = "Not selected",
+    )
 }

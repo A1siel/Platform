@@ -6,11 +6,13 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerScope
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppHorizontalPager(
@@ -57,4 +61,15 @@ fun AppHorizontalPager(
         bringIntoViewSpec = bringIntoViewSpec,
         pageContent = pageContent,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppHorizontalPagerPreview() {
+    AppHorizontalPager(
+        state = rememberPagerState { 3 },
+        modifier = Modifier.fillMaxWidth(),
+    ) { page ->
+        AppText(text = "Page ${page + 1}")
+    }
 }

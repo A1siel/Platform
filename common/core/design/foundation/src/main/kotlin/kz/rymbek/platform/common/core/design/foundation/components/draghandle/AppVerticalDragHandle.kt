@@ -8,6 +8,7 @@ import androidx.compose.material3.VerticalDragHandle
 import androidx.compose.material3.VerticalDragHandleDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppVerticalDragHandle(
@@ -24,4 +25,10 @@ fun AppVerticalDragHandle(
         shapes = shapes,
         interactionSource = interactionSource,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppVerticalDragHandlePreview() {
+    AppVerticalDragHandle()
 }

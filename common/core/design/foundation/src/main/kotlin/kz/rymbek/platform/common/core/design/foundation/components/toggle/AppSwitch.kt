@@ -6,6 +6,10 @@ import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledState
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.CheckedEnabledStateProvider
 
 @Composable
 fun AppSwitch(
@@ -25,5 +29,18 @@ fun AppSwitch(
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSwitchPreview(
+    @PreviewParameter(CheckedEnabledStateProvider::class)
+    state: CheckedEnabledState,
+) {
+    AppSwitch(
+        checked = state.checked,
+        onCheckedChange = {},
+        enabled = state.enabled,
     )
 }

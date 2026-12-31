@@ -8,6 +8,11 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppNavigationRail(
@@ -26,4 +31,21 @@ fun AppNavigationRail(
         windowInsets = windowInsets,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppNavigationRailPreview() {
+    AppRow {
+        AppNavigationRail {
+            repeat(3) { index ->
+                AppNavigationRailItem(
+                    selected = index == 0,
+                    onClick = {},
+                    icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                    label = { AppText(text = "Item ${index + 1}") },
+                )
+            }
+        }
+    }
 }

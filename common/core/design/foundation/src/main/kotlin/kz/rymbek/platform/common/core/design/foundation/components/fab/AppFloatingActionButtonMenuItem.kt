@@ -7,6 +7,10 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun FloatingActionButtonMenuScope.AppFloatingActionButtonMenuItem(
@@ -25,4 +29,19 @@ fun FloatingActionButtonMenuScope.AppFloatingActionButtonMenuItem(
         containerColor = containerColor,
         contentColor = contentColor,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppFloatingActionButtonMenuItemPreview() {
+    AppFloatingActionButtonMenu(
+        expanded = true,
+        button = {},
+    ) {
+        AppFloatingActionButtonMenuItem(
+            onClick = {},
+            text = { AppText(text = "Item") },
+            icon = { AppIcon(imageVector = PlatformIcons.FilledCheck) },
+        )
+    }
 }

@@ -10,6 +10,10 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.navigation.suite.base.NavigationSuiteScaffoldLabel
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppNavigationSuite(
@@ -44,4 +48,19 @@ fun AppNavigationSuite(
         colors = colors,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppNavigationSuitePreview() {
+    AppNavigationSuite(navigationSuiteType = NavigationSuiteType.ShortNavigationBarCompact) {
+        repeat(3) { index ->
+            AppNavigationSuiteItem(
+                selected = index == 0,
+                onClick = {},
+                icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                label = { NavigationSuiteScaffoldLabel(label = "Item ${index + 1}") },
+            )
+        }
+    }
 }

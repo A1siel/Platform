@@ -14,6 +14,7 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
  *
  * Includes:
  * - AppTheme
+ * - PreviewImages
  * - AppBackgroundSurface
  * - Component preview padding
  *
@@ -23,11 +24,13 @@ class AppComponentPreviewWrapper : PreviewWrapperProvider {
     @Composable
     override fun Wrap(content: @Composable () -> Unit) {
         AppTheme {
-            AppBackgroundSurface {
-                AppBox(
-                    modifier = Modifier.padding(PlatformPaddings.section),
-                ) {
-                    content()
+            PreviewImages {
+                AppBackgroundSurface {
+                    AppBox(
+                        modifier = Modifier.padding(PlatformPaddings.section),
+                    ) {
+                        content()
+                    }
                 }
             }
         }

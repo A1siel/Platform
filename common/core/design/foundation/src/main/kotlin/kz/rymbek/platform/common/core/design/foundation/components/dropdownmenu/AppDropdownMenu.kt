@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppDropdownMenu(
@@ -44,4 +45,20 @@ fun AppDropdownMenu(
         border = border,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDropdownMenuPreview() {
+    AppDropdownMenu(
+        expanded = true,
+        onDismissRequest = {},
+    ) {
+        repeat(3) { index ->
+            AppDropdownMenuItem(
+                text = "Item ${index + 1}",
+                onClick = {},
+            )
+        }
+    }
 }

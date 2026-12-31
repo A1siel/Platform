@@ -9,6 +9,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.state.ToggleableState
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppTriStateCheckbox(
@@ -63,6 +65,19 @@ fun rememberCheckBoxState(
             true -> ToggleableState.On
             false -> ToggleableState.Off
             null -> ToggleableState.Indeterminate
+        }
+    }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTriStateCheckboxPreview() {
+    AppRow {
+        ToggleableState.entries.forEach { state ->
+            AppTriStateCheckbox(
+                state = state,
+                onClick = {},
+            )
         }
     }
 }

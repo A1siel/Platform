@@ -4,10 +4,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDefaults
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import kz.rymbek.platform.common.core.design.foundation.components.button.AppTextButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSnackbar(
@@ -59,4 +65,37 @@ fun AppSnackbar(
         actionContentColor = actionContentColor,
         dismissActionContentColor = dismissActionContentColor,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSnackbarPreview() {
+    AppSnackbar(snackbarData = PreviewSnackbarData)
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSnackbarSlotsPreview() {
+    AppSnackbar(
+        action = {
+            AppTextButton(onClick = {}) {
+                ButtonContent(text = "Action")
+            }
+        },
+    ) {
+        AppText(text = "Message")
+    }
+}
+
+private object PreviewSnackbarData : SnackbarData {
+    override val visuals = object : SnackbarVisuals {
+        override val message = "Message"
+        override val actionLabel = "Action"
+        override val withDismissAction = true
+        override val duration = SnackbarDuration.Indefinite
+    }
+
+    override fun performAction() = Unit
+
+    override fun dismiss() = Unit
 }

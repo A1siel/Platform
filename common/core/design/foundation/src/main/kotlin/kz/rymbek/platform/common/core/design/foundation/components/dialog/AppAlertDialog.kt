@@ -10,8 +10,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.DialogProperties
 import kz.rymbek.platform.common.core.design.foundation.components.button.AppOutlinedButton
+import kz.rymbek.platform.common.core.design.foundation.components.button.AppTextButton
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppAlertDialog(
@@ -101,5 +105,38 @@ fun AppAlertDialog(
         textContentColor = textContentColor,
         tonalElevation = tonalElevation,
         properties = properties,
+    )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppAlertDialogPreview() {
+    AppAlertDialog(
+        onDismissRequest = {},
+        onConfirmationClick = {},
+        title = "Title",
+    ) {
+        AppText(text = "Supporting text")
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppAlertDialogSlotsPreview() {
+    AppAlertDialog(
+        onDismissRequest = {},
+        confirmButton = {
+            AppTextButton(onClick = {}) {
+                ButtonContent(text = "Confirm")
+            }
+        },
+        dismissButton = {
+            AppTextButton(onClick = {}) {
+                ButtonContent(text = "Cancel")
+            }
+        },
+        icon = { AppIcon(imageVector = PlatformIcons.FilledCheck) },
+        title = { AppText(text = "Title") },
+        text = { AppText(text = "Supporting text") },
     )
 }

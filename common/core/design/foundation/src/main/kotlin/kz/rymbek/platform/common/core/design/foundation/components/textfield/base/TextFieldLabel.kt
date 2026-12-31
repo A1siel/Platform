@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun TextFieldLabel(
@@ -20,4 +21,10 @@ fun TextFieldLabel(
         color = color,
         style = style,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun TextFieldLabelPreview() {
+    TextFieldLabel(text = "Label")
 }

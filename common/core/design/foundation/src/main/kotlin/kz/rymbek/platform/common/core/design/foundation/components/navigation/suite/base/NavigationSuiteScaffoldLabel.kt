@@ -3,6 +3,7 @@ package kz.rymbek.platform.common.core.design.foundation.components.navigation.s
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun NavigationSuiteScaffoldLabel(
@@ -12,4 +13,10 @@ fun NavigationSuiteScaffoldLabel(
         text = label,
         style = MaterialTheme.typography.labelSmall,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun NavigationSuiteScaffoldLabelPreview() {
+    NavigationSuiteScaffoldLabel(label = "Label")
 }

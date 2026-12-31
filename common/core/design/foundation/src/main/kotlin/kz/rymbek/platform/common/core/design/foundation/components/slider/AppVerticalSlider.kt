@@ -1,14 +1,20 @@
 package kz.rymbek.platform.common.core.design.foundation.components.slider
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.VerticalSlider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformItemWidth
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
 
 @Composable
 fun AppVerticalSlider(
@@ -48,5 +54,19 @@ fun AppVerticalSlider(
         interactionSource = interactionSource,
         thumb = thumb,
         track = track,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppVerticalSliderPreview(
+    @PreviewParameter(EnabledStateProvider::class)
+    enabled: Boolean,
+) {
+    AppVerticalSlider(
+        state = rememberSliderState(value = 0.5f),
+        onValueChange = {},
+        modifier = Modifier.height(PlatformItemWidth.narrow),
+        enabled = enabled,
     )
 }

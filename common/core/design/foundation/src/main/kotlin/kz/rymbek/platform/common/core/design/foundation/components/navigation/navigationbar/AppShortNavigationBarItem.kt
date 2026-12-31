@@ -7,6 +7,12 @@ import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.ShortNavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.SelectedStateProvider
 
 @Composable
 fun AppShortNavigationBarItem(
@@ -30,5 +36,19 @@ fun AppShortNavigationBarItem(
         iconPosition = iconPosition,
         colors = colors,
         interactionSource = interactionSource,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppShortNavigationBarItemPreview(
+    @PreviewParameter(SelectedStateProvider::class)
+    selected: Boolean,
+) {
+    AppShortNavigationBarItem(
+        selected = selected,
+        onClick = {},
+        icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+        label = { AppText(text = "Item") },
     )
 }

@@ -7,6 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.navigation.suite.base.NavigationSuiteScaffoldLabel
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 fun NavigationSuiteScope.appNavigationSuiteScaffoldItem(
     selectedIcon: ImageVector,
@@ -39,4 +43,24 @@ fun NavigationSuiteScope.appNavigationSuiteScaffoldItem(
         colors = colors,
         interactionSource = interactionSource,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppNavigationSuiteScaffoldItemPreview() {
+    AppNavigationSuiteScaffold(
+        navigationSuiteItems = {
+            repeat(3) { index ->
+                appNavigationSuiteScaffoldItem(
+                    selectedIcon = PlatformIcons.FilledSettings,
+                    unselectedIcon = PlatformIcons.OutlinedSettings,
+                    selected = index == 0,
+                    onClick = {},
+                    label = { NavigationSuiteScaffoldLabel(label = "Item ${index + 1}") },
+                )
+            }
+        },
+    ) {
+        AppText(text = "Content")
+    }
 }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.graphics.shapes.RoundedPolygon
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -36,4 +37,16 @@ fun AppLoadingIndicator(
         color = color,
         polygons = polygons,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLoadingIndicatorPreview() {
+    AppLoadingIndicator()
+}
+
+@ComponentPreviews
+@Composable
+private fun AppLoadingIndicatorProgressPreview() {
+    AppLoadingIndicator(progress = { 0.7f })
 }

@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppText(
@@ -193,4 +194,10 @@ fun AppText(
         onTextLayout = onTextLayout,
         style = style,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppTextPreview() {
+    AppText(text = "Text")
 }

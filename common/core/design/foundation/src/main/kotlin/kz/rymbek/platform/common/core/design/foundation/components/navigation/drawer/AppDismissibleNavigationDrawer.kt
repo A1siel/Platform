@@ -6,6 +6,10 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppDismissibleNavigationDrawer(
@@ -22,4 +26,26 @@ fun AppDismissibleNavigationDrawer(
         gesturesEnabled = gesturesEnabled,
         content = content,
     )
+}
+
+@ScreenPreviews
+@Composable
+private fun AppDismissibleNavigationDrawerPreview() {
+    AppDismissibleNavigationDrawer(
+        drawerContent = {
+            AppDismissibleDrawerSheet {
+                repeat(3) { index ->
+                    AppNavigationDrawerItem(
+                        label = { AppText(text = "Item ${index + 1}") },
+                        selected = index == 0,
+                        onClick = {},
+                        icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+                    )
+                }
+            }
+        },
+        drawerState = rememberDrawerState(initialValue = DrawerValue.Open),
+    ) {
+        AppText(text = "Content")
+    }
 }

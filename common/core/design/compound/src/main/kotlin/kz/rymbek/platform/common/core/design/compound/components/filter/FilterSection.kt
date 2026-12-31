@@ -12,6 +12,7 @@ import kz.rymbek.platform.common.core.design.foundation.components.container.App
 import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun <T> FilterSection(
@@ -52,4 +53,17 @@ fun <T> FilterSection(
             }
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun FilterSectionPreview() {
+    FilterSection(
+        title = "Filter",
+        items = List(3) { "Item ${it + 1}" },
+        selectedItems = listOf("Item 1"),
+        onItemClick = {},
+        labelProvider = { it },
+        codeProvider = { it },
+    )
 }

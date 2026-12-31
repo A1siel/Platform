@@ -6,6 +6,8 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSingleChoiceSegmentedButtonRow(
@@ -45,4 +47,15 @@ fun <T : Any> AppSingleChoiceSegmentedButtonRow(
             )
         }
     }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSingleChoiceSegmentedButtonRowPreview() {
+    AppSingleChoiceSegmentedButtonRow(
+        items = listOf("Day", "Week", "Month"),
+        selectedIndex = 0,
+        onItemSelected = {},
+        label = { AppText(text = it) },
+    )
 }

@@ -8,6 +8,12 @@ import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.material3.WideNavigationRailItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.provider.ExpandedStateProvider
 
 @Composable
 fun AppWideNavigationRailItem(
@@ -37,5 +43,20 @@ fun AppWideNavigationRailItem(
         colors = colors,
         interactionSource = interactionSource,
         indicatorPadding = indicatorPadding,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppWideNavigationRailItemPreview(
+    @PreviewParameter(ExpandedStateProvider::class)
+    expanded: Boolean,
+) {
+    AppWideNavigationRailItem(
+        selected = true,
+        onClick = {},
+        icon = { AppIcon(imageVector = PlatformIcons.FilledSettings) },
+        label = { AppText(text = "Item") },
+        railExpanded = expanded,
     )
 }

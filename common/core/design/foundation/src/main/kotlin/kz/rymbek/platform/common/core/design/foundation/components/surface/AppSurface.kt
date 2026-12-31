@@ -2,6 +2,7 @@ package kz.rymbek.platform.common.core.design.foundation.components.surface
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
@@ -12,6 +13,9 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppSurface(
@@ -125,4 +129,15 @@ fun AppSurface(
         interactionSource = interactionSource,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSurfacePreview() {
+    AppSurface(color = MaterialTheme.colorScheme.primaryContainer) {
+        AppText(
+            text = "Surface content",
+            modifier = Modifier.padding(PlatformPaddings.section),
+        )
+    }
 }

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppDropdownMenuGroup(
@@ -35,4 +36,17 @@ fun AppDropdownMenuGroup(
         interactionSource = interactionSource,
         content = content,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppDropdownMenuGroupPreview() {
+    AppDropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+        repeat(3) { index ->
+            AppDropdownMenuItem(
+                text = "Item ${index + 1}",
+                onClick = {},
+            )
+        }
+    }
 }

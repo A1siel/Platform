@@ -9,6 +9,10 @@ import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
+import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ScreenPreviews
 
 @Composable
 fun AppSecondaryTabRow(
@@ -58,4 +62,37 @@ fun <T> AppSecondaryTabsWithPager(
         },
         pageContent = pageContent,
     )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppSecondaryTabRowPreview() {
+    AppSecondaryTabRow(selectedTabIndex = 0) {
+        repeat(3) { index ->
+            AppTab(
+                selected = index == 0,
+                onClick = {},
+                text = { AppText(text = "Tab ${index + 1}") },
+            )
+        }
+    }
+}
+
+@ScreenPreviews
+@Composable
+private fun AppSecondaryTabsWithPagerPreview() {
+    AppColumn {
+        AppSecondaryTabsWithPager(
+            tabItems = List(3) { index -> "Tab ${index + 1}" },
+            tab = { item, selected, onClick ->
+                AppTab(
+                    selected = selected,
+                    onClick = onClick,
+                    text = { AppText(text = item) },
+                )
+            },
+        ) { page ->
+            AppText(text = "Page ${page + 1}")
+        }
+    }
 }

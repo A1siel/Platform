@@ -11,6 +11,9 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldDecorator
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -19,6 +22,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Density
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppBasicTextField(
@@ -54,5 +58,14 @@ fun AppBasicTextField(
         outputTransformation = outputTransformation,
         decorator = decorator,
         scrollState = scrollState,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppBasicTextFieldPreview() {
+    AppBasicTextField(
+        state = rememberTextFieldState(initialText = "Text"),
+        textStyle = LocalTextStyle.current.copy(color = LocalContentColor.current),
     )
 }

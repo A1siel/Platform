@@ -1,5 +1,6 @@
 package kz.rymbek.platform.common.core.design.foundation.components.image
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
@@ -21,6 +22,9 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import coil3.video.VideoFrameDecoder
 import coil3.video.videoFramePercent
+import kz.rymbek.platform.common.core.design.foundation.components.container.AppRow
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformImageSize
+import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
 fun AppAsyncImage(
@@ -122,4 +126,27 @@ object AppImageDefaults {
     @Composable
     private fun rememberColorPainter(color: Color): Painter =
         remember(color) { ColorPainter(color) }
+}
+
+@ComponentPreviews
+@Composable
+private fun AppAsyncImagePreview() {
+    AppAsyncImage(
+        model = "photo",
+        modifier = Modifier.size(PlatformImageSize.xl),
+        placeholder = AppImageDefaults.placeholder(),
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppImageDefaultsPreview() {
+    AppRow {
+        listOf(AppImageDefaults.placeholder(), AppImageDefaults.error()).forEach { painter ->
+            AppImage(
+                painter = painter,
+                modifier = Modifier.size(PlatformImageSize.xl),
+            )
+        }
+    }
 }

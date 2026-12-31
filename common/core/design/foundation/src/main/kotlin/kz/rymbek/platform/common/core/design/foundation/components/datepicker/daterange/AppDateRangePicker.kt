@@ -15,15 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
-import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
-
-@ComponentPreviews
-@Composable
-fun AppDateRangePickerPreview() {
-    AppTheme {
-        AppDateRangePicker(state = rememberDateRangePickerState())
-    }
-}
+import java.time.LocalDate
 
 @Composable
 fun AppDateRangePicker(
@@ -69,5 +61,16 @@ fun AppDateRangePicker(
         headline = headline,
         showModeToggle = showModeToggle,
         focusRequester = focusRequester,
+    )
+}
+
+@ComponentPreviews
+@Composable
+private fun AppDateRangePickerPreview() {
+    AppDateRangePicker(
+        state = rememberDateRangePickerState(
+            initialSelectedStartDate = LocalDate.of(2026, 1, 12),
+            initialSelectedEndDate = LocalDate.of(2026, 1, 15),
+        ),
     )
 }

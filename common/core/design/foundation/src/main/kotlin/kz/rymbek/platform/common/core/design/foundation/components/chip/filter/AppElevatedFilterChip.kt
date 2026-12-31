@@ -53,7 +53,7 @@ fun AppElevatedFilterChip(
 }
 
 @Composable
-fun ElevatedFilterChip(
+fun AppElevatedFilterChip(
     selected: Boolean,
     onClick: () -> Unit,
     label: @Composable () -> Unit,

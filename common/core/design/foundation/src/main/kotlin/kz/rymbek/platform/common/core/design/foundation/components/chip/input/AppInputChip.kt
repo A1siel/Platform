@@ -56,7 +56,7 @@ fun AppInputChip(
 }
 
 @Composable
-fun InputChip(
+fun AppInputChip(
     selected: Boolean,
     onClick: () -> Unit,
     label: @Composable () -> Unit,

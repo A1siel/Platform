@@ -38,11 +38,11 @@ fun AppDateRangePicker(
             selectedStartDateMillis = state.selectedStartDateMillis,
             selectedEndDateMillis = state.selectedEndDateMillis,
             displayMode = state.displayMode,
-            dateFormatter,
+            dateFormatter = dateFormatter,
             modifier = Modifier.padding(
                 PaddingValues(
                     top = PlatformPaddings.default,
-                    start = PlatformPaddings.default,
+                    start = PlatformPaddings.content,
                     bottom = PlatformPaddings.default,
                 ),
             ),

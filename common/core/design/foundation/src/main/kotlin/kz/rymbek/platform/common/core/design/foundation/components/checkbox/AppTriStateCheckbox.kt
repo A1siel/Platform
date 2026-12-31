@@ -32,7 +32,7 @@ fun AppTriStateCheckbox(
 }
 
 @Composable
-fun TriStateCheckbox(
+fun AppTriStateCheckbox(
     state: ToggleableState,
     onClick: (() -> Unit)?,
     checkmarkStroke: Stroke,

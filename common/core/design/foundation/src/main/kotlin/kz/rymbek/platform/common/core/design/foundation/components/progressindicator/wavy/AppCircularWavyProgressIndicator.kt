@@ -38,7 +38,7 @@ fun AppCircularWavyProgressIndicator(
 }
 
 @Composable
-fun CircularWavyProgressIndicator(
+fun AppCircularWavyProgressIndicator(
     modifier: Modifier = Modifier,
     color: Color = WavyProgressIndicatorDefaults.indicatorColor,
     trackColor: Color = WavyProgressIndicatorDefaults.trackColor,

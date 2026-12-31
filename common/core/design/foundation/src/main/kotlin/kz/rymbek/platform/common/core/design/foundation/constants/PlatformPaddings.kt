@@ -9,4 +9,5 @@ object PlatformPaddings {
     val content: Dp = PlatformSpacing.space_6x // 24dp: Отступы для крупных блоков текста
     val large: Dp = PlatformSpacing.space_8x // 32dp: Разделители между логическими секциями
     val screen: Dp = PlatformSpacing.space_12x // 48dp: Большие экранные поля
+    val fab: Dp = PlatformSpacing.space_20x // 80dp: Место под круглой кнопкой в конце списка
 }

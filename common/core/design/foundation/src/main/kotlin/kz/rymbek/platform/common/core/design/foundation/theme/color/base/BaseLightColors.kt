@@ -2,7 +2,7 @@ package kz.rymbek.platform.common.core.design.foundation.theme.color.base
 
 import androidx.compose.ui.graphics.Color
 
-internal val successLight = Color(0xFF23B659)
+internal val successLight = Color(0xFF0B6B2B)
 internal val onSuccessLight = Color(0xFFFFFFFF)
 internal val successContainerLight = Color(0xFF77FF61)
 internal val onSuccessContainerLight = Color(0xFF002200)

@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.Shape
 @Composable
 fun AppCard(
     modifier: Modifier = Modifier,
-    shape: Shape = CardDefaults.shape,
+    shape: Shape = MaterialTheme.shapes.extraSmall,
     colors: CardColors = CardDefaults.cardColors(),
     elevation: CardElevation = CardDefaults.cardElevation(),
     border: BorderStroke? = null,

@@ -46,6 +46,10 @@ fun <T> ResultFlow<T>.getOrElse(defaultValue: T): T = when (this) {
     else -> defaultValue
 }
 
+/** Текст ошибки для экрана: у самого исключения его может не быть. */
+val ResultFlow<*>.errorMessage: String?
+    get() = (this as? Error)?.let { it.exception.message ?: "Ошибка" }
+
 /* ---- Status combinators ---- */
 
 /**
@@ -119,7 +123,7 @@ inline fun <T, R> ResultFlow<T>.mapResult(transform: (T) -> R): ResultFlow<R> = 
  * Выполнить action при каждом Success (возврат неизменённого ResultFlow).
  */
 fun <Model> Flow<ResultFlow<Model>>.onSuccess(
-    action: suspend (Model) -> Unit
+    action: suspend (Model) -> Unit,
 ): Flow<ResultFlow<Model>> = map { result ->
     if (result is Success) {
         action(result.data)
@@ -132,7 +136,7 @@ fun <Model> Flow<ResultFlow<Model>>.onSuccess(
  * Empty/Initial/Loading/Error передаются дальше без изменений.
  */
 fun <Model> Flow<ResultFlow<Model>>.onSuccessUnit(
-    action: suspend (Model) -> Unit
+    action: suspend (Model) -> Unit,
 ): Flow<ResultFlow<Unit>> = map { result ->
     when (result) {
         is Success -> {
@@ -155,7 +159,7 @@ fun <Model> Flow<ResultFlow<Model>>.onSuccessUnit(
  * Остальные состояния пробрасываются без изменений.
  */
 fun <T, R> Flow<ResultFlow<T>>.mapFlow(
-    transform: suspend (T) -> R
+    transform: suspend (T) -> R,
 ): Flow<ResultFlow<R>> = map { result ->
     when (result) {
         is Success -> Success(transform(result.data))
@@ -183,7 +187,7 @@ inline fun <T> ResultFlow<T>.onLoading(block: () -> Unit): ResultFlow<T> {
 
 inline fun <T> ResultFlow<T>.onMessage(
     successMessage: String? = null,
-    onMessage: (String) -> Unit
+    onMessage: (String) -> Unit,
 ): ResultFlow<T> {
     when (this) {
         is Success -> {
@@ -211,7 +215,7 @@ inline fun <T> ResultFlow<T>.onMessage(
  * - catch -> Error
  */
 fun <Model> Flow<Model?>.asResult(
-    emptyOnNull: Boolean = true
+    emptyOnNull: Boolean = true,
 ): Flow<ResultFlow<Model>> {
     return this
         .map<Model?, ResultFlow<Model>> { data ->

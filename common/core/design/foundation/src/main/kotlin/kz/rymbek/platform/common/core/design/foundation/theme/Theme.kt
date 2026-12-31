@@ -45,7 +45,6 @@ import java.util.Locale
 fun AppTheme(
     modeConfig: ModeConfig = ModeConfig.FOLLOW_SYSTEM,
     appThemeBrand: AppThemeBrand = AppThemeBrand.DEFAULT,
-    isDynamicColor: Boolean = false, // Dynamic color is available on Android 12+
     locale: Locale = DEFAULT_LOCALE,
     content: @Composable () -> Unit,
 ) {
@@ -72,7 +71,9 @@ fun AppTheme(
     )
 
     val tintTheme = when {
-        isDynamicColor && supportsDynamicTheming() -> TintTheme(colorScheme.primary)
+        appThemeBrand == AppThemeBrand.DYNAMIC && supportsDynamicTheming() ->
+            TintTheme(colorScheme.primary)
+
         else -> TintTheme()
     }
 

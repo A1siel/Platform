@@ -97,7 +97,7 @@ fun AppCollapsingToolbarLazy(
     maxHeightFraction: Float = CollapsingToolbarDefaults.MAX_HEIGHT_FRACTION,
     parallaxFraction: Float = CollapsingToolbarDefaults.PARALLAX_FRACTION,
     lazyState: LazyListState = rememberLazyListState(),
-    content: LazyListScope.() -> Unit
+    content: LazyListScope.() -> Unit,
 ) {
     require(aspectRatio.isFinite() && aspectRatio > 0f) { "aspectRatio must be positive: $aspectRatio" }
     require(maxHeightFraction > 0f && maxHeightFraction <= 1f) {
@@ -115,32 +115,31 @@ fun AppCollapsingToolbarLazy(
             state = lazyState,
             contentPadding = PaddingValues(0.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp),
-            content = {
-                item(key = HEADER_KEY, contentType = HEADER_KEY) {
-                    CollapsingHeader(
-                        imageModel = imageModel,
-                        height = headerHeight,
-                        parallaxFraction = parallaxFraction,
-                        state = state
-                    )
-                }
-
-                if (isLoading) {
-                    item(key = LOADING_KEY, contentType = LOADING_KEY) {
-                        AppLinearProgressIndicator(Modifier.fillMaxWidth())
-                    }
-                }
-
-                content()
+        ) {
+            item(key = HEADER_KEY, contentType = HEADER_KEY) {
+                CollapsingHeader(
+                    imageModel = imageModel,
+                    height = headerHeight,
+                    parallaxFraction = parallaxFraction,
+                    state = state,
+                )
             }
-        )
+
+            if (isLoading) {
+                item(key = LOADING_KEY, contentType = LOADING_KEY) {
+                    AppLinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+            }
+
+            content()
+        }
 
         // Рисуется после списка, значит лежит поверх него.
         CollapsingToolbar(
             title = title,
             state = state,
             onNavigateBack = onNavigateBack,
-            actions = actions
+            actions = actions,
         )
     }
 }
@@ -150,7 +149,7 @@ private fun CollapsingHeader(
     imageModel: Any?,
     height: Dp,
     parallaxFraction: Float,
-    state: HeaderCollapseState
+    state: HeaderCollapseState,
 ) {
     AppBox(
         // clipToBounds: сдвинутый параллаксом постер не должен выходить за границы шапки
@@ -159,26 +158,25 @@ private fun CollapsingHeader(
             .fillMaxWidth()
             .height(height)
             .clipToBounds(),
-        content = {
-            AppAsyncImage(
-                model = imageModel,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        // Состояние читается здесь, в фазе отрисовки, а не в композиции.
-                        alpha = 1f - state.fraction
-                        // Шапка уезжает вверх вместе со списком на scrolledPx. Сдвигаем постер обратно
-                        // на долю этого пути, чтобы он двигался медленнее: это и есть параллакс.
-                        // Берём реальный сдвиг в пикселях, а не fraction: у fraction свой диапазон.
-                        translationY = state.scrolledPx * (1f - parallaxFraction)
-                    },
-                // Fit (дефолт Coil) оставляет пустые поля по бокам, если пропорции картинки
-                // и шапки не совпадают. Crop заполняет шапку целиком, TopCenter не режет верх постера.
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.TopCenter
-            )
-        }
-    )
+    ) {
+        AppAsyncImage(
+            model = imageModel,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    // Состояние читается здесь, в фазе отрисовки, а не в композиции.
+                    alpha = 1f - state.fraction
+                    // Шапка уезжает вверх вместе со списком на scrolledPx. Сдвигаем постер обратно
+                    // на долю этого пути, чтобы он двигался медленнее: это и есть параллакс.
+                    // Берём реальный сдвиг в пикселях, а не fraction: у fraction свой диапазон.
+                    translationY = state.scrolledPx * (1f - parallaxFraction)
+                },
+            // Fit (дефолт Coil) оставляет пустые поля по бокам, если пропорции картинки
+            // и шапки не совпадают. Crop заполняет шапку целиком, TopCenter не режет верх постера.
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+        )
+    }
 }
 
 @Composable
@@ -186,7 +184,7 @@ private fun CollapsingToolbar(
     title: String,
     state: HeaderCollapseState,
     onNavigateBack: () -> Unit,
-    actions: @Composable RowScope.() -> Unit
+    actions: @Composable RowScope.() -> Unit,
 ) {
     val surface = MaterialTheme.colorScheme.surface
     val onSurface = MaterialTheme.colorScheme.onSurface
@@ -194,12 +192,12 @@ private fun CollapsingToolbar(
     // Одна анимированная величина на фон и заголовок. Читается в draw/layer-фазе, без рекомпозиции.
     val collapseAlpha by animateFloatAsState(
         targetValue = if (state.isCollapsed) 1f else 0f,
-        label = "CollapsingToolbarAlpha"
+        label = "CollapsingToolbarAlpha",
     )
     // Оба цвета непрозрачные, поэтому переход между ними не проходит через тёмные оттенки.
     val contentColor by animateColorAsState(
         targetValue = if (state.isPosterFaded) onSurface else Color.White,
-        label = "CollapsingToolbarContentColor"
+        label = "CollapsingToolbarContentColor",
     )
     val scrim = remember {
         Brush.verticalGradient(listOf(Color.Black.copy(alpha = SCRIM_ALPHA), Color.Transparent))
@@ -215,10 +213,9 @@ private fun CollapsingToolbar(
                 drawRect(color = surface, alpha = collapseAlpha)
             },
         title = {
-            AppBox(
-                modifier = Modifier.graphicsLayer { alpha = collapseAlpha },
-                content = { TopAppBarTitle(title) }
-            )
+            AppBox(modifier = Modifier.graphicsLayer { alpha = collapseAlpha }) {
+                TopAppBarTitle(title)
+            }
         },
         navigationIcon = { TopAppBarNavigationIcon(onNavigateBack) },
         actions = actions,
@@ -227,8 +224,8 @@ private fun CollapsingToolbar(
             scrolledContainerColor = Color.Transparent,
             navigationIconContentColor = contentColor,
             titleContentColor = contentColor,
-            actionIconContentColor = contentColor
-        )
+            actionIconContentColor = contentColor,
+        ),
     )
 }
 

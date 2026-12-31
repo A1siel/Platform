@@ -25,27 +25,26 @@ fun AppTabsWithPager(
 
     AppColumn(
         modifier = modifier.fillMaxSize(),
-        content = {
-            tabRow(
-                pagerState.currentPage.coerceIn(
-                    minimumValue = 0,
-                    maximumValue = pageCount - 1,
-                )
-            ) { index ->
-                coroutineScope.launch {
-                    if (index in 0 until pagerState.pageCount) {
-                        pagerState.animateScrollToPage(index)
-                    }
+    ) {
+        tabRow(
+            pagerState.currentPage.coerceIn(
+                minimumValue = 0,
+                maximumValue = pageCount - 1,
+            ),
+        ) { index ->
+            coroutineScope.launch {
+                if (index in 0 until pagerState.pageCount) {
+                    pagerState.animateScrollToPage(index)
                 }
             }
+        }
 
-            AppHorizontalPager(
-                state = pagerState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                pageContent = { page -> pageContent(page) },
-            )
-        },
-    )
+        AppHorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            pageContent = { page -> pageContent(page) },
+        )
+    }
 }

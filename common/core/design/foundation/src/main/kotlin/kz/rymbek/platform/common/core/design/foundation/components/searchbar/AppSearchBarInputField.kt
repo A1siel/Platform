@@ -56,6 +56,6 @@ fun AppSearchBarInputField(
         scrollState = scrollState,
         shape = shape,
         colors = colors,
-        interactionSource = interactionSource
+        interactionSource = interactionSource,
     )
 }

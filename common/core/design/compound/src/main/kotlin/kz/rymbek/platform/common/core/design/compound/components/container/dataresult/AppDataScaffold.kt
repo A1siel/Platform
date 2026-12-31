@@ -50,27 +50,26 @@ fun <T> AppDataScaffold(
         floatingActionButton = floatingActionButton,
         floatingActionButtonPosition = floatingActionButtonPosition,
         snackbarHost = { AppSnackbarHost(appSnackbarState.snackbarHostState) },
-        content = { paddingValues ->
-            DataResultHandler(
-                result = result,
-                loading = { },
-                error = { exception ->
-                    HandleError(
-                        exception = exception,
-                        appSnackbarState = appSnackbarState,
-                    )
-                },
-                success = { data -> content(paddingValues, data) }
-            )
-        }
-    )
+    ) { paddingValues ->
+        DataResultHandler(
+            result = result,
+            loading = { },
+            error = { exception ->
+                HandleError(
+                    exception = exception,
+                    appSnackbarState = appSnackbarState,
+                )
+            },
+            success = { data -> content(paddingValues, data) },
+        )
+    }
 }
 
 @Composable
 private fun HandleError(
     exception: Throwable,
     appSnackbarState: AppSnackbarState,
-    onActionClick: () -> Unit = {}
+    onActionClick: () -> Unit = {},
 ) {
     val message = exception.message
     var shown by rememberSaveable(message) { mutableStateOf(false) }
@@ -81,7 +80,7 @@ private fun HandleError(
             appSnackbarState.showSnackbar(
                 message = "Ошибка: $message",
                 actionLabel = "Скрыть",
-                onActionClick = onActionClick
+                onActionClick = onActionClick,
             )
         }
     }

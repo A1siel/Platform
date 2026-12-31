@@ -8,10 +8,10 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 @Composable
 fun TextFieldPlaceholder(
     placeholder: String,
-    style: TextStyle = MaterialTheme.typography.bodyMedium
+    style: TextStyle = MaterialTheme.typography.bodyMedium,
 ) {
     AppText(
         text = placeholder,
-        style = style
+        style = style,
     )
 }

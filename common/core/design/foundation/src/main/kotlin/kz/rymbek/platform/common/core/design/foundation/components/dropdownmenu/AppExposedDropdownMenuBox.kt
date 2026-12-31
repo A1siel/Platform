@@ -13,8 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.large.LargeDropDownMenuDialog
-import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.small.SmallDropDownMenu
+import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.LargeDropdownMenuDialog
+import kz.rymbek.platform.common.core.design.foundation.components.dropdownmenu.base.SmallDropdownMenu
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.TextFieldLabel
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.base.validationSupportingText
 import kz.rymbek.platform.common.core.design.foundation.components.textfield.outlined.AppOutlinedTextField
@@ -130,7 +130,7 @@ fun <T : Any, KEY : Any> AppExposedDropdownMenuBox(
         )
 
         if (items.size < SEARCH_MIN_ITEMS) {
-            SmallDropDownMenu(
+            SmallDropdownMenu(
                 expanded = expanded,
                 items = items,
                 selectedItem = selectedItem,
@@ -142,7 +142,7 @@ fun <T : Any, KEY : Any> AppExposedDropdownMenuBox(
                 emptyLabel = emptyLabel,
             )
         } else if (expanded) {
-            LargeDropDownMenuDialog(
+            LargeDropdownMenuDialog(
                 items = items,
                 selectedItem = selectedItem,
                 itemLabel = itemLabel,

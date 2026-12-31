@@ -69,13 +69,12 @@ private fun AppIconToggleButtonPreview(
     AppIconToggleButton(
         checked = checked,
         onCheckedChange = {},
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }
 
 @ComponentPreviews
@@ -88,11 +87,10 @@ private fun AppIconToggleButtonShapesPreview(
         checked = checked,
         onCheckedChange = {},
         shapes = IconButtonDefaults.toggleableShapes(),
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

@@ -12,10 +12,18 @@ import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onSucce
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onSuccessContainerLight
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onSuccessDark
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onSuccessLight
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onWarningContainerDark
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onWarningContainerLight
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onWarningDark
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.onWarningLight
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.successContainerDark
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.successContainerLight
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.successDark
 import kz.rymbek.platform.common.core.design.foundation.theme.color.base.successLight
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.warningContainerDark
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.warningContainerLight
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.warningDark
+import kz.rymbek.platform.common.core.design.foundation.theme.color.base.warningLight
 
 internal object CustomColorScheme {
     val darkScheme: ColorCustomData = ColorCustomData(
@@ -23,6 +31,11 @@ internal object CustomColorScheme {
         onSuccess = onSuccessDark,
         successContainer = successContainerDark,
         onSuccessContainer = onSuccessContainerDark,
+
+        warning = warningDark,
+        onWarning = onWarningDark,
+        warningContainer = warningContainerDark,
+        onWarningContainer = onWarningContainerDark,
 
         neutral = neutralDark,
         onNeutral = onNeutralDark,
@@ -34,6 +47,11 @@ internal object CustomColorScheme {
         onSuccess = onSuccessLight,
         successContainer = successContainerLight,
         onSuccessContainer = onSuccessContainerLight,
+
+        warning = warningLight,
+        onWarning = onWarningLight,
+        warningContainer = warningContainerLight,
+        onWarningContainer = onWarningContainerLight,
 
         neutral = neutralLight,
         onNeutral = onNeutralLight,

@@ -1,7 +1,7 @@
 package kz.rymbek.platform.common.feature.settings.theme.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
@@ -9,10 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,16 +23,15 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import kotlinx.coroutines.launch
-import kz.rymbek.platform.common.base.feature.architecture.IEvent
 import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
-import kz.rymbek.platform.common.business.model.ui.models.AppData
 import kz.rymbek.platform.common.core.design.foundation.components.card.AppCard
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppColumn
@@ -40,7 +39,12 @@ import kz.rymbek.platform.common.core.design.foundation.components.icon.AppIcon
 import kz.rymbek.platform.common.core.design.foundation.components.list.lazy.row.AppLazyRow
 import kz.rymbek.platform.common.core.design.foundation.components.segmentedbutton.AppSingleChoiceSegmentedButtonRow
 import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformAspectRatio
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformBorders
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformElevations
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformItemWidth
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformPaddings
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformSpacing
 import kz.rymbek.platform.common.core.design.foundation.icons.PlatformIcons
 import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
 import kz.rymbek.platform.common.feature.settings.theme.viewmodel.event.SettingsThemeEvent
@@ -50,7 +54,7 @@ import kz.rymbek.platform.common.feature.settings.theme.viewmodel.state.Settings
 internal fun SettingsThemeContent(
     scaffoldPadding: PaddingValues,
     uiState: SettingsThemeUiState,
-    onEvent: (IEvent) -> Unit,
+    onEvent: (SettingsThemeEvent) -> Unit,
 ) {
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
@@ -58,240 +62,202 @@ internal fun SettingsThemeContent(
     AppColumn(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .padding(scaffoldPadding)
             .padding(vertical = PlatformPaddings.default),
-        // .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(PlatformPaddings.default),
-        content = {
-            AppText(
-                modifier = Modifier
-                    .padding(
-                        horizontal = PlatformPaddings.default,
-                    ),
-                text = "Тема",
-                style = MaterialTheme.typography.titleMedium,
-            )
-            // ThemeItem()
-
-            AppSingleChoiceSegmentedButtonRow(
-                modifier = Modifier
-                    .padding(
-                        horizontal = PlatformPaddings.default,
-                    ),
-                items = ModeConfig.entries,
-                selectedIndex = uiState.appData.modeConfig.ordinal,
-                onItemSelected = { item ->
-                    onEvent(SettingsThemeEvent.Action.UpdateModeConfig(modeConfig = item))
-                },
-                label = {
-                    AppText(
-                        text = it.label,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                },
-            )
-
-            AppLazyRow(
-                state = listState,
-                horizontalArrangement = Arrangement.spacedBy(PlatformPaddings.default),
-                contentPadding = PaddingValues(horizontal = PlatformPaddings.default),
-                content = {
-                    itemsIndexed(
-                        items = uiState.themes,
-                        key = { index, item -> item.title },
-                        itemContent = { index, item ->
-                            ThemePreviewCard(
-                                appThemeBrand = item,
-                                modeConfig = uiState.appData.modeConfig,
-                                isSelected = uiState.appData.appThemeBrand == item,
-                                onClick = {
-                                    onEvent(SettingsThemeEvent.Action.UpdateThemeBrand(appThemeBrand = item))
-
-                                    coroutineScope.launch {
-                                        listState.animateScrollToItem(index)
-                                    }
-                                },
-                            )
-                        },
-                    )
-                },
-            )
-        },
-    )
+    ) {
+        AppText(
+            text = "Тема",
+            modifier = Modifier.padding(horizontal = PlatformPaddings.default),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        AppSingleChoiceSegmentedButtonRow(
+            items = ModeConfig.entries,
+            selectedIndex = uiState.appData.modeConfig.ordinal,
+            onItemSelected = { onEvent(SettingsThemeEvent.ModeConfigSelected(it)) },
+            label = { modeConfig ->
+                AppText(
+                    text = modeConfig.label,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            },
+            modifier = Modifier.padding(horizontal = PlatformPaddings.default),
+        )
+        AppLazyRow(
+            state = listState,
+            contentPadding = PaddingValues(horizontal = PlatformPaddings.default),
+        ) {
+            itemsIndexed(
+                items = uiState.themes,
+                key = { _, appThemeBrand -> appThemeBrand.name },
+            ) { index, appThemeBrand ->
+                ThemeItem(
+                    appThemeBrand = appThemeBrand,
+                    modeConfig = uiState.appData.modeConfig,
+                    isSelected = appThemeBrand == uiState.appData.appThemeBrand,
+                    onClick = {
+                        onEvent(SettingsThemeEvent.ThemeBrandSelected(appThemeBrand))
+                        coroutineScope.launch { listState.animateScrollToItem(index) }
+                    },
+                )
+            }
+        }
+    }
 }
 
+/** Экран в миниатюре, нарисованный цветами самой темы. */
 @Composable
-fun ThemePreviewCard(
+private fun ThemeItem(
     appThemeBrand: AppThemeBrand,
+    modeConfig: ModeConfig,
     isSelected: Boolean,
     onClick: () -> Unit,
-    modeConfig: ModeConfig,
 ) {
-    val windowWidthDp = with(LocalDensity.current) {
-        LocalWindowInfo.current.containerSize.width.toDp()
-    }
-
     AppTheme(
-        appThemeBrand = appThemeBrand,
         modeConfig = modeConfig,
-        content = {
-            AppColumn(
-                modifier = Modifier.wrapContentSize(),
-                verticalArrangement = Arrangement.SpaceBetween,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                content = {
-                    AppCard(
-                        modifier = Modifier
-                            .width(windowWidthDp / 2.5F)
-                            .aspectRatio(9f / 16f)
-                            .border(
-                                width = if (isSelected) 4.dp else 0.dp,
-                                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                shape = RoundedCornerShape(12.dp),
-                            ),
-                        onClick = onClick,
-                        shape = RoundedCornerShape(12.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                        content = {
-                            AppBox(
-                                modifier = Modifier.fillMaxSize(),
-                            ) {
-                                val primary = MaterialTheme.colorScheme.primary
-                                val secondary = MaterialTheme.colorScheme.secondary
-                                val tertiary = MaterialTheme.colorScheme.tertiary
-                                val surfaceVariant = MaterialTheme.colorScheme.surfaceVariant
-                                val surfaceContainer = MaterialTheme.colorScheme.surfaceContainer
-                                val inversePrimary = MaterialTheme.colorScheme.inversePrimary
-
-                                Canvas(modifier = Modifier.matchParentSize()) {
-                                    val width = size.width
-                                    val height = size.height
-
-                                    val cardHeight = height * 0.2f
-                                    val cornerRadius = 12.dp.toPx()
-                                    val squareSize = height * 0.07f // Размер квадрата
-
-                                    // Карточки списка
-                                    repeat(4) { i ->
-                                        val topOffset = height * 0.03f * (i + 1) + cardHeight * i
-
-                                        drawRoundRect(
-                                            color = surfaceVariant,
-                                            topLeft = Offset(width * 0.1f, topOffset),
-                                            size = Size(width * 0.8f, cardHeight),
-                                            cornerRadius = CornerRadius(cornerRadius),
-                                        )
-
-                                        // Элементы внутри только во 2-й карточке (индекс 1)
-                                        if (i == 1) {
-                                            // Квадрат (inversePrimary)
-                                            drawRoundRect(
-                                                color = inversePrimary,
-                                                topLeft = Offset(
-                                                    width * 0.12f,
-                                                    topOffset + cardHeight * 0.15f,
-                                                ),
-                                                size = Size(squareSize, squareSize * 1.8F),
-                                                cornerRadius = CornerRadius(4.dp.toPx()),
-                                            )
-
-                                            // Два прямоугольника
-                                            val contentStartX =
-                                                width * 0.12f + squareSize + width * 0.02f
-                                            val contentWidth = width * 0.6f
-                                            val rectCornerRadius = CornerRadius(6.dp.toPx())
-
-                                            drawRoundRect(
-                                                color = tertiary,
-                                                topLeft = Offset(
-                                                    contentStartX,
-                                                    topOffset + cardHeight * 0.15f,
-                                                ),
-                                                size = Size(contentWidth, cardHeight * 0.25f),
-                                                cornerRadius = rectCornerRadius,
-                                            )
-
-                                            drawRoundRect(
-                                                color = secondary,
-                                                topLeft = Offset(
-                                                    contentStartX,
-                                                    topOffset + cardHeight * 0.55f,
-                                                ),
-                                                size = Size(contentWidth, cardHeight * 0.25f),
-                                                cornerRadius = rectCornerRadius,
-                                            )
-                                        }
-                                    }
-
-                                    // BottomBar
-                                    drawRect(
-                                        color = surfaceContainer,
-                                        topLeft = Offset(0f, height * 0.85f),
-                                        size = Size(width, height * 0.15f),
-                                    )
-
-                                    // Bottom Bar элементы (квадраты с закруглёнными углами)
-                                    val iconSize = height * 0.06f
-                                    repeat(3) { i ->
-                                        drawRoundRect(
-                                            color = primary,
-                                            topLeft = Offset(
-                                                width * (0.15f + i * 0.3f),
-                                                height * 0.89f,
-                                            ),
-                                            size = Size(iconSize, iconSize),
-                                            cornerRadius = CornerRadius(4.dp.toPx()),
-                                        )
-                                    }
-
-                                    // FAB (квадрат с закруглёнными углами)
-                                    drawRoundRect(
-                                        color = primary,
-                                        topLeft = Offset(width * 0.75f, height * 0.72f),
-                                        size = Size(48F, 48F),
-                                        cornerRadius = CornerRadius(4.dp.toPx()),
-                                    )
-                                }
-
-                                // Галочка, если элемент выбран
-                                if (isSelected) {
-                                    AppIcon(
-                                        modifier = Modifier
-                                            .align(Alignment.TopEnd)
-                                            .padding(6.dp),
-                                        imageVector = PlatformIcons.FilledCheckCircle,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                            }
-                        },
+        appThemeBrand = appThemeBrand,
+    ) {
+        AppColumn(
+            verticalArrangement = Arrangement.spacedBy(PlatformPaddings.element),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            AppCard(
+                onClick = onClick,
+                modifier = Modifier
+                    .width(PlatformItemWidth.narrow)
+                    .aspectRatio(PlatformAspectRatio.PORTRAIT_STORY)
+                    .semantics {
+                        contentDescription = appThemeBrand.title
+                        selected = isSelected
+                    },
+                shape = MaterialTheme.shapes.medium,
+                elevation = CardDefaults.cardElevation(PlatformElevations.default),
+                border = if (isSelected) {
+                    BorderStroke(
+                        width = PlatformBorders.thick,
+                        color = MaterialTheme.colorScheme.primary,
                     )
-
-                    AppText(
-                        modifier = Modifier.padding(top = 4.dp),
-                        text = appThemeBrand.title,
-                        style = MaterialTheme.typography.titleSmall,
-                        textAlign = TextAlign.Center,
-                    )
+                } else {
+                    null
                 },
+            ) {
+                AppBox {
+                    ThemePreview()
+                    if (isSelected) {
+                        AppIcon(
+                            imageVector = PlatformIcons.FilledCheckCircle,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(PlatformPaddings.default),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
+            AppText(
+                text = appThemeBrand.title,
+                style = MaterialTheme.typography.titleSmall,
             )
-        },
+        }
+    }
+}
+
+/** Четыре карточки списка, вторая с картинкой и двумя строками, нижняя панель и кнопка. */
+@Composable
+private fun ThemePreview() {
+    val colorScheme = MaterialTheme.colorScheme
+
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        repeat(4) { index ->
+            drawBlock(
+                color = colorScheme.surfaceVariant,
+                left = 0.1f,
+                top = 0.03f + 0.23f * index,
+                width = 0.8f,
+                height = 0.2f,
+                cornerRadius = PlatformSpacing.space_3x,
+            )
+        }
+        drawBlock(
+            color = colorScheme.inversePrimary,
+            left = 0.12f,
+            top = 0.29f,
+            width = 0.12f,
+            height = 0.126f,
+        )
+        drawBlock(
+            color = colorScheme.tertiary,
+            left = 0.26f,
+            top = 0.29f,
+            width = 0.6f,
+            height = 0.05f,
+        )
+        drawBlock(
+            color = colorScheme.secondary,
+            left = 0.26f,
+            top = 0.37f,
+            width = 0.6f,
+            height = 0.05f,
+        )
+        drawBlock(
+            color = colorScheme.surfaceContainer,
+            left = 0f,
+            top = 0.85f,
+            width = 1f,
+            height = 0.15f,
+            cornerRadius = PlatformSpacing.space_0,
+        )
+        repeat(3) { index ->
+            drawBlock(
+                color = colorScheme.primary,
+                left = 0.15f + 0.3f * index,
+                top = 0.89f,
+                width = 0.107f,
+                height = 0.06f,
+            )
+        }
+        drawBlock(
+            color = colorScheme.primary,
+            left = 0.75f,
+            top = 0.72f,
+            width = 0.107f,
+            height = 0.06f,
+        )
+    }
+}
+
+/** Место и размер заданы долями от размера рисунка. */
+private fun DrawScope.drawBlock(
+    color: Color,
+    left: Float,
+    top: Float,
+    width: Float,
+    height: Float,
+    cornerRadius: Dp = PlatformPaddings.element,
+) {
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(
+            x = size.width * left,
+            y = size.height * top,
+        ),
+        size = Size(
+            width = size.width * width,
+            height = size.height * height,
+        ),
+        cornerRadius = CornerRadius(cornerRadius.toPx()),
     )
 }
 
 @Preview(showBackground = true)
 @Composable
-fun PreviewSettingsThemeContent() {
+private fun SettingsThemeContentPreview() {
     AppTheme {
         SettingsThemeContent(
             scaffoldPadding = PaddingValues(),
-            uiState = SettingsThemeUiState(
-                appData = AppData(
-                    modeConfig = ModeConfig.FOLLOW_SYSTEM,
-                    appThemeBrand = AppThemeBrand.DEFAULT,
-                ),
-                themes = AppThemeBrand.entries,
-            ),
+            uiState = SettingsThemeUiState(),
             onEvent = {},
         )
     }

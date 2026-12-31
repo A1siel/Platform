@@ -18,4 +18,3 @@ import kz.rymbek.platform.common.core.design.foundation.preview.wrapper.AppScree
     wrapper = AppScreenPreviewWrapper::class,
 )
 annotation class ScreenPreviews
-

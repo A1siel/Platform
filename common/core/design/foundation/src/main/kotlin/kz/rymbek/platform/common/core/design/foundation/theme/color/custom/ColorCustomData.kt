@@ -14,6 +14,11 @@ data class ColorCustomData(
     val successContainer: Color = Color.Unspecified,
     val onSuccessContainer: Color = Color.Unspecified,
 
+    val warning: Color = Color.Unspecified,
+    val onWarning: Color = Color.Unspecified,
+    val warningContainer: Color = Color.Unspecified,
+    val onWarningContainer: Color = Color.Unspecified,
+
     val neutral: Color = Color.Unspecified,
     val onNeutral: Color = Color.Unspecified,
     val neutralContainer: Color = Color.Unspecified,

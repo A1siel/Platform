@@ -9,5 +9,5 @@ fun rememberCarouselStateCustom(
     itemCount: Int,
 ) = rememberCarouselState(
     initialItem = initialItem,
-    itemCount = { itemCount }
+    itemCount = { itemCount },
 )

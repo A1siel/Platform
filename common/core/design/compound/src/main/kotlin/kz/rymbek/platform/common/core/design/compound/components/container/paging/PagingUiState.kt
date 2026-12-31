@@ -22,7 +22,7 @@ fun <T : Any> LazyPagingItems<T>.toPagingUiState(): PagingUiState {
     return PagingUiState(
         isRefreshing = refresh is LoadState.Loading && !empty,
         isInitialLoading = refresh is LoadState.Loading && empty,
-        isEmpty = refresh is LoadState.NotLoading && empty,
+        isEmpty = refresh !is LoadState.Loading && empty,
         refreshError = (refresh as? LoadState.Error)?.error,
         appendError = (append as? LoadState.Error)?.error,
         isAppendLoading = append is LoadState.Loading,

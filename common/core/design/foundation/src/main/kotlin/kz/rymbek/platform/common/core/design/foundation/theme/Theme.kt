@@ -104,7 +104,8 @@ private fun getThemeColorScheme(
     appThemeBrand: AppThemeBrand,
     isDarkTheme: Boolean,
 ): ColorScheme {
-    val colorScheme = if (appThemeBrand == AppThemeBrand.DYNAMIC) {
+    // До Android 12 системной палитры нет, и Material вместо неё отдаёт сплошной чёрный цвет.
+    val colorScheme = if (appThemeBrand == AppThemeBrand.DYNAMIC && supportsDynamicTheming()) {
         DynamicColorScheme(LocalContext.current)
     } else {
         colorSchemes.getOrDefault(appThemeBrand, DefaultColorScheme)

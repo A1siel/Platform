@@ -209,7 +209,7 @@ data class StreetUi(
 
 - Компоненты `App*` (`core:design`). Обёртка нужна каждому компоненту Compose: те же слоты и параметры, готовый вариант отдельной перегрузкой. Недостающую добавить, неиспользуемую не удалять.
 - Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48. Остальное: `PlatformIconSize`, `PlatformImageSize`, `PlatformItemWidth`, `PlatformBorders`, `PlatformAlpha`, `PlatformAspectRatio`.
-- Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme`. Чисел `dp`, `sp` и своих цветов в экранах нет.
+- Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme` и `colorSchemeCustom`. Чисел `dp`, `sp` и своих цветов в экранах нет.
 - Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`. Два поля в строке: `AppRow(verticalAlignment = Alignment.Top)`.
 - Дата в модели: момент `Instant`, день `LocalDate`. Текст в `XContent` делают `toDateText()` и `toDateTimeText()`.
 - Каркас собираем в `XScreen` из мелких компонентов. Общих экранов с шапкой и кнопками не делаем.
@@ -220,7 +220,8 @@ data class StreetUi(
 | камера | `rememberCameraLauncher` (`core:activity`) |
 | разрешения | `rememberPermissions` (`core:permission`) |
 | сейчас, пояс | `DateUtils` (`core:date`) |
-| выбор даты | `AppDatePickerDialog` |
+| форма, ошибка в строке списка | `FormCard`, `validationSupportingContent` |
+| выбор даты | `DateItem`, `AppDatePickerDialog` |
 | snackbar | `rememberAppSnackbarState`, `AppSnackbarHost` |
 | изменить список в состоянии | `addItem`, `editItem`, `deleteItem`, `toggle` (`base:feature`) |
 
@@ -264,7 +265,6 @@ AppCard(
 | `UpdateField { copy(…) }` для выбора и переключателей | событие с данными, например `CategorySelected(id)`, и `reduceModel` |
 | `validation(…) { }` | `validateModel { model -> }` |
 | `cachedInVm { reduce { … } }` | `cachedIn(viewModelScope)` до `reduce` |
-| `AppOutlinedTextFieldValidation` | `AppOutlinedTextField` и `validationSupportingText` |
 | toast во ViewModel | эффект `ShowMessage` |
 
 ## Отклонено
@@ -293,7 +293,7 @@ Konform:
 
 ## Перед сдачей
 
-1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|AppOutlinedTextFieldValidation|launchIn|\.dp|content = \{|\dF\b|: PaddingValues ->|\(\w+ = .*, \w+ =`.
+1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|launchIn|\.dp|content = \{|\dF\b|: PaddingValues ->|\(\w+ = .*, \w+ =`.
 2. Собираются модуль и приложение, в которое он входит.
 3. Все события, переходы, сообщения и тексты ошибок старого экрана на месте. Каждое отличие названо владельцу.
 4. HANDOFF проекта поправлен.

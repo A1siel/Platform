@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.KeyboardDoubleArrowUp
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Search
@@ -33,6 +34,7 @@ object PlatformIcons {
 
     val FilledSettings = Icons.Filled.Settings
     val OutlinedSettings = Icons.Outlined.Settings
+    val OutlinedCalendarMonth = Icons.Outlined.CalendarMonth
 
     val FilledCheck = Icons.Filled.Check
 

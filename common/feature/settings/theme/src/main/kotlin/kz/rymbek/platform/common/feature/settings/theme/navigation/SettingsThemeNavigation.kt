@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 import kz.rymbek.platform.common.base.navigation.Navigator
 import kz.rymbek.platform.common.feature.settings.theme.ui.SettingsThemeRoute
+import org.koin.androidx.compose.koinViewModel
 
 @Serializable
 object SettingsThemeKey : NavKey
@@ -13,12 +14,11 @@ fun Navigator.navigateToSettingsTheme() {
     navigate(SettingsThemeKey)
 }
 
-fun EntryProviderScope<NavKey>.settingsThemeScreen(
-    onNavigateBack: () -> Unit,
-) {
+fun EntryProviderScope<NavKey>.settingsThemeScreen(onNavigateBack: () -> Unit) {
     entry<SettingsThemeKey> {
         SettingsThemeRoute(
             onNavigateBack = onNavigateBack,
+            viewModel = koinViewModel(),
         )
     }
 }

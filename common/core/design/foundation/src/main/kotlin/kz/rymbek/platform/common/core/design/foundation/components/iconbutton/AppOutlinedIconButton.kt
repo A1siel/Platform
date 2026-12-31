@@ -70,13 +70,12 @@ private fun AppOutlinedIconButtonPreview(
     AppOutlinedIconButton(
         onClick = {},
         enabled = enabled,
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }
 
 @ComponentPreviews
@@ -85,11 +84,10 @@ private fun AppOutlinedIconButtonShapesPreview() {
     AppOutlinedIconButton(
         onClick = {},
         shapes = IconButtonDefaults.shapes(),
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

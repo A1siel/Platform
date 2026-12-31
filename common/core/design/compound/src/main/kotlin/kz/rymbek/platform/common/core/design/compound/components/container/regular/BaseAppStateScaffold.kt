@@ -47,42 +47,32 @@ internal fun <T> BaseAppStateScaffold(
                     result = remote,
                     loading = {
                         AppLinearProgressIndicator(
-                            Modifier.fillMaxWidth()
+                            Modifier.fillMaxWidth(),
                         )
                     },
                 )
             }
         },
         bottomBar = bottomBar,
+        snackbarHost = { AppSnackbarHost(hostState = appSnackbarState.snackbarHostState) },
+        floatingActionButton = floatingActionButton,
+        floatingActionButtonPosition = floatingActionButtonPosition,
         containerColor = containerColor,
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
-        floatingActionButton = floatingActionButton,
-        floatingActionButtonPosition = floatingActionButtonPosition,
-        content = { paddingValues ->
-            ResultFlowHandler(
-                result = local,
-                error = { exception ->
-                    HandleError(
-                        exception = exception,
-                        appSnackbarState = appSnackbarState,
-                        onActionClick = onSnackbarClick
-                    )
-                },
-                success = { data ->
-                    content(
-                        paddingValues,
-                        data
-                    )
-                }
-            )
-        },
-        snackbarHost = {
-            AppSnackbarHost(
-                hostState = appSnackbarState.snackbarHostState,
-            )
-        }
-    )
+    ) { paddingValues ->
+        ResultFlowHandler(
+            result = local,
+            error = { exception ->
+                HandleError(
+                    exception = exception,
+                    appSnackbarState = appSnackbarState,
+                    onActionClick = onSnackbarClick,
+                )
+            },
+            success = { data -> content(paddingValues, data) },
+        )
+    }
 }
 
 @Composable
@@ -92,7 +82,7 @@ fun <T> ResultFlowHandler(
     error: @Composable (Throwable) -> Unit = {},
     empty: @Composable () -> Unit = {},
     initial: @Composable () -> Unit = {},
-    success: @Composable (T) -> Unit = {}
+    success: @Composable (T) -> Unit = {},
 ) {
     when (result) {
         is ResultFlow.Initial -> initial()
@@ -107,7 +97,7 @@ fun <T> ResultFlowHandler(
 private fun HandleError(
     exception: Throwable,
     appSnackbarState: AppSnackbarState,
-    onActionClick: () -> Unit
+    onActionClick: () -> Unit,
 ) {
     val message = exception.message
     var shown by rememberSaveable(message) { mutableStateOf(false) }
@@ -118,7 +108,7 @@ private fun HandleError(
             appSnackbarState.showSnackbar(
                 message = "Ошибка: $message",
                 actionLabel = "Скрыть",
-                onActionClick = onActionClick
+                onActionClick = onActionClick,
             )
         }
     }

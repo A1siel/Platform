@@ -77,13 +77,12 @@ private fun AppOutlinedIconToggleButtonPreview(
         checked = state.checked,
         enabled = state.enabled,
         onCheckedChange = {},
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }
 
 @ComponentPreviews
@@ -99,11 +98,10 @@ private fun AppOutlinedIconToggleButtonShapesPreview(
             shape = IconButtonDefaults.outlinedShape,
         ),
         enabled = state.enabled,
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

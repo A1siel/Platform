@@ -41,11 +41,10 @@ fun AppMediumFloatingActionButton(
 private fun AppMediumFloatingActionButtonPreview() {
     AppMediumFloatingActionButton(
         onClick = {},
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

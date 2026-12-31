@@ -32,6 +32,6 @@ fun AppExpandedDockedSearchBar(
         tonalElevation = tonalElevation,
         shadowElevation = shadowElevation,
         properties = properties,
-        content = content
+        content = content,
     )
 }

@@ -10,6 +10,6 @@ fun NavigationSuiteScaffoldLabel(
 ) {
     AppText(
         text = label,
-        style = MaterialTheme.typography.labelSmall
+        style = MaterialTheme.typography.labelSmall,
     )
 }

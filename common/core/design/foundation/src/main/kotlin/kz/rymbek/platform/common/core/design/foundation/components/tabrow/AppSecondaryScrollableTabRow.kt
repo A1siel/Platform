@@ -24,7 +24,7 @@ fun AppSecondaryScrollableTabRow(
     indicator: @Composable TabIndicatorScope.() -> Unit =
         @Composable {
             TabRowDefaults.SecondaryIndicator(
-                Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = false)
+                Modifier.tabIndicatorOffset(selectedTabIndex, matchContentSize = false),
             )
         },
     divider: @Composable () -> Unit = @Composable { HorizontalDivider() },

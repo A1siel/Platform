@@ -11,10 +11,7 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
 @Composable
 private fun AppBackgroundPreview() {
     AppTheme {
-        AppBackground(
-            modifier = Modifier.size(100.dp),
-            content = {},
-        )
+        AppBackground(modifier = Modifier.size(100.dp)) {}
     }
 }
 
@@ -22,9 +19,6 @@ private fun AppBackgroundPreview() {
 @Composable
 private fun AppGradientBackgroundPreview() {
     AppTheme {
-        AppGradientBackground(
-            modifier = Modifier.size(100.dp),
-            content = {},
-        )
+        AppGradientBackground(modifier = Modifier.size(100.dp)) {}
     }
 }

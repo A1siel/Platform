@@ -72,12 +72,11 @@ fun AppSmallExtendedFloatingActionButton(
 private fun AppSmallExtendedFloatingActionButtonContentPreview() {
     AppSmallExtendedFloatingActionButton(
         onClick = {},
-        content = {
-            AppText(
-                text = "Extended FAB",
-            )
-        }
-    )
+    ) {
+        AppText(
+            text = "Extended FAB",
+        )
+    }
 }
 
 @ComponentPreviews

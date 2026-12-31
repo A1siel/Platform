@@ -32,18 +32,17 @@ fun <T : Any> AppSingleChoiceSegmentedButtonRow(
     AppSingleChoiceSegmentedButtonRow(
         modifier = modifier,
         space = space,
-        content = {
-            items.forEachIndexed { index, item ->
-                AppSegmentedButton(
-                    selected = index == selectedIndex,
-                    onClick = { onItemSelected(item) },
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = items.size,
-                    ),
-                    label = { label(item) }
-                )
-            }
+    ) {
+        items.forEachIndexed { index, item ->
+            AppSegmentedButton(
+                selected = index == selectedIndex,
+                onClick = { onItemSelected(item) },
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index,
+                    count = items.size,
+                ),
+                label = { label(item) },
+            )
         }
-    )
+    }
 }

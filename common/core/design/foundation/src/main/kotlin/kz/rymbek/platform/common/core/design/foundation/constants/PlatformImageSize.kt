@@ -7,7 +7,7 @@ object PlatformImageSize {
     /** 48dp — стандартные аватарки, мелкие превью */
     val sm = PlatformSpacing.space_12x
 
-    /** 64dp — основной превью-формат (твои FranchiseItem) */
+    /** 64dp — превью в строке списка */
     val md = PlatformSpacing.space_16x
 
     /** 80dp — крупные карточки */

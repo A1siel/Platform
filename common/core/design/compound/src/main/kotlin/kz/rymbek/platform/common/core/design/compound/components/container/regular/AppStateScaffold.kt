@@ -43,7 +43,7 @@ fun <T> AppStateScaffold(
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
-        appSnackbarState = appSnackbarState
+        appSnackbarState = appSnackbarState,
     )
 }
 
@@ -80,7 +80,7 @@ fun <T> AppStateScaffold(
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
-        appSnackbarState = appSnackbarState
+        appSnackbarState = appSnackbarState,
     )
 }
 
@@ -117,6 +117,6 @@ fun <T> AppStateScaffold(
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
         content = content,
-        appSnackbarState = appSnackbarState
+        appSnackbarState = appSnackbarState,
     )
 }

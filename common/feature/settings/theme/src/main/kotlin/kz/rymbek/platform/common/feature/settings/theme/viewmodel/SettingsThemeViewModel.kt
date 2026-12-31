@@ -1,49 +1,43 @@
 package kz.rymbek.platform.common.feature.settings.theme.viewmodel
 
-import kz.rymbek.platform.common.base.feature.architecture.IEvent
-import kz.rymbek.platform.common.base.feature.viewmodel.OrbitViewModel
+import kz.rymbek.platform.common.base.feature.viewmodel.SimpleMviViewModel
 import kz.rymbek.platform.common.business.data.app.interfaces.AppRepositoryInterface
 import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
 import kz.rymbek.platform.common.feature.settings.theme.viewmodel.event.SettingsThemeEvent
+import kz.rymbek.platform.common.feature.settings.theme.viewmodel.event.SettingsThemeSideEffect
 import kz.rymbek.platform.common.feature.settings.theme.viewmodel.state.SettingsThemeUiState
 import org.koin.core.annotation.KoinViewModel
+import org.orbitmvi.orbit.syntax.Syntax
 
 @KoinViewModel
-class SettingsThemeViewModel(
-    private val appRepositoryInterface: AppRepositoryInterface,
-) : OrbitViewModel<SettingsThemeUiState, SettingsThemeEvent.SideEffect>(SettingsThemeUiState()) {
-    override fun handleAction(
-        event: IEvent.Action,
-    ) {
+internal class SettingsThemeViewModel(
+    private val appRepository: AppRepositoryInterface,
+) : SimpleMviViewModel<SettingsThemeUiState, SettingsThemeEvent, SettingsThemeSideEffect>(
+    initialState = SettingsThemeUiState(),
+) {
+    override fun onEvent(event: SettingsThemeEvent) {
         when (event) {
-            is SettingsThemeEvent.Action.UpdateThemeBrand -> {
-                updateThemeBrand(appThemeBrand = event.appThemeBrand)
-            }
-
-            is SettingsThemeEvent.Action.UpdateModeConfig -> {
-                updateModeConfig(modeConfig = event.modeConfig)
-            }
+            is SettingsThemeEvent.ModeConfigSelected -> saveModeConfig(event.modeConfig)
+            is SettingsThemeEvent.ThemeBrandSelected -> saveThemeBrand(event.appThemeBrand)
         }
     }
 
-    init {
-        getSettings()
+    override suspend fun Syntax<SettingsThemeUiState, SettingsThemeSideEffect>.onCreate() {
+        observeSettings()
     }
 
-    private fun getSettings() = intent {
-        appRepositoryInterface
-            .getSettings()
-            .collect { settings ->
-                reduce { state.copy(appData = settings) }
-            }
+    private suspend fun observeSettings() = subIntent {
+        appRepository.getSettings().collect { appData ->
+            reduce { state.copy(appData = appData) }
+        }
     }
 
-    private fun updateThemeBrand(appThemeBrand: AppThemeBrand) = intent {
-        appRepositoryInterface.setThemeBrand(appThemeBrand)
+    private fun saveModeConfig(modeConfig: ModeConfig) = intent {
+        appRepository.setModeConfig(modeConfig)
     }
 
-    private fun updateModeConfig(modeConfig: ModeConfig) = intent {
-        appRepositoryInterface.setModeConfig(modeConfig)
+    private fun saveThemeBrand(appThemeBrand: AppThemeBrand) = intent {
+        appRepository.setThemeBrand(appThemeBrand)
     }
 }

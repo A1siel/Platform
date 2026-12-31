@@ -7,6 +7,11 @@ internal val onSuccessLight = Color(0xFFFFFFFF)
 internal val successContainerLight = Color(0xFF77FF61)
 internal val onSuccessContainerLight = Color(0xFF002200)
 
+internal val warningLight = Color(0xFF735500)
+internal val onWarningLight = Color(0xFFFFFFFF)
+internal val warningContainerLight = Color(0xFFFFDF9E)
+internal val onWarningContainerLight = Color(0xFF261A00)
+
 internal val neutralLight = Color(0xFF0052DE)
 internal val onNeutralLight = Color(0xFFFFFFFF)
 internal val neutralContainerLight = Color(0xFFDBE1FF)

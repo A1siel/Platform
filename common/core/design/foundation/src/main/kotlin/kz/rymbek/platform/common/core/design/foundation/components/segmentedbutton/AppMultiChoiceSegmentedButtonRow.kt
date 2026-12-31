@@ -32,18 +32,17 @@ fun <T : Any> AppMultiChoiceSegmentedButtonRow(
     AppMultiChoiceSegmentedButtonRow(
         modifier = modifier,
         space = space,
-        content = {
-            items.forEachIndexed { index, item ->
-                AppSegmentedButton(
-                    checked = item in checkedItems,
-                    onCheckedChange = { checked -> onItemCheckedChange(item, checked) },
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = items.size,
-                    ),
-                    label = { label(item) },
-                )
-            }
-        },
-    )
+    ) {
+        items.forEachIndexed { index, item ->
+            AppSegmentedButton(
+                checked = item in checkedItems,
+                onCheckedChange = { checked -> onItemCheckedChange(item, checked) },
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index,
+                    count = items.size,
+                ),
+                label = { label(item) },
+            )
+        }
+    }
 }

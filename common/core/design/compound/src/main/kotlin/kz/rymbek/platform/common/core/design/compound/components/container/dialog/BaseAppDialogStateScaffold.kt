@@ -52,25 +52,24 @@ internal fun BaseAppDialogStateScaffold(
         containerColor = containerColor,
         contentColor = contentColor,
         contentWindowInsets = contentWindowInsets,
-        content = { paddingValues ->
-            content(paddingValues)
-            when (state) {
-                is ResultFlow.Loading -> LoadingDialog(message = message)
+    ) { paddingValues ->
+        content(paddingValues)
+        when (state) {
+            is ResultFlow.Loading -> LoadingDialog(message = message)
 
-                is ResultFlow.Error -> ErrorSnackbar(
-                    exception = state.exception,
-                    appSnackbarState = appSnackbarState,
-                    actionLabel = snackbarActionLabel,
-                    onActionClick = onSnackbarActionClick,
-                )
+            is ResultFlow.Error -> ErrorSnackbar(
+                exception = state.exception,
+                appSnackbarState = appSnackbarState,
+                actionLabel = snackbarActionLabel,
+                onActionClick = onSnackbarActionClick,
+            )
 
-                is ResultFlow.Success,
-                is ResultFlow.Empty,
-                is ResultFlow.Initial,
-                -> Unit
-            }
-        },
-    )
+            is ResultFlow.Success,
+            is ResultFlow.Empty,
+            is ResultFlow.Initial,
+            -> Unit
+        }
+    }
 }
 
 /** Показывает ошибку один раз. После поворота повторяет, только если её ещё не закрыли. */

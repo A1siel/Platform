@@ -31,7 +31,7 @@ fun AppFilledIconButton(
         shape = shape,
         colors = colors,
         interactionSource = interactionSource,
-        content = content
+        content = content,
     )
 }
 
@@ -52,7 +52,7 @@ fun AppFilledIconButton(
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
-        content = content
+        content = content,
     )
 }
 
@@ -65,13 +65,12 @@ private fun AppFilledIconButtonPreview(
     AppFilledIconButton(
         onClick = {},
         enabled = enabled,
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }
 
 @ComponentPreviews
@@ -80,11 +79,10 @@ private fun AppFilledIconButtonShapesPreview() {
     AppFilledIconButton(
         onClick = {},
         shapes = IconButtonDefaults.shapes(),
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

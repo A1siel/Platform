@@ -1,16 +1,9 @@
 package kz.rymbek.platform.common.feature.settings.theme.viewmodel.event
 
-import kz.rymbek.platform.common.base.feature.architecture.IEvent
 import kz.rymbek.platform.common.business.model.ui.enums.design.AppThemeBrand
 import kz.rymbek.platform.common.business.model.ui.enums.design.ModeConfig
 
-sealed interface SettingsThemeEvent : IEvent {
-    sealed interface Action : SettingsThemeEvent, IEvent.Action {
-        data class UpdateThemeBrand(val appThemeBrand: AppThemeBrand) : Action
-        data class UpdateModeConfig(val modeConfig: ModeConfig) : Action
-    }
-
-    sealed interface SideEffect : SettingsThemeEvent, IEvent.SideEffect {
-        data object Back : SideEffect
-    }
+internal sealed interface SettingsThemeEvent {
+    data class ModeConfigSelected(val modeConfig: ModeConfig) : SettingsThemeEvent
+    data class ThemeBrandSelected(val appThemeBrand: AppThemeBrand) : SettingsThemeEvent
 }

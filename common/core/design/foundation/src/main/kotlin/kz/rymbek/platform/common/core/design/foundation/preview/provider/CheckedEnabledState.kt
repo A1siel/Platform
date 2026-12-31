@@ -14,7 +14,7 @@ data class CheckedEnabledState(
 
     val displayName: String
         get() = "${if (enabled) "Enabled" else "Disabled"} · " +
-                if (checked) "Checked" else "Unchecked"
+            if (checked) "Checked" else "Unchecked"
 }
 
 /**

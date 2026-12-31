@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import kz.rymbek.platform.common.core.architecture.ResultFlow
 import kz.rymbek.platform.common.core.design.compound.components.container.paging.ErrorContentColumn
 import kz.rymbek.platform.common.core.design.compound.components.container.paging.InitialLoadingContent
+import kz.rymbek.platform.common.core.design.compound.components.container.paging.PullableBox
 import kz.rymbek.platform.common.core.design.compound.components.container.paging.ScreenEmptyContent
 import kz.rymbek.platform.common.core.design.foundation.components.container.AppBox
 import kz.rymbek.platform.common.core.design.foundation.components.progressindicator.AppLinearProgressIndicator
@@ -31,7 +32,7 @@ fun <T> AppStateContainer(
     onRefresh: () -> Unit,
     initialContent: @Composable () -> Unit = { InitialLoadingContent() },
     emptyContent: @Composable () -> Unit = { ScreenEmptyContent() },
-    content: @Composable (T) -> Unit
+    content: @Composable (T) -> Unit,
 ) {
     val remoteError = (remote as? ResultFlow.Error)?.exception
     val isRefreshing = remote is ResultFlow.Loading
@@ -39,60 +40,56 @@ fun <T> AppStateContainer(
     RemoteErrorEffect(
         error = remoteError,
         appSnackbarState = appSnackbarState,
-        onRetry = onRefresh
+        onRetry = onRefresh,
     )
 
-    AppBox(
-        modifier = modifier
-            .fillMaxSize(),
-        content = {
-            ResultFlowHandler(
-                result = local,
-                initial = initialContent,
-                loading = initialContent,
-                empty = {
-                    AppPullToRefreshBox(
-                        isRefreshing = isRefreshing,
-                        onRefresh = onRefresh,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        emptyContent()
-                    }
-                },
-                error = { exception ->
-                    ErrorContentColumn(
-                        text = exception.localizedMessage ?: "Ошибка БД",
-                        onClick = onRetryLocal
-                    )
-                },
-                success = { data ->
-                    AppPullToRefreshBox(
-                        isRefreshing = isRefreshing,
-                        onRefresh = onRefresh,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        content(data)
-                    }
+    AppBox(modifier = modifier.fillMaxSize()) {
+        ResultFlowHandler(
+            result = local,
+            initial = initialContent,
+            loading = initialContent,
+            empty = {
+                AppPullToRefreshBox(
+                    isRefreshing = isRefreshing,
+                    onRefresh = onRefresh,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    PullableBox(content = emptyContent)
                 }
-            )
+            },
+            error = { exception ->
+                ErrorContentColumn(
+                    text = exception.localizedMessage ?: "Ошибка БД",
+                    onClick = onRetryLocal,
+                )
+            },
+            success = { data ->
+                AppPullToRefreshBox(
+                    isRefreshing = isRefreshing,
+                    onRefresh = onRefresh,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    content(data)
+                }
+            },
+        )
 
-            RemoteLoadingOverlay(isRefreshing)
-        }
-    )
+        RemoteLoadingOverlay(isRefreshing)
+    }
 }
 
 @Composable
 fun RemoteErrorEffect(
     error: Throwable?,
     appSnackbarState: AppSnackbarState,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
 ) {
     SideEffect(error) {
         error?.let {
             appSnackbarState.showSnackbar(
                 message = "Ошибка обновления: ${it.localizedMessage}",
                 actionLabel = "Повторить",
-                onActionClick = onRetry
+                onActionClick = onRetry,
             )
         }
     }
@@ -100,16 +97,16 @@ fun RemoteErrorEffect(
 
 @Composable
 private fun BoxScope.RemoteLoadingOverlay(
-    isRefreshing: Boolean
+    isRefreshing: Boolean,
 ) {
     AnimatedVisibility(
         visible = isRefreshing,
         enter = fadeIn() + expandVertically(),
         exit = fadeOut() + shrinkVertically(),
-        modifier = Modifier.align(Alignment.TopCenter)
+        modifier = Modifier.align(Alignment.TopCenter),
     ) {
         AppLinearProgressIndicator(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

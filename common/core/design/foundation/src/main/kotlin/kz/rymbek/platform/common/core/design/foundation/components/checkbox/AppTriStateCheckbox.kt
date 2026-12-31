@@ -57,7 +57,7 @@ fun rememberCheckBoxState(
     isChecked: Boolean? = null,
 ): ToggleableState {
     return remember(
-        isChecked
+        isChecked,
     ) {
         when (isChecked) {
             true -> ToggleableState.On

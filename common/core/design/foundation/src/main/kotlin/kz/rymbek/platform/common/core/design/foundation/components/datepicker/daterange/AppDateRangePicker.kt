@@ -52,7 +52,7 @@ fun AppDateRangePicker(
                     top = PlatformPaddings.default,
                     start = PlatformPaddings.default,
                     bottom = PlatformPaddings.default,
-                )
+                ),
             ),
             contentColor = colors.headlineContentColor,
         )

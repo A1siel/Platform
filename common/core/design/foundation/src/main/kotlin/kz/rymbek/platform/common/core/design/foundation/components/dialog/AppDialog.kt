@@ -8,9 +8,9 @@ import androidx.compose.ui.window.DialogProperties
 fun AppDialog(
     onDismissRequest: () -> Unit,
     properties: DialogProperties = DialogProperties(
-        usePlatformDefaultWidth = false
+        usePlatformDefaultWidth = false,
     ),
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Dialog(
         onDismissRequest = onDismissRequest,

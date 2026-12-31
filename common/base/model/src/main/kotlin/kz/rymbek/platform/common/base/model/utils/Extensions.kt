@@ -33,4 +33,4 @@ fun String.toSafeDouble(default: Double = 0.0): Double =
 
 // BigDecimal
 fun String.toSafeBigDecimal(default: BigDecimal = BigDecimal.ZERO): BigDecimal =
-    trim().toBigDecimalOrNull() ?: default
+    trim().replace(',', '.').toBigDecimalOrNull() ?: default

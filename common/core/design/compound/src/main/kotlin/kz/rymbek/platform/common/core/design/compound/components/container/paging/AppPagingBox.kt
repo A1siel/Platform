@@ -62,12 +62,7 @@ fun <T : Any> AppPagingBox(
             }
 
             state.isEmptyWithError -> {
-                AppBox(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
-                    contentAlignment = Alignment.Center,
-                ) {
+                PullableBox {
                     ErrorContentColumn(
                         text = "Ошибка загрузки.\nПотяните вниз или нажмите «Повторить»",
                         onClick = { items.retry() },
@@ -76,12 +71,7 @@ fun <T : Any> AppPagingBox(
             }
 
             state.isEmpty -> {
-                AppBox(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState()),
-                    contentAlignment = Alignment.Center,
-                ) {
+                PullableBox {
                     emptyContent()
                 }
             }
@@ -90,6 +80,19 @@ fun <T : Any> AppPagingBox(
                 content()
             }
         }
+    }
+}
+
+/** Прокрутка нужна жесту обновления: неподвижное содержимое вниз не потянуть. */
+@Composable
+internal fun PullableBox(content: @Composable () -> Unit) {
+    AppBox(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
     }
 }
 

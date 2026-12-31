@@ -55,6 +55,6 @@ fun AppHorizontalPager(
         snapPosition = snapPosition,
         overscrollEffect = overscrollEffect,
         bringIntoViewSpec = bringIntoViewSpec,
-        pageContent = pageContent
+        pageContent = pageContent,
     )
 }

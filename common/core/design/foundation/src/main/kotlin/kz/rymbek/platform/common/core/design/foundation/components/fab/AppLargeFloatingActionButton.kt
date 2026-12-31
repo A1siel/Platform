@@ -41,11 +41,10 @@ fun AppLargeFloatingActionButton(
 private fun AppLargeFloatingActionButtonPreview() {
     AppLargeFloatingActionButton(
         onClick = {},
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

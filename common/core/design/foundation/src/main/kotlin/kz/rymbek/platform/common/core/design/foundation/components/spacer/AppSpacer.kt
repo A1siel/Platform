@@ -6,9 +6,9 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun AppSpacer(
-    modifier: Modifier
+    modifier: Modifier,
 ) {
     Spacer(
-        modifier = modifier
+        modifier = modifier,
     )
 }

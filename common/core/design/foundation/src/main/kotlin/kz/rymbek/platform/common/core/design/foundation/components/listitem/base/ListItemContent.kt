@@ -7,11 +7,11 @@ import kz.rymbek.platform.common.core.design.foundation.components.text.AppText
 @Composable
 fun ListItemContent(
     text: String,
-    minLines: Int = 3,
+    maxLines: Int = 3,
 ) {
     AppText(
         text = text,
-        maxLines = minLines,
+        maxLines = maxLines,
         style = MaterialTheme.typography.titleSmall,
     )
 }

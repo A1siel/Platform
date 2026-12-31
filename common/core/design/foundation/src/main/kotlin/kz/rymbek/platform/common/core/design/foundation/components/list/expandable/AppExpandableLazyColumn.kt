@@ -20,7 +20,7 @@ fun <PARENT, CHILD> AppExpandableLazyColumn(
     parentKey: (PARENT) -> Long,
     childKey: (CHILD) -> Any,
     content: @Composable (parentIndex: Int, child: CHILD) -> Unit,
-    header: @Composable (parent: PARENT, isExpanded: Boolean, onClick: () -> Unit) -> Unit
+    header: @Composable (parent: PARENT, isExpanded: Boolean, onClick: () -> Unit) -> Unit,
 ) {
     val expandedIds = rememberSaveable { mutableStateListOf<Long>() }
 
@@ -30,34 +30,33 @@ fun <PARENT, CHILD> AppExpandableLazyColumn(
             .animateContentSize(
                 animationSpec = spring(
                     dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessLow
-                )
+                    stiffness = Spring.StiffnessLow,
+                ),
             ),
         verticalArrangement = Arrangement.Top,
-        content = {
-            parentList.forEachIndexed { index, parent ->
-                val parentId = parentKey(parent)
-                val isExpanded = expandedIds.contains(parentId)
+    ) {
+        parentList.forEachIndexed { index, parent ->
+            val parentId = parentKey(parent)
+            val isExpanded = expandedIds.contains(parentId)
 
-                item(key = "parent_$parentId") {
-                    header(parent, isExpanded) {
-                        if (isExpanded) {
-                            expandedIds.remove(parentId)
-                        } else {
-                            expandedIds.add(parentId)
-                        }
+            item(key = "parent_$parentId") {
+                header(parent, isExpanded) {
+                    if (isExpanded) {
+                        expandedIds.remove(parentId)
+                    } else {
+                        expandedIds.add(parentId)
                     }
                 }
+            }
 
-                if (isExpanded) {
-                    val children = childList(parent)
-                    items(
-                        items = children,
-                        key = { "child_${childKey(it)}" },
-                        itemContent = { content(index, it) }
-                    )
-                }
+            if (isExpanded) {
+                val children = childList(parent)
+                items(
+                    items = children,
+                    key = { "child_${childKey(it)}" },
+                    itemContent = { content(index, it) },
+                )
             }
         }
-    )
+    }
 }

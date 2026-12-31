@@ -21,7 +21,7 @@ import kz.rymbek.platform.common.core.design.foundation.theme.AppTheme
 fun AppDatePickerPreview() {
     AppTheme {
         AppDatePicker(
-            state = rememberDatePickerState()
+            state = rememberDatePickerState(),
         )
     }
 }
@@ -44,11 +44,11 @@ fun AppDatePicker(
             selectedDateMillis = state.selectedDateMillis,
             displayMode = state.displayMode,
             dateFormatter = dateFormatter,
-            modifier = Modifier.padding(PaddingValues(start = 24.dp, end = 12.dp, bottom = 12.dp))
+            modifier = Modifier.padding(PaddingValues(start = 24.dp, end = 12.dp, bottom = 12.dp)),
         )
     },
     showModeToggle: Boolean = true,
-    focusRequester: FocusRequester? = remember { FocusRequester() }
+    focusRequester: FocusRequester? = remember { FocusRequester() },
 ) {
     DatePicker(
         state = state,

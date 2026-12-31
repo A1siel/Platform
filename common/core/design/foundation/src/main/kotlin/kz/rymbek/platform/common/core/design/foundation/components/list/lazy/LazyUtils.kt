@@ -27,7 +27,6 @@ fun <T : Any> LazyListScope.pagingItems(
     }
 }
 
-
 fun <T : Any> LazyGridScope.pagingItems(
     items: LazyPagingItems<T>,
     key: (item: T) -> Any,

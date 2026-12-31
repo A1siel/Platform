@@ -31,7 +31,7 @@ fun AppIconButton(
         colors = colors,
         interactionSource = interactionSource,
         shape = shape,
-        content = content
+        content = content,
     )
 }
 
@@ -52,7 +52,7 @@ fun AppIconButton(
         enabled = enabled,
         colors = colors,
         interactionSource = interactionSource,
-        content = content
+        content = content,
     )
 }
 
@@ -65,13 +65,12 @@ private fun AppIconButtonPreview(
     AppIconButton(
         onClick = {},
         enabled = enabled,
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }
 
 @ComponentPreviews
@@ -80,11 +79,10 @@ private fun AppIconButtonShapesPreview() {
     AppIconButton(
         onClick = {},
         shapes = IconButtonDefaults.shapes(),
-        content = {
-            AppIcon(
-                imageVector = PlatformIcons.FilledCheck,
-                contentDescription = "Check",
-            )
-        },
-    )
+    ) {
+        AppIcon(
+            imageVector = PlatformIcons.FilledCheck,
+            contentDescription = "Check",
+        )
+    }
 }

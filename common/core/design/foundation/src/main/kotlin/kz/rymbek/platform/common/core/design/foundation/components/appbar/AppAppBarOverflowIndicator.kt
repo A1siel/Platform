@@ -5,11 +5,11 @@ import androidx.compose.material3.AppBarMenuState
 import androidx.compose.material3.AppBarOverflowIndicator
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformComponentShapes
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 
 @Composable
@@ -17,7 +17,7 @@ fun AppAppBarOverflowIndicator(
     menuState: AppBarMenuState,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = MaterialTheme.shapes.small,
+    shape: Shape = PlatformComponentShapes.iconButton,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
 ) {

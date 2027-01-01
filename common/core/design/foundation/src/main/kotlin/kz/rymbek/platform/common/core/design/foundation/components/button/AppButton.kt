@@ -10,12 +10,12 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonElevation
 import androidx.compose.material3.ButtonShapes
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import kz.rymbek.platform.common.core.design.foundation.components.button.base.ButtonContent
+import kz.rymbek.platform.common.core.design.foundation.constants.PlatformComponentShapes
 import kz.rymbek.platform.common.core.design.foundation.constants.PlatformSpacing
 import kz.rymbek.platform.common.core.design.foundation.preview.annotation.ComponentPreviews
 import kz.rymbek.platform.common.core.design.foundation.preview.provider.EnabledStateProvider
@@ -25,7 +25,7 @@ fun AppButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = MaterialTheme.shapes.small,
+    shape: Shape = PlatformComponentShapes.button,
     colors: ButtonColors = ButtonDefaults.buttonColors(),
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
     border: BorderStroke? = null,

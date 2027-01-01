@@ -6,7 +6,7 @@
 - Поменялось правило или базовый класс: поправить этот файл в том же шаге.
 - Файл короче 20 000 байт: вместе с корневым `AGENTS.md` Antigravity читает 24 000.
 - Новый проект: скопировать в корень `AGENTS.md`, `CLAUDE.md` и `.editorconfig` из готового и переписать в первом всё о проекте.
-- В скобках после имени модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`. Имена в примерах условные.
+- В скобках после имени модуль из папки `common`. Версии библиотек: `gradle/platformLibs.versions.toml`.
 
 ## Как работаем
 
@@ -208,8 +208,8 @@ data class StreetUi(
 ## UI
 
 - Обёртка `App*` (`core:design`) нужна каждому компоненту Compose: те же слоты и параметры, готовый вариант отдельной перегрузкой. Недостающую добавить.
-- Других обёрток и общих экранов не делаем, даже если код повторяется: от них только вред. Одинаковый вид держат общие константы, в компонент выносим поведение.
-- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48, `fab` 80. Остальные размеры в папке `constants`.
+- Других обёрток и общих экранов не делаем, даже если код повторяется: это вредит. Одинаковый вид держат общие константы, в компонент выносим поведение.
+- Отступы `PlatformPaddings`: `element` 4, `default` 8, `section` 16, `content` 24, `large` 32, `screen` 48, `fab` 80. Остальные размеры и углы в папке `constants`.
 - Текст: `MaterialTheme.typography`. Цвет: `MaterialTheme.colorScheme` и `colorSchemeCustom`. Чисел `dp`, `sp` и своих цветов в экранах нет.
 - Поле ввода: текст из `fields`, ошибка из геттера, остальное из `model`. Два поля в строке: `AppRow(verticalAlignment = Alignment.Top)`.
 - Дата в модели: момент `Instant`, день `LocalDate`. Текст в `XContent` делают `toDateText()` и `toDateTimeText()`.
@@ -267,7 +267,7 @@ AppCard(
 | `UpdateField { copy(…) }` для выбора и переключателей | событие с данными, например `CategorySelected(id)`, и `reduceModel` |
 | `validation(…) { }` | `validateModel { model -> }` |
 | `cachedInVm { reduce { … } }` | `cachedIn(viewModelScope)` до `reduce` |
-| toast во ViewModel | эффект `ShowMessage` |
+| toast во ViewModel | эффект `ShowMessage`, snackbar; toast при уходе с экрана |
 
 ## Отклонено
 
@@ -278,8 +278,8 @@ AppCard(
 - Навигация мимо ViewModel (`XNavigation`), удаление публичного `onSideEffect`, глобальный диспетчер навигации, навигатор через `CompositionLocal`.
 - Слои формы: `FormState`, `FormErrors`, `applyModel`, внутреннее и внешнее состояние, построитель полей.
 - `validate() ?: return@intent`, `exclusiveIntent`, `locationLock`.
-- Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `FormTextField`, `FormCard`, `DateItem`, `AppPagingGrid`, `open fun validation`, `updateStateAsync`, `updateStateBlocking`, общий запуск камеры.
-- Путь к файлу вместо индекса в событиях с фото.
+- Базовые классы и обёртки: `BaseRoute`, `MviScreen`, `OrbitFormViewModel`, `FormTextField`, `FormCard`, `DateItem`, `AppPagingGrid`, `open fun validation`, `updateStateAsync/Blocking`, общий запуск камеры.
+- Путь к файлу вместо индекса в событиях с фото, `Crop` по умолчанию.
 
 ## Особенности библиотек
 
@@ -295,7 +295,7 @@ Konform:
 
 ## Перед сдачей
 
-1. В изменённых модулях не осталось старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|launchIn|\.dp|content = \{|\dF\b|: PaddingValues ->|\(\w+ = .*, \w+ =`.
+1. В изменённых модулях нет старого. Искать: `IEvent|OrbitViewModel|reduceAsync|reduceBlocking|blockingIntent|cachedInVm|UpdateField|launchIn|\.dp|content = \{|\dF\b|: PaddingValues ->|\(\w+ = .*, \w+ =`.
 2. Собираются модуль и приложение, в которое он входит.
 3. Все события, переходы, сообщения и тексты ошибок старого экрана на месте. Каждое отличие названо владельцу.
 4. HANDOFF проекта поправлен.
